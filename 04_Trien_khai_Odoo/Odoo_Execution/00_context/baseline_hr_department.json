@@ -1,0 +1,33 @@
+{
+  "model_name": "hr.department",
+  "domain": "[('company_id','in',[1,False])]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 1,
+          "name": "Administration",
+          "company_id": [
+            1,
+            "edu-uit-is336.r11-2"
+          ],
+          "parent_id": false
+        },
+        {
+          "id": 2,
+          "name": "Kinh doanh",
+          "company_id": [
+            1,
+            "edu-uit-is336.r11-2"
+          ],
+          "parent_id": false
+        }
+      ],
+      "total_count": 2
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Department"
+    }
+  }
+}

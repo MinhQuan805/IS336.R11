@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": {\"records\": [{\"id\": 1, \"name\": \"Ban Giám đốc\", \"manager_id\": [5, \"Cao Thái Bảo\"], \"parent_id\": false}, {\"id\": 5, \"name\": \"Kho – Mua hàng\", \"manager_id\": [1, \"Võ Minh Quân\"], \"parent_id\": [1, \"Ban Giám đốc\"]}, {\"id\": 2, \"name\": \"Kinh doanh – CSKH\", \"manager_id\": [4, \"Vũ Lê Minh Anh\"], \"parent_id\": [1, \"Ban Giám đốc\"]}, {\"id\": 6, \"name\": \"Kế toán\", \"manager_id\": [2, \"Mai Thị Hoài Linh\"], \"parent_id\": [1, \"Ban Giám đốc\"]}, {\"id\": 7, \"name\": \"Kỹ thuật – Bảo trì\", \"manager_id\": [13, \"Lê Đức Anh (Demo)\"], \"parent_id\": [1, \"Ban Giám đốc\"]}, {\"id\": 4, \"name\": \"Sản xuất\", \"manager_id\": [8, \"Lê Hoàng Phúc (Demo)\"], \"parent_id\": [1, \"Ban Giám đốc\"]}, {\"id\": 3, \"name\": \"Thiết kế\", \"manager_id\": [3, \"Châu Hải Hàm\"], \"parent_id\": [1, \"Ban Giám đốc\"]}, {\"id\": 9, \"name\": \"Tổ Gia công\", \"manager_id\": [11, \"Võ Thị Ngọc Hân (Demo)\"], \"parent_id\": [4, \"Ban Giám đốc / Sản xuất\"]}, {\"id\": 8, \"name\": \"Tổ In\", \"manager_id\": [9, \"Phạm Quốc Huy (Demo)\"], \"parent_id\": [4, \"Ban Giám đốc / Sản xuất\"]}, {\"id\": 10, \"name\": \"Tổ Đóng gói\", \"manager_id\": [12, \"Trần Gia Bảo (Demo)\"], \"parent_id\": [4, \"Ban Giám đốc / Sản xuất\"]}], \"total_count\": 10}, \"summary\": {\"icon\": \"search\", \"text\": \"Searched records in Department\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

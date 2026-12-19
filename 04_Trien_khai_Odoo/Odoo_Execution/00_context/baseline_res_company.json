@@ -1,0 +1,39 @@
+{
+  "model_name": "res.company",
+  "domain": "[]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 2,
+          "name": "My Company",
+          "currency_id": [
+            23,
+            "VND"
+          ],
+          "partner_id": [
+            29,
+            "My Company"
+          ]
+        },
+        {
+          "id": 1,
+          "name": "edu-uit-is336.r11-2",
+          "currency_id": [
+            23,
+            "VND"
+          ],
+          "partner_id": [
+            1,
+            "edu-uit-is336.r11-2"
+          ]
+        }
+      ],
+      "total_count": 2
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Company"
+    }
+  }
+}

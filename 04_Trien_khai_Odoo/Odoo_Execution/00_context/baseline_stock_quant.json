@@ -1,0 +1,123 @@
+{
+  "model_name": "stock.quant",
+  "domain": "[('company_id','=',1),('location_id.usage','=','internal')]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 21,
+          "product_id": [
+            40,
+            "[PD01] Cuộn Màng cán mờ A3 (35 mic)"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 100
+        },
+        {
+          "id": 23,
+          "product_id": [
+            37,
+            "[PD02] Decal giấy A3 (Mặt nhám)"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 50
+        },
+        {
+          "id": 25,
+          "product_id": [
+            11,
+            "[PD03] Gift Card"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 100
+        },
+        {
+          "id": 27,
+          "product_id": [
+            36,
+            "[PD04] Giấy Couche A3 300gsm"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 837
+        },
+        {
+          "id": 29,
+          "product_id": [
+            46,
+            "[PD05] Giấy Ford A4 80gsm"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 50
+        },
+        {
+          "id": 31,
+          "product_id": [
+            47,
+            "[PD06] Hộp nhựa đựng Card Visit"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 988
+        },
+        {
+          "id": 33,
+          "product_id": [
+            38,
+            "[PD07] Mực in Cyan (Xanh) máy kỹ thuật số"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 100
+        },
+        {
+          "id": 35,
+          "product_id": [
+            6,
+            "[PD08] Tem nhãn"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 1000
+        },
+        {
+          "id": 46,
+          "product_id": [
+            52,
+            "[DM_TP01] Tờ rơi A3"
+          ],
+          "location_id": [
+            6,
+            "WH/Stock"
+          ],
+          "quantity": 1
+        }
+      ],
+      "total_count": 9
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Quant"
+    }
+  }
+}

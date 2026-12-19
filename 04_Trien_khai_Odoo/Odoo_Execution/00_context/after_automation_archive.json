@@ -1,0 +1,6 @@
+[
+  {
+    "type": "text",
+    "text": "{\"response\": {\"records\": [{\"id\": 1, \"name\": \"Nhắc nhở báo giá sau 3 ngày\", \"active\": false}, {\"id\": 2, \"name\": \"Tự hủy báo giá sau 10 ngày\", \"active\": false}, {\"id\": 3, \"name\": \"Nhắc thanh toán\", \"active\": false}, {\"id\": 4, \"name\": \"Thông báo hủy đơn\", \"active\": false}, {\"id\": 5, \"name\": \"TN-A01: Chốt giá -> Tạo/Liên kết Task Dự án\", \"active\": false}, {\"id\": 6, \"name\": \"TN-A04: Mẫu duyệt -> Nhắc xác nhận SO và thu tiền\", \"active\": false}, {\"id\": 7, \"name\": \"TN-A08: Đóng gói xong -> Báo sẵn sàng giao\", \"active\": false}], \"total_count\": 7}, \"summary\": {\"icon\": \"search\", \"text\": \"Searched records in Automation Rule\"}}"
+  }
+]

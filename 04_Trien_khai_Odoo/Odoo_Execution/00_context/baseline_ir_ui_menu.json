@@ -1,0 +1,27 @@
+{
+  "model_name": "ir.ui.menu",
+  "domain": "[('name','ilike','Automation')]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 589,
+          "name": "Automation Rules",
+          "complete_name": "Settings/Technical/Automation/Automation Rules",
+          "action": "ir.actions.act_window,1055"
+        },
+        {
+          "id": 53,
+          "name": "Automation",
+          "complete_name": "Settings/Technical/Automation",
+          "action": false
+        }
+      ],
+      "total_count": 2
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Menu"
+    }
+  }
+}

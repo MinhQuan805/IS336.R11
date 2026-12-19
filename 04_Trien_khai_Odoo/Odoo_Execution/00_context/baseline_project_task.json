@@ -1,0 +1,126 @@
+{
+  "model_name": "project.task",
+  "domain": "[('company_id','in',[1,False])]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 29,
+          "name": "S00023 - In Danh thiếp (Couche 300gsm)",
+          "active": true,
+          "project_id": [
+            9,
+            "In danh thiếp"
+          ],
+          "state": "01_in_progress",
+          "stage_id": [
+            80,
+            "Done"
+          ],
+          "company_id": false
+        },
+        {
+          "id": 34,
+          "name": "S00027 - In Danh thiếp (Couche 300gsm)",
+          "active": true,
+          "project_id": [
+            9,
+            "In danh thiếp"
+          ],
+          "state": "01_in_progress",
+          "stage_id": [
+            78,
+            "New"
+          ],
+          "company_id": false
+        },
+        {
+          "id": 33,
+          "name": "S00027 - In Tem nhãn Decal A3",
+          "active": true,
+          "project_id": [
+            10,
+            "In tem nhãn"
+          ],
+          "state": "01_in_progress",
+          "stage_id": [
+            82,
+            "New"
+          ],
+          "company_id": false
+        },
+        {
+          "id": 32,
+          "name": "S00024 - In Tem nhãn Decal A3",
+          "active": true,
+          "project_id": [
+            10,
+            "In tem nhãn"
+          ],
+          "state": "01_in_progress",
+          "stage_id": [
+            82,
+            "New"
+          ],
+          "company_id": false
+        },
+        {
+          "id": 30,
+          "name": "S00024 - In Tem nhãn Decal A3",
+          "active": true,
+          "project_id": [
+            10,
+            "In tem nhãn"
+          ],
+          "state": "01_in_progress",
+          "stage_id": [
+            82,
+            "New"
+          ],
+          "company_id": false
+        },
+        {
+          "id": 3,
+          "name": "Meeting",
+          "active": true,
+          "project_id": [
+            1,
+            "Internal"
+          ],
+          "state": "01_in_progress",
+          "stage_id": [
+            8,
+            "Internal"
+          ],
+          "company_id": [
+            1,
+            "edu-uit-is336.r11-2"
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Training",
+          "active": true,
+          "project_id": [
+            1,
+            "Internal"
+          ],
+          "state": "01_in_progress",
+          "stage_id": [
+            8,
+            "Internal"
+          ],
+          "company_id": [
+            1,
+            "edu-uit-is336.r11-2"
+          ]
+        }
+      ],
+      "total_count": 7
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Task"
+    }
+  }
+}

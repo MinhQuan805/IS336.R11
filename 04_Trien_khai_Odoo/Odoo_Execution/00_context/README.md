@@ -1,0 +1,2 @@
+# Odoo Execution — AI-00 / AI-01
+Run: 2026-12-18; company target ID 1 edu-uit-is336.r11-2. Scope BP01–BP09, Clean & Rebuild; do not alter sequence, prefixes, names of posted documents and company ID2. MRP/Quality full recommended. Baseline: selected fields from read-only MCP audit; NOT a full DB or filestore backup. All records accessible per queried domain; orderpoint/hr.job queries initially failed, retry with verified schema. 7 automation active (IDs 1–7 from live data). Pending user/tool approval for disable old automations; no state mutations recorded yet.

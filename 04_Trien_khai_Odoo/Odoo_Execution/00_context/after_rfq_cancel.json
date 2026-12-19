@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": {\"records\": [{\"id\": 4, \"name\": \"P00004\", \"state\": \"purchase\"}, {\"id\": 3, \"name\": \"P00003\", \"state\": \"cancel\"}, {\"id\": 2, \"name\": \"P00002\", \"state\": \"cancel\"}, {\"id\": 1, \"name\": \"P00001\", \"state\": \"cancel\"}], \"total_count\": 4}, \"summary\": {\"icon\": \"search\", \"text\": \"Searched records in Purchase Order\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

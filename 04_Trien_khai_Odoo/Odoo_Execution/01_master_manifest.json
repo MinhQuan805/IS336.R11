@@ -1,0 +1,568 @@
+{
+  "checkedAt": "2026-12-18 Asia/Saigon",
+  "companyId": 1,
+  "source": "Plan 3.1 §7.4–7.5; draft mapping only, not imported",
+  "legacyPolicy": "Never change code sequence, preserve legacy stock and completed records; verify archived SKU collision & live UoM before creation. Use new SKU only when approved; no raw stock adjustment without count.",
+  "categories": [
+    [
+      "Giấy",
+      11
+    ],
+    [
+      "Mực CMYK",
+      11
+    ],
+    [
+      "Decal",
+      11
+    ],
+    [
+      "Màng và nhũ",
+      11
+    ],
+    [
+      "Bao bì",
+      11
+    ],
+    [
+      "Danh thiếp",
+      14
+    ],
+    [
+      "Tờ rơi, Poster, Menu",
+      14
+    ],
+    [
+      "Tem nhãn",
+      14
+    ],
+    [
+      "Thiệp",
+      14
+    ],
+    [
+      "Biên nhận",
+      14
+    ],
+    [
+      "Thiết kế",
+      12
+    ],
+    [
+      "Vận chuyển",
+      12
+    ]
+  ],
+  "partnerTags": [
+    "Nhà cung cấp",
+    "Đơn vị vận chuyển"
+  ],
+  "raw": [
+    {
+      "code": "VT-GI01",
+      "name": "Couche A3 300gsm",
+      "uom": "Tờ",
+      "cost": 1000,
+      "opening": 1200,
+      "min": 300,
+      "max": 1500,
+      "vendor": "Giấy Tân Phát",
+      "leadTime": 2,
+      "category": "Giấy",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-GI02",
+      "name": "Couche A3 150gsm",
+      "uom": "Tờ",
+      "cost": 650,
+      "opening": 200,
+      "min": 300,
+      "max": 1000,
+      "vendor": "Giấy Tân Phát",
+      "leadTime": 2,
+      "category": "Giấy",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-GI03",
+      "name": "Couche A3 250gsm",
+      "uom": "Tờ",
+      "cost": 900,
+      "opening": 600,
+      "min": 150,
+      "max": 800,
+      "vendor": "Giấy Tân Phát",
+      "leadTime": 2,
+      "category": "Giấy",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-GI04",
+      "name": "Ford A4 80gsm",
+      "uom": "Tờ",
+      "cost": 600,
+      "opening": 2000,
+      "min": 500,
+      "max": 3000,
+      "vendor": "Giấy Tân Phát",
+      "leadTime": 2,
+      "category": "Giấy",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-GI05",
+      "name": "Giấy mỹ thuật thiệp",
+      "uom": "Tờ",
+      "cost": 3000,
+      "opening": 500,
+      "min": 100,
+      "max": 600,
+      "vendor": "Giấy Tân Phát",
+      "leadTime": 3,
+      "category": "Giấy",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-MU01",
+      "name": "Mực C",
+      "uom": "ml",
+      "cost": 500,
+      "opening": 2500,
+      "min": 500,
+      "max": 3000,
+      "vendor": "Mực In Miền Tây",
+      "leadTime": 3,
+      "category": "Mực CMYK",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-MU02",
+      "name": "Mực M",
+      "uom": "ml",
+      "cost": 500,
+      "opening": 2500,
+      "min": 500,
+      "max": 3000,
+      "vendor": "Mực In Miền Tây",
+      "leadTime": 3,
+      "category": "Mực CMYK",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-MU03",
+      "name": "Mực Y",
+      "uom": "ml",
+      "cost": 500,
+      "opening": 2500,
+      "min": 500,
+      "max": 3000,
+      "vendor": "Mực In Miền Tây",
+      "leadTime": 3,
+      "category": "Mực CMYK",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-MU04",
+      "name": "Mực K",
+      "uom": "ml",
+      "cost": 500,
+      "opening": 3000,
+      "min": 600,
+      "max": 4000,
+      "vendor": "Mực In Miền Tây",
+      "leadTime": 3,
+      "category": "Mực CMYK",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-DC01",
+      "name": "Decal giấy A3",
+      "uom": "Tờ",
+      "cost": 2500,
+      "opening": 30,
+      "min": 100,
+      "max": 400,
+      "vendor": "Decal Sao Mai",
+      "leadTime": 2,
+      "category": "Decal",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-DC02",
+      "name": "Decal nhựa A3",
+      "uom": "Tờ",
+      "cost": 5000,
+      "opening": 150,
+      "min": 50,
+      "max": 250,
+      "vendor": "Decal Sao Mai",
+      "leadTime": 3,
+      "category": "Decal",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-MN01",
+      "name": "Màng cán bóng",
+      "uom": "m²",
+      "cost": 8000,
+      "opening": 80,
+      "min": 20,
+      "max": 100,
+      "vendor": "Decal Sao Mai",
+      "leadTime": 3,
+      "category": "Màng và nhũ",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-MN02",
+      "name": "Màng cán mờ",
+      "uom": "m²",
+      "cost": 9000,
+      "opening": 15,
+      "min": 20,
+      "max": 80,
+      "vendor": "Decal Sao Mai",
+      "leadTime": 3,
+      "category": "Màng và nhũ",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-MN03",
+      "name": "Nhũ ép kim",
+      "uom": "m²",
+      "cost": 15000,
+      "opening": 15,
+      "min": 5,
+      "max": 30,
+      "vendor": "Decal Sao Mai",
+      "leadTime": 4,
+      "category": "Màng và nhũ",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-BB01",
+      "name": "Hộp card visit",
+      "uom": "Cái",
+      "cost": 2500,
+      "opening": 200,
+      "min": 50,
+      "max": 300,
+      "vendor": "Bao Bì Phương Nam",
+      "leadTime": 2,
+      "category": "Bao bì",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-BB02",
+      "name": "Túi/bọc đóng gói",
+      "uom": "Cái",
+      "cost": 800,
+      "opening": 1000,
+      "min": 100,
+      "max": 1200,
+      "vendor": "Bao Bì Phương Nam",
+      "leadTime": 2,
+      "category": "Bao bì",
+      "trigger": "manual"
+    },
+    {
+      "code": "VT-BB03",
+      "name": "Bìa/đóng quyển",
+      "uom": "Cái",
+      "cost": 1500,
+      "opening": 30,
+      "min": 10,
+      "max": 100,
+      "vendor": "Bao Bì Phương Nam",
+      "leadTime": 2,
+      "category": "Bao bì",
+      "trigger": "manual"
+    }
+  ],
+  "workCenters": [
+    {
+      "code": "WC-IN",
+      "hourlyCost": 120000
+    },
+    {
+      "code": "WC-GC",
+      "hourlyCost": 80000
+    },
+    {
+      "code": "WC-DG",
+      "hourlyCost": 60000
+    }
+  ],
+  "fg": [
+    {
+      "code": "TP-DT01",
+      "name": "Card visit – hộp 100 chiếc",
+      "uom": "Hộp",
+      "price": 39000,
+      "category": "Danh thiếp",
+      "components": [
+        {
+          "code": "VT-GI01",
+          "qty": 5
+        },
+        {
+          "code": "VT-MU01",
+          "qty": 2
+        },
+        {
+          "code": "VT-MU02",
+          "qty": 2
+        },
+        {
+          "code": "VT-MU03",
+          "qty": 2
+        },
+        {
+          "code": "VT-MU04",
+          "qty": 2
+        },
+        {
+          "code": "VT-BB01",
+          "qty": 1
+        }
+      ],
+      "minutes": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "code": "TP-TR01",
+      "name": "Tờ rơi A3",
+      "uom": "Tờ",
+      "price": 4500,
+      "category": "Tờ rơi, Poster, Menu",
+      "components": [
+        {
+          "code": "VT-GI02",
+          "qty": 1
+        },
+        {
+          "code": "VT-MU01",
+          "qty": 0.2
+        },
+        {
+          "code": "VT-MU02",
+          "qty": 0.2
+        },
+        {
+          "code": "VT-MU03",
+          "qty": 0.2
+        },
+        {
+          "code": "VT-MU04",
+          "qty": 0.2
+        }
+      ],
+      "minutes": [
+        0.3,
+        0.2,
+        0.1
+      ]
+    },
+    {
+      "code": "TP-PS01",
+      "name": "Poster A3",
+      "uom": "Tờ",
+      "price": 8000,
+      "category": "Tờ rơi, Poster, Menu",
+      "components": [
+        {
+          "code": "VT-GI03",
+          "qty": 1
+        },
+        {
+          "code": "VT-MU01",
+          "qty": 0.4
+        },
+        {
+          "code": "VT-MU02",
+          "qty": 0.4
+        },
+        {
+          "code": "VT-MU03",
+          "qty": 0.4
+        },
+        {
+          "code": "VT-MU04",
+          "qty": 0.4
+        }
+      ],
+      "minutes": [
+        0.5,
+        0.3,
+        0.2
+      ]
+    },
+    {
+      "code": "TP-MN01",
+      "name": "Menu cán bóng A3",
+      "uom": "Tờ",
+      "price": 12000,
+      "category": "Tờ rơi, Poster, Menu",
+      "components": [
+        {
+          "code": "VT-GI03",
+          "qty": 1
+        },
+        {
+          "code": "VT-MU01",
+          "qty": 0.5
+        },
+        {
+          "code": "VT-MU02",
+          "qty": 0.5
+        },
+        {
+          "code": "VT-MU03",
+          "qty": 0.5
+        },
+        {
+          "code": "VT-MU04",
+          "qty": 0.5
+        },
+        {
+          "code": "VT-MN01",
+          "qty": 0.13
+        }
+      ],
+      "minutes": [
+        0.6,
+        0.6,
+        0.2
+      ]
+    },
+    {
+      "code": "TP-TN01",
+      "name": "Tem decal A3",
+      "uom": "Tờ",
+      "price": 12000,
+      "category": "Tem nhãn",
+      "components": [
+        {
+          "code": "VT-DC01",
+          "qty": 1
+        },
+        {
+          "code": "VT-MU01",
+          "qty": 0.5
+        },
+        {
+          "code": "VT-MU02",
+          "qty": 0.5
+        },
+        {
+          "code": "VT-MU03",
+          "qty": 0.5
+        },
+        {
+          "code": "VT-MU04",
+          "qty": 0.5
+        }
+      ],
+      "minutes": [
+        0.6,
+        0.5,
+        0.2
+      ]
+    },
+    {
+      "code": "TP-TH01",
+      "name": "Thiệp cưới ép kim – bộ 10",
+      "uom": "Bộ",
+      "price": 60000,
+      "category": "Thiệp",
+      "components": [
+        {
+          "code": "VT-GI05",
+          "qty": 5
+        },
+        {
+          "code": "VT-MU01",
+          "qty": 1
+        },
+        {
+          "code": "VT-MU02",
+          "qty": 1
+        },
+        {
+          "code": "VT-MU03",
+          "qty": 1
+        },
+        {
+          "code": "VT-MU04",
+          "qty": 1
+        },
+        {
+          "code": "VT-MN03",
+          "qty": 0.05
+        },
+        {
+          "code": "VT-BB02",
+          "qty": 1
+        }
+      ],
+      "minutes": [
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "code": "TP-BN01",
+      "name": "Biên nhận 50 tờ",
+      "uom": "Quyển",
+      "price": 70000,
+      "category": "Biên nhận",
+      "components": [
+        {
+          "code": "VT-GI04",
+          "qty": 50
+        },
+        {
+          "code": "VT-MU04",
+          "qty": 2
+        },
+        {
+          "code": "VT-BB03",
+          "qty": 1
+        }
+      ],
+      "minutes": [
+        3,
+        2,
+        1
+      ]
+    }
+  ],
+  "services": [
+    {
+      "code": "DV-TK01",
+      "name": "Thiết kế mẫu in (gói)",
+      "price": 80000,
+      "category": "Thiết kế",
+      "createOnOrder": "task"
+    },
+    {
+      "code": "DV-KF01",
+      "name": "Kiểm file có sẵn",
+      "price": 0,
+      "category": "Thiết kế",
+      "createOnOrder": "task"
+    },
+    {
+      "code": "DV-VC01",
+      "name": "Phí vận chuyển",
+      "price": 30000,
+      "category": "Vận chuyển",
+      "createOnOrder": "none"
+    }
+  ]
+}

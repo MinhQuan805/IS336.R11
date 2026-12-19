@@ -1,0 +1,134 @@
+{
+  "model_name": "base.automation",
+  "domain": "[]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 1,
+          "name": "Nhắc nhở báo giá sau 3 ngày",
+          "active": true,
+          "model_id": [
+            2085,
+            "Sales Order"
+          ],
+          "trigger": "on_time_updated",
+          "trg_date_id": [
+            8106,
+            "Last Updated on (Sales Order)"
+          ],
+          "trg_date_range": 3,
+          "trg_date_range_type": "minutes",
+          "filter_domain": "[(\"state\", \"=\", \"sent\")]"
+        },
+        {
+          "id": 2,
+          "name": "Tự hủy báo giá sau 10 ngày",
+          "active": true,
+          "model_id": [
+            2085,
+            "Sales Order"
+          ],
+          "trigger": "on_time_updated",
+          "trg_date_id": [
+            8106,
+            "Last Updated on (Sales Order)"
+          ],
+          "trg_date_range": 5,
+          "trg_date_range_type": "minutes",
+          "filter_domain": "[(\"state\", \"=\", \"sent\")]"
+        },
+        {
+          "id": 3,
+          "name": "Nhắc thanh toán",
+          "active": true,
+          "model_id": [
+            1813,
+            "Journal Entry"
+          ],
+          "trigger": "on_time_updated",
+          "trg_date_id": [
+            5026,
+            "Last Updated on (Journal Entry)"
+          ],
+          "trg_date_range": 3,
+          "trg_date_range_type": "day",
+          "filter_domain": "[\"&\", \"&\", (\"move_type\", \"=\", \"out_invoice\"), (\"state\", \"=\", \"posted\"), (\"payment_state\", \"=\", \"not_paid\")]"
+        },
+        {
+          "id": 4,
+          "name": "Thông báo hủy đơn",
+          "active": true,
+          "model_id": [
+            1813,
+            "Journal Entry"
+          ],
+          "trigger": "on_time_updated",
+          "trg_date_id": [
+            5026,
+            "Last Updated on (Journal Entry)"
+          ],
+          "trg_date_range": 10,
+          "trg_date_range_type": "day",
+          "filter_domain": "[\"&\", \"&\", (\"state\", \"=\", \"posted\"), (\"payment_state\", \"=\", \"not_paid\"), (\"move_type\", \"=\", \"out_invoice\")]"
+        },
+        {
+          "id": 5,
+          "name": "TN-A01: Chốt giá -> Tạo/Liên kết Task Dự án",
+          "active": true,
+          "model_id": [
+            3728,
+            "Lead"
+          ],
+          "trigger": "on_time_updated",
+          "trg_date_id": [
+            19272,
+            "Last Updated on (Lead)"
+          ],
+          "trg_date_range": 1,
+          "trg_date_range_type": "minutes",
+          "filter_domain": "[('stage_id', '=', 5)]"
+        },
+        {
+          "id": 6,
+          "name": "TN-A04: Mẫu duyệt -> Nhắc xác nhận SO và thu tiền",
+          "active": true,
+          "model_id": [
+            4318,
+            "Task"
+          ],
+          "trigger": "on_time_updated",
+          "trg_date_id": [
+            20370,
+            "Last Updated On (Task)"
+          ],
+          "trg_date_range": 1,
+          "trg_date_range_type": "minutes",
+          "filter_domain": "[('stage_id', '=', 55)]"
+        },
+        {
+          "id": 7,
+          "name": "TN-A08: Đóng gói xong -> Báo sẵn sàng giao",
+          "active": true,
+          "model_id": [
+            4318,
+            "Task"
+          ],
+          "trigger": "on_time_updated",
+          "trg_date_id": [
+            20370,
+            "Last Updated On (Task)"
+          ],
+          "trg_date_range": 1,
+          "trg_date_range_type": "minutes",
+          "filter_domain": "[('stage_id', '=', 62)]"
+        }
+      ],
+      "total_count": 7
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Automation Rule"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": \"Successfully created records: [{'id': 6, 'name': 'Nguyễn Minh Khang (Demo)'}, {'id': 7, 'name': 'Trần Thanh Vy (Demo)'}, {'id': 8, 'name': 'Lê Hoàng Phúc (Demo)'}, {'id': 9, 'name': 'Phạm Quốc Huy (Demo)'}, {'id': 10, 'name': 'Nguyễn Tuấn Kiệt (Demo)'}, {'id': 11, 'name': 'Võ Thị Ngọc Hân (Demo)'}, {'id': 12, 'name': 'Trần Gia Bảo (Demo)'}, {'id': 13, 'name': 'Lê Đức Anh (Demo)'}]\", \"client_tool\": {\"name\": \"reload\", \"oneway\": true}, \"summary\": {\"icon\": \"edit_square\", \"text\": \"Created records in Employee\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

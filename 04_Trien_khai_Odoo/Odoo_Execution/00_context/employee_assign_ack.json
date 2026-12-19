@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": \"Success\", \"client_tool\": {\"name\": \"reload\", \"oneway\": true}, \"summary\": {\"icon\": \"edit\", \"text\": \"Updated records\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

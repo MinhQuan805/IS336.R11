@@ -1,0 +1,246 @@
+{
+  "model_name": "account.move",
+  "domain": "[('company_id','=',1),('move_type','in',['out_invoice','out_refund','in_invoice','in_refund'])]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 47,
+          "name": false,
+          "state": "draft",
+          "payment_state": "not_paid",
+          "move_type": "in_invoice",
+          "amount_total": 880000,
+          "invoice_origin": "P00004",
+          "partner_id": [
+            44,
+            "Công Ty TNHH Sản Xuất & Thương Mại Thanh Thanh"
+          ]
+        },
+        {
+          "id": 41,
+          "name": "INV/2026/00010",
+          "state": "cancel",
+          "payment_state": "not_paid",
+          "move_type": "out_invoice",
+          "amount_total": 550000,
+          "invoice_origin": false,
+          "partner_id": [
+            44,
+            "Công Ty TNHH Sản Xuất & Thương Mại Thanh Thanh"
+          ]
+        },
+        {
+          "id": 36,
+          "name": "INV/2026/00009",
+          "state": "posted",
+          "payment_state": "paid",
+          "move_type": "out_invoice",
+          "amount_total": 374000,
+          "invoice_origin": "S00029",
+          "partner_id": [
+            35,
+            "Công ty An Phát"
+          ]
+        },
+        {
+          "id": 42,
+          "name": "BILL/2026/11/0003",
+          "state": "posted",
+          "payment_state": "not_paid",
+          "move_type": "in_invoice",
+          "amount_total": 1100000,
+          "invoice_origin": false,
+          "partner_id": [
+            26,
+            "Công ty TNHH Giấy Tân Phát (Cần Thơ)"
+          ]
+        },
+        {
+          "id": 29,
+          "name": "BILL/2026/11/0002",
+          "state": "posted",
+          "payment_state": "paid",
+          "move_type": "in_invoice",
+          "amount_total": 770000,
+          "invoice_origin": false,
+          "partner_id": [
+            44,
+            "Công Ty TNHH Sản Xuất & Thương Mại Thanh Thanh"
+          ]
+        },
+        {
+          "id": 27,
+          "name": "BILL/2026/11/0001",
+          "state": "posted",
+          "payment_state": "not_paid",
+          "move_type": "in_invoice",
+          "amount_total": 770000,
+          "invoice_origin": false,
+          "partner_id": [
+            26,
+            "Công ty TNHH Giấy Tân Phát (Cần Thơ)"
+          ]
+        },
+        {
+          "id": 23,
+          "name": "INV/2026/00008",
+          "state": "posted",
+          "payment_state": "paid",
+          "move_type": "out_invoice",
+          "amount_total": 4950000,
+          "invoice_origin": "S00028",
+          "partner_id": [
+            35,
+            "Công ty An Phát"
+          ]
+        },
+        {
+          "id": 22,
+          "name": "INV/2026/00007",
+          "state": "posted",
+          "payment_state": "in_payment",
+          "move_type": "out_invoice",
+          "amount_total": 4275000,
+          "invoice_origin": "S00025",
+          "partner_id": [
+            30,
+            "Nguyễn An"
+          ]
+        },
+        {
+          "id": 21,
+          "name": "INV/2026/00006",
+          "state": "posted",
+          "payment_state": "in_payment",
+          "move_type": "out_invoice",
+          "amount_total": 38500,
+          "invoice_origin": "S00024",
+          "partner_id": [
+            21,
+            "Công ty TNHH Thương mại Sao Việt"
+          ]
+        },
+        {
+          "id": 19,
+          "name": "INV/2026/00005",
+          "state": "posted",
+          "payment_state": "in_payment",
+          "move_type": "out_invoice",
+          "amount_total": 940000,
+          "invoice_origin": "S00024",
+          "partner_id": [
+            21,
+            "Công ty TNHH Thương mại Sao Việt"
+          ]
+        },
+        {
+          "id": 10,
+          "name": "INV/2026/00004",
+          "state": "cancel",
+          "payment_state": "not_paid",
+          "move_type": "out_invoice",
+          "amount_total": 550000,
+          "invoice_origin": false,
+          "partner_id": [
+            16,
+            "Anh A"
+          ]
+        },
+        {
+          "id": 11,
+          "name": "INV/2026/00003",
+          "state": "cancel",
+          "payment_state": "not_paid",
+          "move_type": "out_invoice",
+          "amount_total": 126000,
+          "invoice_origin": "S00021",
+          "partner_id": [
+            30,
+            "Nguyễn An"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "INV/2026/00002",
+          "state": "cancel",
+          "payment_state": "not_paid",
+          "move_type": "out_invoice",
+          "amount_total": 550000,
+          "invoice_origin": "S00023",
+          "partner_id": [
+            3,
+            "Cao Thái Bảo"
+          ]
+        },
+        {
+          "id": 8,
+          "name": "INV/2026/00001",
+          "state": "cancel",
+          "payment_state": "not_paid",
+          "move_type": "out_invoice",
+          "amount_total": 11000,
+          "invoice_origin": "S00022",
+          "partner_id": [
+            13,
+            "Châu Hải Hàm"
+          ]
+        },
+        {
+          "id": 13,
+          "name": false,
+          "state": "draft",
+          "payment_state": "not_paid",
+          "move_type": "in_invoice",
+          "amount_total": 30000,
+          "invoice_origin": false,
+          "partner_id": false
+        },
+        {
+          "id": 6,
+          "name": false,
+          "state": "draft",
+          "payment_state": "not_paid",
+          "move_type": "in_invoice",
+          "amount_total": 2850000,
+          "invoice_origin": false,
+          "partner_id": [
+            28,
+            "Điện lực Ninh Kiều - EVN Cần Thơ"
+          ]
+        },
+        {
+          "id": 5,
+          "name": false,
+          "state": "draft",
+          "payment_state": "not_paid",
+          "move_type": "in_invoice",
+          "amount_total": 3960000,
+          "invoice_origin": false,
+          "partner_id": [
+            27,
+            "Công ty TNHH Thiết Bị & Mực In Miền Tây"
+          ]
+        },
+        {
+          "id": 4,
+          "name": false,
+          "state": "draft",
+          "payment_state": "not_paid",
+          "move_type": "in_invoice",
+          "amount_total": 3960000,
+          "invoice_origin": false,
+          "partner_id": [
+            26,
+            "Công ty TNHH Giấy Tân Phát (Cần Thơ)"
+          ]
+        }
+      ],
+      "total_count": 18
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Journal Entry"
+    }
+  }
+}

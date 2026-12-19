@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": {\"records\": [{\"id\": 31, \"name\": \"S00031\", \"state\": \"cancel\"}, {\"id\": 30, \"name\": \"S00030\", \"state\": \"cancel\"}, {\"id\": 26, \"name\": \"S00026\", \"state\": \"cancel\"}, {\"id\": 20, \"name\": \"S00020\", \"state\": \"cancel\"}, {\"id\": 19, \"name\": \"S00019\", \"state\": \"cancel\"}, {\"id\": 18, \"name\": \"S00018\", \"state\": \"cancel\"}, {\"id\": 17, \"name\": \"S00017\", \"state\": \"cancel\"}, {\"id\": 16, \"name\": \"S00016\", \"state\": \"cancel\"}, {\"id\": 15, \"name\": \"S00015\", \"state\": \"cancel\"}, {\"id\": 14, \"name\": \"S00014\", \"state\": \"cancel\"}, {\"id\": 13, \"name\": \"S00013\", \"state\": \"cancel\"}, {\"id\": 12, \"name\": \"S00012\", \"state\": \"cancel\"}, {\"id\": 11, \"name\": \"S00011\", \"state\": \"cancel\"}, {\"id\": 10, \"name\": \"S00010\", \"state\": \"cancel\"}, {\"id\": 9, \"name\": \"S00009\", \"state\": \"cancel\"}, {\"id\": 8, \"name\": \"S00008\", \"state\": \"cancel\"}, {\"id\": 3, \"name\": \"S00003\", \"state\": \"cancel\"}], \"total_count\": 17}, \"summary\": {\"icon\": \"search\", \"text\": \"Searched records in Sales Order\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

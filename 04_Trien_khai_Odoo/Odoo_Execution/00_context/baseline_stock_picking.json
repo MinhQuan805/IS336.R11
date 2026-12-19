@@ -1,0 +1,153 @@
+{
+  "model_name": "stock.picking",
+  "domain": "[('company_id','=',1)]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 2,
+          "name": "INT/00001",
+          "origin": "S00001",
+          "state": "assigned",
+          "sale_id": [
+            1,
+            "S00001"
+          ],
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 1,
+          "name": "WH/OUT/00001",
+          "origin": "S00002",
+          "state": "cancel",
+          "sale_id": false,
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 3,
+          "name": "WH/OUT/00003",
+          "origin": "S00007",
+          "state": "assigned",
+          "sale_id": [
+            7,
+            "S00007"
+          ],
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 4,
+          "name": "WH/INT/00001",
+          "origin": "TN-UAT-01",
+          "state": "draft",
+          "sale_id": false,
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 5,
+          "name": "WH/OUT/00004",
+          "origin": "S00022",
+          "state": "done",
+          "sale_id": [
+            22,
+            "S00022"
+          ],
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 6,
+          "name": "WH/OUT/00005",
+          "origin": "S00024",
+          "state": "cancel",
+          "sale_id": false,
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 8,
+          "name": "WH/OUT/00007",
+          "origin": "S00024",
+          "state": "assigned",
+          "sale_id": [
+            24,
+            "S00024"
+          ],
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 9,
+          "name": "WH/OUT/00008",
+          "origin": "S00025",
+          "state": "cancel",
+          "sale_id": [
+            25,
+            "S00025"
+          ],
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 10,
+          "name": "WH/OUT/00009",
+          "origin": "S00028",
+          "state": "assigned",
+          "sale_id": [
+            28,
+            "S00028"
+          ],
+          "purchase_id": false,
+          "carrier_id": [
+            2,
+            "Viettel Post"
+          ]
+        },
+        {
+          "id": 13,
+          "name": "WH/OUT/00010",
+          "origin": "S00029",
+          "state": "done",
+          "sale_id": [
+            29,
+            "S00029"
+          ],
+          "purchase_id": false,
+          "carrier_id": false
+        },
+        {
+          "id": 12,
+          "name": "WH/IN/00002",
+          "origin": "P00004 - BG-GIAY-001",
+          "state": "assigned",
+          "sale_id": false,
+          "purchase_id": [
+            4,
+            "P00004 (BG-GIAY-001)"
+          ],
+          "carrier_id": false
+        },
+        {
+          "id": 11,
+          "name": "WH/IN/00001",
+          "origin": "P00004 - BG-GIAY-001",
+          "state": "done",
+          "sale_id": false,
+          "purchase_id": [
+            4,
+            "P00004 (BG-GIAY-001)"
+          ],
+          "carrier_id": false
+        }
+      ],
+      "total_count": 12
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Transfer"
+    }
+  }
+}

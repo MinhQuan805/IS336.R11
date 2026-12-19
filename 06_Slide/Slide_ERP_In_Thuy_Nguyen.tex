@@ -1,0 +1,780 @@
+% !TeX program = xelatex
+% Biên dịch bằng XeLaTeX hai lần: xelatex -interaction=nonstopmode -halt-on-error Slide_ERP_In_Thuy_Nguyen_final.tex
+% Mẫu thiết kế: IS405.R11-Big-Data/docs/report/slide/main.tex
+% Nếu có FrontBackground.pdf và Background.pdf (thư mục images/ hoặc cạnh .tex),
+% slide sẽ dùng chính nền mẫu. Không có nền vẫn biên dịch được.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usefonttheme{structurebold}
+\usefonttheme[onlymath]{serif}
+
+\definecolor{MainColor}{HTML}{306AFF}
+\definecolor{TextSoft}{HTML}{4A5568}
+\definecolor{GoodGreen}{HTML}{1B7F4B}
+\definecolor{BadRed}{HTML}{C0392B}
+\usecolortheme[named=MainColor]{structure}
+\setbeamercolor{title}{fg=MainColor,bg=}
+\setbeamercolor{frametitle}{fg=MainColor,bg=}
+\setbeamercolor{block title}{fg=white,bg=MainColor}
+\setbeamercolor{block body}{bg=MainColor!6}
+\setbeamercolor{block title alerted}{fg=white,bg=BadRed}
+\setbeamercolor{block body alerted}{bg=BadRed!5}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{itemize subitem}[circle]
+\setbeamertemplate{enumerate items}[circle]
+\setbeamertemplate{section in toc}[circle]
+\setbeamertemplate{subsection in toc}[square]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{title page}[default][rounded=true,shadow=false]
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+
+\usepackage{fontspec}
+\IfFontExistsTF{Arial}{\setsansfont{Arial}}{\setsansfont{TeX Gyre Heros}}
+\IfFontExistsTF{Roboto-Regular.otf}{%
+  \setmainfont{Roboto}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+}{\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{Roboto-Black.otf}{\newfontfamily\blackfont{Roboto-Black.otf}}{\newcommand{\blackfont}{\sffamily\bfseries}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{ragged2e}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{1em}
+\usepackage{etoolbox}
+\addtobeamertemplate{itemize/enumerate body begin}{}{\RaggedRight}
+\addtobeamertemplate{block begin}{}{\RaggedRight}
+\AtBeginEnvironment{column}{\RaggedRight}
+
+\newcommand{\good}[1]{\textcolor{GoodGreen}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{BadRed}{\textbf{#1}}}
+\newcommand{\muted}[1]{{\footnotesize\color{TextSoft}#1}}
+\newcommand{\textblack}[1]{{\blackfont #1}}
+\newcommand{\source}[1]{\vfill{\scriptsize\color{TextSoft}\RaggedRight #1\par}}
+\newcommand{\card}[2]{\begin{block}{#1}#2\end{block}}
+\newcommand{\metric}[2]{\textcolor{MainColor}{\LARGE\bfseries #1}\\[-1pt]{\small #2}}
+\newcommand{\bp}[1]{\textcolor{MainColor}{\textbf{#1}}}
+\newcommand{\erpbg}[1]{%
+  \IfFileExists{images/#1}{\includegraphics[width=\paperwidth,height=\paperheight]{images/#1}}{%
+  \IfFileExists{#1}{\includegraphics[width=\paperwidth,height=\paperheight]{#1}}{%
+  \IfFileExists{slide tham khảo từ big/images/#1}{\includegraphics[width=\paperwidth,height=\paperheight]{slide tham khảo từ big/images/#1}}{%
+  \IfFileExists{Đồ án/slide tham khảo từ big/images/#1}{\includegraphics[width=\paperwidth,height=\paperheight]{Đồ án/slide tham khảo từ big/images/#1}}{%
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[MainColor!8] (current page.north west) rectangle ([yshift=-0.09cm]current page.north east);
+    \end{tikzpicture}}}}}%
+}
+\tikzset{
+  erpstep/.style={draw=MainColor,fill=MainColor!8,rounded corners=3pt,text width=2.35cm,minimum height=1.05cm,align=center,font=\small},
+  erpwide/.style={erpstep,text width=3.25cm},
+  erpdec/.style={diamond,draw=MainColor,fill=MainColor!8,aspect=2,text width=1.35cm,inner sep=0.5pt,align=center,font=\scriptsize},
+  erpcore/.style={draw=MainColor,fill=MainColor,text=white,rounded corners=3pt,text width=2.35cm,minimum height=1cm,align=center,font=\small\bfseries},
+  erpfail/.style={draw=BadRed,fill=BadRed!5,rounded corners=3pt,text width=2.25cm,minimum height=0.8cm,align=center,font=\scriptsize},
+  erparr/.style={-{Stealth[length=2mm]},line width=0.8pt,draw=MainColor},
+  erpdashedarr/.style={erparr,dashed},
+  erpbadarr/.style={-{Stealth[length=2mm]},line width=0.7pt,draw=BadRed},
+}
+\title[ERP In Thủy Nguyên]{\texorpdfstring{
+  \vspace*{0.45cm}
+  \textblack{\small BÁO CÁO ĐỒ ÁN MÔN HỌC}\\[0.13cm]
+  \textblack{\Large TRIỂN KHAI HỆ THỐNG ERP}\\[0.08cm]
+  \textblack{\normalsize CHO DOANH NGHIỆP TƯ NHÂN IN THỦY NGUYÊN}\\[0.15cm]
+  \textcolor{TextSoft}{\small Nền tảng Odoo Education}
+}{Triển khai hệ thống ERP cho DNTN In Thủy Nguyên}}
+\subtitle{}
+\author[Nhóm đồ án IS336.R11]{\texorpdfstring{
+  \footnotesize
+  \textbf{Môn:} Hoạch định nguồn lực doanh nghiệp (IS336.R11)\\[0.08cm]
+  \textbf{Sinh viên thực hiện:}\\
+  Cao Thái Bảo \enspace--\enspace Vũ Lê Minh Anh \enspace--\enspace Châu Hải Hàm\\
+  Mai Thị Hoài Linh \enspace--\enspace Võ Minh Quân
+}{Cao Thái Bảo; Vũ Lê Minh Anh; Châu Hải Hàm; Mai Thị Hoài Linh; Võ Minh Quân}}
+\institute[UIT]{\texorpdfstring{\footnotesize Đại học Quốc gia Thành phố Hồ Chí Minh\\Trường Đại học Công nghệ Thông tin}{Trường Đại học Công nghệ Thông tin, ĐHQG-HCM}}
+\date[12/2026]{\footnotesize Tháng 12 năm 2026}
+
+\begin{document}
+
+\setbeamertemplate{background canvas}{\erpbg{FrontBackground.pdf}}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+\setbeamertemplate{background canvas}{\erpbg{Background.pdf}}
+
+% 02 — Agenda
+\begin{frame}{Nội dung}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.48\textwidth}
+    \tableofcontents[hideallsubsections,sections={1-3}]
+  \column{0.48\textwidth}
+    \tableofcontents[hideallsubsections,sections={4-6}]
+  \end{columns}
+\end{frame}
+
+% =========================================================
+\section{Giới thiệu và bài toán}
+% =========================================================
+% 03
+\begin{frame}{Doanh nghiệp và hiện trạng}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.48\textwidth}
+    \begin{block}{DNTN In Thủy Nguyên}
+      \begin{itemize}
+        \item 138 Nguyễn Thị Minh Khai, Ninh Kiều, Cần Thơ.
+        \item Thiết kế, in ấn, gia công và giao nhận ấn phẩm.
+        \item Sản phẩm: danh thiếp, tờ rơi, poster, menu, tem, thiệp và biên nhận.
+      \end{itemize}
+    \end{block}
+    \vspace{0.15cm}
+    \metric{15--30}{đơn/ngày theo khảo sát}
+  \column{0.48\textwidth}
+    \begin{block}{Hiện trạng AS-IS}
+      \begin{itemize}
+        \item Excel, Zalo, sổ sách và file cục bộ.
+        \item Đơn khác nhau về mẫu, giấy, số lượng, gia công và hạn giao.
+        \item Thông tin bị chia giữa kinh doanh, thiết kế, kế toán, kho và xưởng.
+      \end{itemize}
+    \end{block}
+    \vspace{0.15cm}
+    \metric{15--30 phút}{tìm lại đơn cũ theo khảo sát}
+  \end{columns}
+  \source{Nguồn: Phỏng vấn doanh nghiệp; PROJECT HUB. Số liệu hiện trạng, chưa phải KPI sau triển khai.}
+\end{frame}
+
+% 04
+\begin{frame}{Nỗi đau và mục tiêu số hóa}
+  \small
+  \begin{tabular}{@{}L{0.40\textwidth}L{0.55\textwidth}@{}}
+    \toprule
+    \textbf{Vấn đề hiện tại} & \textbf{Mục tiêu ERP} \\\midrule
+    Báo giá, khách hàng phân tán & CRM và Sales dùng một hồ sơ, bảng giá chuẩn.\\[5pt]
+    Nhầm phiên bản mẫu in & Task lưu lịch sử file; duyệt đúng bản mới nhất.\\[5pt]
+    Chậm thông tin khách đã trả tiền & Hóa đơn, đối chiếu thu đủ trước khi in.\\[5pt]
+    Thiếu vật tư / khó theo dõi xưởng & Forecast, Min--Max, BoM, Work Order và QC.\\[5pt]
+    Sai giao nhận, báo cáo khó truy vết & Giao hàng, kế toán và KPI nối với SO.\\[5pt]
+    Bảo trì phản ứng sau khi hỏng & Lịch phòng ngừa, yêu cầu sửa chữa, điều độ.\\
+    \bottomrule
+  \end{tabular}
+  \begin{block}{Mục tiêu trọng tâm}
+    \textbf{Một mã đơn xuyên suốt} từ tiếp nhận yêu cầu đến thiết kế, thanh toán, sản xuất, giao hàng và báo cáo.
+  \end{block}
+\end{frame}
+
+% 05
+\begin{frame}{Cơ cấu tổ chức và phạm vi triển khai}
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[erpcore,text width=4.7cm] (boss) at (0,0) {Ban giám đốc};
+    \node[erpstep,text width=2.15cm,minimum height=.7cm] (sales) at (-1.55,-1.25) {Kinh doanh -- CSKH};
+    \node[erpstep,text width=2.15cm,minimum height=.7cm] (design) at (1.55,-1.25) {Thiết kế};
+    \node[erpstep,text width=2.15cm,minimum height=.7cm] (store) at (-1.55,-2.45) {Kho -- Mua hàng};
+    \node[erpstep,text width=2.15cm,minimum height=.7cm] (account) at (1.55,-2.45) {Kế toán};
+    \node[erpstep,text width=2.15cm,minimum height=.7cm] (prod) at (-1.55,-3.65) {Sản xuất};
+    \node[erpstep,text width=2.15cm,minimum height=.7cm] (maint) at (1.55,-3.65) {Kỹ thuật -- Bảo trì};
+    \draw[MainColor,line width=.7pt] (boss.south) -- (0,-4.25);
+    \foreach \n in {sales,store,prod} {\draw[MainColor,line width=.7pt] (0,0 |- \n.east) -- (\n.east);}
+    \foreach \n in {design,account,maint} {\draw[MainColor,line width=.7pt] (0,0 |- \n.west) -- (\n.west);}
+    \node[font=\scriptsize,align=center,text=TextSoft] at (0,-4.65) {Sản xuất: tổ in, gia công, đóng gói};
+  \end{tikzpicture}
+\column{0.50\textwidth}
+  \small
+  \begin{block}{9 quy trình nghiệp vụ}
+    \begin{tabular}{@{}l L{0.76\linewidth}@{}}
+      \bp{BP01} & Tiếp nhận, tư vấn, báo giá\\
+      \bp{BP02} & Thiết kế, duyệt mẫu\\
+      \bp{BP03} & Thanh toán\\
+      \bp{BP04} & Quản lý nguyên vật liệu\\
+      \bp{BP05} & Mua hàng\\
+      \bp{BP06} & Sản xuất, QC, gia công, đóng gói\\
+      \bp{BP07} & Giao hàng\\
+      \bp{BP08} & Kế toán và báo cáo\\
+      \bp{BP09} & Bảo trì
+    \end{tabular}
+  \end{block}
+  \muted{13 hồ sơ nhân viên và 10 phòng ban/chức danh trên môi trường mô phỏng.}
+\end{columns}
+\end{frame}
+
+% =========================================================
+\section{Giải pháp ERP và mô hình sản xuất}
+% =========================================================
+% 06
+\begin{frame}{Lựa chọn nền tảng và kiến trúc Cloud ERP}
+\begin{columns}[T,onlytextwidth]
+\column{0.51\textwidth}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[erpstep,text width=2.4cm] (u1) at (-1.55,0) {Kinh doanh\\Thiết kế};
+    \node[erpstep,text width=2.4cm] (u2) at (1.55,0) {Kho / Xưởng\\Kế toán};
+    \node[erpcore,text width=5.3cm,minimum height=1.1cm] (cloud) at (0,-1.7) {Odoo Education (SaaS)};
+    \node[erpstep,text width=5.3cm,minimum height=1.2cm] (data) at (0,-3.35) {Dữ liệu và chứng từ dùng chung\\\footnotesize CRM, Sales, Project, MRP, Inventory, FI};
+    \draw[erparr] (u1) -- (cloud);
+    \draw[erparr] (u2) -- (cloud);
+    \draw[erparr] (cloud) -- (data);
+    \node[font=\scriptsize,text=TextSoft] at (0,-4.34) {Trình duyệt + Internet + phân quyền};
+  \end{tikzpicture}
+\column{0.46\textwidth}
+  \begin{block}{Cloud ERP -- lựa chọn}
+    \small
+    \begin{itemize}
+      \item Triển khai nhanh, cộng tác từ xa, không duy trì máy chủ riêng.
+      \item Dùng cơ sở dữ liệu giáo dục; chi phí hạ tầng phù hợp đồ án.
+      \item Hạn chế: phụ thuộc Internet, quyền và khả năng tùy biến SaaS.
+    \end{itemize}
+  \end{block}
+  \muted{\textbf{So với On-premise/Hybrid:} triển khai tại chỗ linh hoạt addon nhưng tăng công vận hành; hybrid cần thêm tích hợp và đồng bộ.}
+\end{columns}
+\end{frame}
+
+% 07
+\begin{frame}{Tại sao sử dụng mô hình Job Shop?}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.47\textwidth}
+  \begin{block}{Đặc trưng xưởng in}
+    \begin{itemize}
+      \item Nhiều loại ấn phẩm, mẫu riêng và lô khác nhau.
+      \item Chia sẻ nguồn lực in, gia công, đóng gói.
+      \item Sản xuất theo đơn, thứ tự công đoạn tùy sản phẩm.
+    \end{itemize}
+  \end{block}
+  \begin{block}{Cách triển khai}
+    \small
+    \textbf{Job Shop} là mô hình tổ chức sản xuất; sử dụng Odoo MRP, không cài thêm app Job Shop riêng.
+  \end{block}
+  \column{0.49\textwidth}
+  \centering
+  \begin{tikzpicture}
+  \node[erpwide] (so) at (0,0) {SO đã xác nhận};
+  \node[erpcore,text width=3.25cm] (mo) at (0,-1.4) {MTO $\rightarrow$ MO};
+  \node[erpstep,text width=1.55cm] (a) at (-2.0,-3.0) {In};
+  \node[erpstep,text width=1.55cm] (b) at (0,-3.0) {Gia công};
+  \node[erpstep,text width=1.55cm] (c) at (2.0,-3.0) {Đóng gói};
+  \draw[erparr] (so)--(mo);
+  \draw[erparr] (mo.south)--++(0,-.25)-|(a.north);
+  \draw[erparr] (a)--(b);
+  \draw[erparr] (b)--(c);
+  \node[font=\scriptsize,text=TextSoft,align=center] at (0,-4.1) {BoM xác định vật tư và công đoạn\\Min--Max: dự trữ nguyên vật liệu};
+  \end{tikzpicture}
+  \end{columns}
+  \source{Project quản lý mẫu; MRP quản lý tiêu hao và thành phẩm, tránh ghi trùng.}
+\end{frame}
+
+% =========================================================
+\section{Quy trình nghiệp vụ tích hợp}
+% =========================================================
+% 08
+\begin{frame}{Luồng TO-BE: một đơn hàng xuyên suốt}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \node[erpstep] (crm) at (-5.6,0) {\textbf{BP01}\\CRM / Báo giá};
+    \node[erpcore] (so) at (-2.8,0) {Confirm SO};
+    \node[erpstep] (design) at (0,0) {\textbf{BP02}\\Duyệt mẫu};
+    \node[erpstep] (pay) at (2.8,0) {\textbf{BP03}\\Thu đủ tiền};
+    \node[erpstep] (stock) at (5.6,0) {\textbf{BP04}\\Kiểm vật tư};
+    \draw[erparr] (crm)--(so); \draw[erparr] (so)--(design);
+    \draw[erparr] (design)--(pay); \draw[erparr] (pay)--(stock);
+    \node[erpfail] (buy) at (5.6,-1.65) {BP05: Mua / QC nhận};
+    \draw[erpbadarr] (stock.east)--++(.2,0)|-(buy.east);
+    \draw[erparr] (buy.west)--++(-.28,0)|-(stock.south);
+    \node[erpcore] (gate) at (2.8,-1.85) {Đủ điều kiện in};
+    \draw[erparr] (stock.south west)--(gate.north east);
+    \node[erpstep] (mrp) at (0,-1.85) {\textbf{BP06}\\MO / QC / Gói};
+    \draw[erparr] (gate)--(mrp);
+    \draw[erpdashedarr] (so.south)--++(0,-.4)-|(mrp.north);
+    \node[erpstep] (delivery) at (-2.8,-1.85) {\textbf{BP07}\\Giao hàng};
+    \node[erpstep] (report) at (-5.6,-1.85) {\textbf{BP08}\\Kế toán / Báo cáo};
+    \draw[erparr] (mrp)--(delivery); \draw[erparr] (delivery)--(report);
+    \node[erpstep,text width=3cm,minimum height=.8cm] (mnt) at (0,-3.32) {\textbf{BP09} Bảo trì thiết bị};
+    \draw[erpdashedarr] (mnt)--(mrp);
+    \node[font=\scriptsize,text=TextSoft,align=center] at (-4.1,-3.3) {Nét đứt: MO có thể sinh sớm,\\bảo trì hỗ trợ năng lực};
+    \node[font=\scriptsize,text=BadRed,align=center] at (4.1,-3.3) {Thiếu vật tư: mua và kiểm nhận;\\không tự giải phóng sản xuất};
+  \end{tikzpicture}
+  \begin{block}{Cổng kiểm soát trước in}
+    \small Mẫu mới nhất đã duyệt + thu đủ tiền đã đối chiếu + đủ vật tư + quản đốc xác nhận.
+    \textbf{Hiện tại cổng này là thao tác quản lý, chưa khóa server-side.}
+  \end{block}
+\end{frame}
+
+% 09
+\begin{frame}{BP01 -- Tiếp nhận, tư vấn và báo giá}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.49\textwidth}
+    \begin{block}{CRM $\rightarrow$ Sales}
+      \begin{enumerate}
+        \item Ghi nhận yêu cầu, thông số, hạn giao.
+        \item Chọn khách và bảng giá, tạo báo giá từ CRM.
+        \item Chốt giá $\rightarrow$ Confirm SO; lưu quan hệ với cơ hội.
+      \end{enumerate}
+    \end{block}
+    \small \textcolor{BadRed}{Ngoại lệ:} khách yêu cầu sửa giá hoặc không phản hồi $\rightarrow$ sửa quotation, activity, lý do Lost.
+    \column{0.47\textwidth}
+    \begin{block}{Bảng giá native Odoo}
+      \small
+      \begin{tabular}{@{}L{0.49\linewidth}L{0.44\linewidth}@{}}
+        \toprule
+        Khách lẻ & Niêm yết\\[4pt]
+        Đại lý & \good{Giảm 15\%}\\[4pt]
+        Doanh nghiệp & \good{Giảm 10\%} từ 10 đơn vị\\[4pt]
+        Phí giao & 30.000 đ, không giảm\\
+        \bottomrule
+      \end{tabular}
+    \end{block}
+    \muted{Kiểm thử S00048/S00049: 9 hộp giá gốc và 10 hộp giảm 10\%. Cùng tổng trước thuế 351.000 đ.}
+  \end{columns}
+  \source{Tác nghiệp: CRM Pipeline, báo giá mở, Sales Analysis; trạng thái không phản hồi không tự hủy.}
+\end{frame}
+
+% 10
+\begin{frame}{BP02 -- Thiết kế và quản lý phiên bản}
+  \centering
+  \begin{tikzpicture}
+    \node[erpstep] (task) at (-5.3,0) {Task từ SO};
+    \node[erpstep] (v1) at (-2.6,0) {V01\\Kiểm / thiết kế};
+    \node[erpdec] (d) at (0,0) {Đạt?};
+    \node[erpcore] (ok) at (3.0,0) {Đã duyệt};
+    \node[erpstep] (v2) at (0,-1.7) {V02, V03...\\Chỉnh sửa};
+    \draw[erparr] (task)--(v1); \draw[erparr] (v1)--(d);
+    \draw[erparr] (d)--node[above,font=\scriptsize]{Có}(ok);
+    \draw[erpbadarr] (d)--node[right,font=\scriptsize]{Không}(v2);
+    \draw[erparr] (v2.west)-|(v1.south);
+    \node[erpstep,text width=2.05cm] (money) at (5.5,0) {Activity\\Kế toán};
+    \draw[erparr] (ok)--(money);
+  \end{tikzpicture}
+  \vspace{0.15cm}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.48\textwidth}
+    \begin{block}{Quản lý Task}
+    \small Stage, deadline, người phụ trách và ghi thời gian thiết kế. Dịch vụ giá cố định, giờ công đo chi phí.
+    \end{block}
+  \column{0.48\textwidth}
+    \begin{block}{Minh chứng S00033}
+    \small Hai bản PDF V01/V02, V02 được duyệt mô phỏng; 0,5 giờ = 40.000 đ. Task có hai liên kết riêng, file gốc ở Library.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% 11
+\begin{frame}{BP03 -- Thanh toán trước khi sản xuất}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.52\textwidth}
+    \begin{tikzpicture}
+      \node[erpwide] (i) at (0,0) {Invoice từ SO\\Draft $\rightarrow$ Posted};
+      \node[erpwide] (p) at (0,-1.3) {Register Payment};
+      \node[erpdec,text width=1.8cm] (d) at (0,-2.8) {Đối chiếu đủ?};
+      \node[erpcore,text width=2.25cm] (ok) at (2.55,-4.1) {Paid\\Residual = 0};
+      \node[erpfail] (no) at (-2.55,-4.1) {Hold\\Chưa đủ / In Payment};
+      \draw[erparr] (i)--(p); \draw[erparr] (p)--(d);
+      \draw[erparr] (d.east)-|node[pos=.25,above,font=\scriptsize]{Có}(ok.north);
+      \draw[erpbadarr] (d.west)-|node[pos=.25,above,font=\scriptsize]{Không}(no.north);
+    \end{tikzpicture}
+  \column{0.45\textwidth}
+    \begin{block}{Minh chứng S00033}
+      \metric{290.125 đ}{thu mô phỏng}\\[8pt]
+      \small INV/2026/00011: \good{Paid};\\ PAY00010 đối chiếu một giao dịch CSH1/2026/00001.
+    \end{block}
+    \muted{Không chuyển tiền, phát hành hóa đơn điện tử hay gửi khách thật. Không tạo payment trùng khi chưa đối chiếu.}
+  \end{columns}
+\end{frame}
+
+% 12
+\begin{frame}{BP04 \& BP05 -- Quản lý kho và mua hàng}
+  \centering
+  \begin{tikzpicture}
+    \node[erpstep] (m) at (-5.5,0) {Nhu cầu MO};
+    \node[erpdec] (d) at (-2.7,0) {Đủ NVL?};
+    \node[erpcore] (reserve) at (0,0) {Giữ vật tư};
+    \node[erpstep] (rfq) at (-2.7,-1.8) {RFQ $\rightarrow$ PO};
+    \node[erpdec] (q) at (0,-1.8) {QC đạt?};
+    \node[erpstep] (in) at (2.7,-1.8) {Receipt Done};
+    \node[erpstep] (bill) at (5.4,-1.8) {Vendor bill};
+    \node[erpfail] (f) at (0,-3.15) {Alert / giữ hàng lỗi};
+    \draw[erparr] (m)--(d); \draw[erparr] (d)--node[above,font=\scriptsize]{Có}(reserve);
+    \draw[erpbadarr] (d)--node[left,font=\scriptsize]{Không}(rfq); \draw[erparr] (rfq)--(q);
+    \draw[erparr] (q)--node[above,font=\scriptsize]{Có}(in); \draw[erparr] (in)--(bill);
+    \draw[erpbadarr] (q)--node[left,font=\scriptsize]{Không}(f);
+    \draw[erparr] (in.north)|-(reserve.east);
+  \end{tikzpicture}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.47\textwidth}
+    \begin{block}{Quản lý tồn}
+      \small 17 vật tư, 17 ngưỡng Min--Max thủ công; theo dõi forecast và reservation.
+    \end{block}
+    \column{0.49\textwidth}
+    \begin{block}{Ngoại lệ đã thực nghiệm}
+      \small P00005: giấy lỗi, QC00028 \bad{Fail}; QA00004; receipt chưa hoàn tất. P00006: nhận đạt.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% 13
+\begin{frame}{BP06 -- Sản xuất theo đơn và kiểm soát chất lượng}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.49\textwidth}
+      \begin{block}{BoM danh thiếp (1 hộp 100 chiếc)}
+      \small
+      \begin{tabular}{@{}L{0.65\linewidth}r@{}}
+        \toprule
+        Giấy Couche A3 300gsm & 5 tờ\\
+        Mực C, M, Y, K & 2 ml/loại\\
+        Hộp đóng gói & 1 cái\\
+        \bottomrule
+      \end{tabular}
+      \end{block}
+      \metric{7 BoM}{cho 7 thành phẩm}\\[0.15cm]
+      \metric{3}{Work Center}
+    \column{0.47\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[erpwide,minimum height=0.88cm] (a) at (0,0) {In kỹ thuật số};
+        \node[erpwide,minimum height=0.88cm] (b) at (0,-1.55) {Gia công hoàn thiện};
+        \node[erpwide,minimum height=0.88cm] (c) at (0,-3.10) {Đóng gói};
+        \node[erpcore,text width=3.25cm,minimum height=0.88cm] (d) at (0,-4.65) {Thành phẩm Done};
+        \draw[erparr] (a.south) -- node[midway,right=3pt,font=\scriptsize,text=TextSoft,inner sep=1pt]{QC màu/nét} (b.north);
+        \draw[erparr] (b.south) -- node[midway,right=3pt,font=\scriptsize,text=TextSoft,inner sep=1pt]{QC kích thước} (c.north);
+        \draw[erparr] (c.south) -- (d.north);
+      \end{tikzpicture}
+  \end{columns}
+  \source{QC Fail $\rightarrow$ Quality Alert, giữ lại/làm lại theo quyết định. Thiếu vật tư/máy hỏng $\rightarrow$ mua hoặc bảo trì, điều độ lại.}
+\end{frame}
+
+% 14
+\begin{frame}{BP07 \& BP08 \& BP09 -- Giao, tài chính, bảo trì}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.315\textwidth}
+      \begin{block}{BP07 -- Giao hàng}
+        \small
+        \begin{itemize}
+          \item Delivery sinh từ SO.
+          \item Kiểm đúng sản phẩm, số lượng, địa chỉ, QC.
+          \item Validate phiếu OUT; cập nhật giao đủ.
+          \item Thiếu/đổi/trả: backorder hoặc return.
+        \end{itemize}
+      \end{block}
+    \column{0.315\textwidth}
+      \begin{block}{BP08 -- Kế toán}
+        \small
+        \begin{itemize}
+          \item Hóa đơn, thu chi, công nợ.
+          \item Đối chiếu SO/PO/stock move.
+          \item Analytic, timesheet và báo cáo.
+          \item Draft không coi là doanh thu đã ghi sổ.
+        \end{itemize}
+      \end{block}
+    \column{0.315\textwidth}
+      \begin{block}{BP09 -- Bảo trì}
+        \small
+        \begin{itemize}
+          \item Preventive theo lịch; corrective khi hỏng.
+          \item Người phụ trách, thiết bị, hạn và kết quả.
+          \item Dừng/đổi máy, replan nếu chưa sửa xong.
+          \item 6 yêu cầu mô phỏng.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+  \muted{Tích hợp: chất lượng giao phụ thuộc MO hoàn tất; kế toán truy vết giao dịch; bảo trì hỗ trợ năng lực sản xuất.}
+\end{frame}
+
+% =========================================================
+\section{Dữ liệu, kiểm thử và báo cáo}
+% =========================================================
+% 15
+\begin{frame}{Master data và Transaction data}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.49\textwidth}
+      \begin{block}{Master data -- dữ liệu chủ}
+        \small
+        \begin{tabular}{@{}L{0.36\linewidth}L{0.58\linewidth}@{}}
+        \toprule
+        \textbf{Đối tượng} & \textbf{Trường chính}\\\midrule
+        Khách / NCC & Tên, nhóm, pricelist, địa chỉ\\
+        Sản phẩm & SKU, UoM, giá, route, nhóm\\
+        Nhà cung cấp & Giá, SL tối thiểu, lead time\\
+        BoM / WC & Thành phần, yield, công đoạn, phí\\
+        Kho / QC & Vị trí, min--max, phép kiểm\\
+        \bottomrule
+        \end{tabular}
+      \end{block}
+    \column{0.47\textwidth}
+      \begin{block}{Transaction data -- giao dịch}
+        \small
+        \begin{tabular}{@{}L{0.36\linewidth}L{0.58\linewidth}@{}}
+        \toprule
+        \textbf{Chứng từ} & \textbf{Trường chính}\\\midrule
+        SO / PO & Mã, đối tác, ngày, SL, giá, state\\
+        Task & SO, stage, hạn, giờ\\
+        Invoice & Tổng, residual, trạng thái\\
+        MO / QC & Origin, BoM, SL, kết quả QC\\
+        Picking & Origin, nhập/xuất, SL, state\\
+        \bottomrule
+        \end{tabular}
+      \end{block}
+  \end{columns}
+  \source{Giữ sequence Odoo: xóa 19 đơn hủy thử nghiệm không liên kết đã duyệt, giữ 5 đơn có chứng từ.}
+\end{frame}
+
+% 16
+\begin{frame}{Kết quả triển khai trên Odoo Education}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.31\textwidth}
+      \begin{block}{Kinh doanh}
+        \metric{18}{cơ hội CRM}\\[7pt]
+        \metric{17}{chứng từ bán đang hoạt động}\\[7pt]
+        {\small 10 báo giá + 7 SO}
+      \end{block}
+      \begin{block}{Thiết kế}
+        \metric{7}{task và 7 timesheet}
+      \end{block}
+    \column{0.31\textwidth}
+      \begin{block}{Sản xuất / Kho}
+        \metric{27}{mã master nòng cốt}\\[7pt]
+        \metric{7}{BoM, 3 Work Center}\\[7pt]
+        \metric{8}{MO: 2 Done, 6 chờ}
+      \end{block}
+      \begin{block}{Mua hàng}
+        \metric{5}{chứng từ: 2 PO, 3 RFQ}
+      \end{block}
+    \column{0.31\textwidth}
+      \begin{block}{Chất lượng}
+        \metric{18}{điểm kiểm soát}\\[7pt]
+        \metric{30}{checks: 11 đạt, 1 lỗi, 18 chờ}\\[7pt]
+        \metric{4}{Quality Alert}
+      \end{block}
+      \begin{block}{Bảo trì}
+        \metric{6}{yêu cầu}
+      \end{block}
+  \end{columns}
+  \source{Snapshot Odoo 18/12/2026, dữ liệu giáo dục mô phỏng; QC có bản ghi lịch sử. Chưa khẳng định production-ready.}
+\end{frame}
+
+% 17
+\begin{frame}{Minh chứng tích hợp: đơn S00033}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.49\textwidth}
+    \begin{block}{Đại lý Minh Tâm -- 5 hộp danh thiếp}
+      \small
+      \begin{tabular}{@{}L{0.59\linewidth}r@{}}
+        \toprule
+        Danh thiếp, giảm 15\% & 165.750\\
+        Thiết kế, giảm 15\% & 68.000\\
+        Phí giao & 30.000\\
+        \midrule
+        Trước thuế & 263.750\\
+        Thuế demo 10\% & 26.375\\
+        \textbf{Tổng (đ)} & \textbf{290.125}\\
+        \bottomrule
+      \end{tabular}
+    \end{block}
+    \small Sản xuất 5 hộp: 25 tờ giấy, 10 ml mỗi mực C/M/Y/K, 5 hộp bao bì.
+  \column{0.48\textwidth}
+    \begin{tikzpicture}[font=\small]
+      \node[erpwide,text width=5.5cm,minimum height=.65cm] (s) at (0,0) {S00033 -- Confirmed};
+      \node[erpwide,text width=5.5cm,minimum height=.65cm] (t) at (0,-.92) {Task 35 -- V02 duyệt};
+      \node[erpwide,text width=5.5cm,minimum height=.65cm] (i) at (0,-1.84) {INV/2026/00011 -- \good{Paid}};
+      \node[erpwide,text width=5.5cm,minimum height=.65cm] (m) at (0,-2.76) {WH/MO/00007 -- \good{Done}};
+      \node[erpwide,text width=5.5cm,minimum height=.65cm] (q) at (0,-3.68) {QC00005--07 -- \good{Pass}};
+      \node[erpcore,text width=5.5cm,minimum height=.65cm] (o) at (0,-4.60) {WH/OUT/00011 -- Done};
+      \draw[erparr] (s)--(t); \draw[erparr] (t)--(i); \draw[erparr] (i)--(m);
+      \draw[erparr] (m)--(q); \draw[erparr] (q)--(o);
+    \end{tikzpicture}
+  \end{columns}
+  \source{Các chứng từ Odoo đã kiểm tra ngày 18/12/2026. Thuế, giá, tiền và giao hàng là mô phỏng học thuật.}
+\end{frame}
+
+% 18
+\begin{frame}{Kiểm thử: luồng chuẩn và ngoại lệ}
+  \small
+  \begin{tabular}{@{}L{0.26\textwidth}L{0.47\textwidth}L{0.20\textwidth}@{}}
+  \toprule
+  \textbf{Tình huống} & \textbf{Bằng chứng} & \textbf{Kết quả}\\\midrule
+  Luồng end-to-end & S00033: mẫu, thu đủ, MO, QC, giao đủ & \good{Đạt luồng chính}\\[5pt]
+  Ngưỡng chiết khấu & S00048/49: 9 và 10 hộp; giá đúng & \good{Đạt}\\[5pt]
+  Thiếu vật tư & 2 MO chờ NVL; đi qua bổ sung/mua & Một phần\\[5pt]
+  Nhận hàng lỗi & P00005, QC00028 Fail, QA00004; giữ receipt & \good{Đã ghi nhận}\\[5pt]
+  Nhận hàng đạt & P00006 receipt Done, QC Pass; bill Draft & Một phần\\[5pt]
+  Duyệt mẫu & Rule tạo activity kế toán một lần & Đã thử một ca\\[5pt]
+  Phân quyền, DR, giá vốn & Chưa kiểm tất cả quyền, restore và valuation & \bad{Chưa đủ}\\
+  \bottomrule
+  \end{tabular}
+  \begin{block}{Phạm vi nghiệm thu}
+    \small Các ca chính và ngoại lệ nêu trên đã có dữ liệu. Chưa nghiệm thu đủ 15 ca UAT/13 rule và mọi nhánh production.
+  \end{block}
+\end{frame}
+
+% 19
+\begin{frame}{Báo cáo quản trị và dữ liệu tháng 12/2026}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.51\textwidth}
+    \centering
+    \begin{tikzpicture}[x=0.42cm,y=1cm]
+      \node[anchor=west,font=\small\bfseries] at (0,.65) {Giá trị chứng từ bán (triệu đồng)};
+      \node[anchor=east,font=\small] at (-.1,-.05) {Báo giá};
+      \fill[MainColor!45] (0,-.28) rectangle (9.144575,.18);
+      \node[anchor=west,font=\scriptsize] at (9.2,-.05) {9,145};
+      \node[anchor=east,font=\small] at (-.1,-.85) {SO};
+      \fill[MainColor] (0,-1.08) rectangle (11.103125,-.62);
+      \node[anchor=west,font=\scriptsize] at (11.15,-.85) {11,103};
+      \foreach \x in {0,5,10}{\draw[TextSoft!50] (\x,-1.18)--(\x,-1.36) node[below,font=\scriptsize]{\x};}
+      \draw[TextSoft!50] (0,-1.18)--(12,-1.18);
+    \end{tikzpicture}
+    \begin{block}{Tổng 17 chứng từ}
+      \textbf{20.247.700 đ}\\
+      \small Tổng báo giá + SO, \bad{không phải doanh thu đã ghi sổ}.
+    \end{block}
+  \column{0.45\textwidth}
+    \begin{block}{Dashboard và KPI}
+      \small
+      \begin{itemize}
+        \item Native: Sales / Purchase.
+        \item CRM: win rate, báo giá mở.
+        \item Kho: tồn dưới Min và availability.
+        \item Sản xuất: QC đạt lần đầu, tiến độ MO.
+        \item Giao: đúng hạn, đủ số lượng.
+        \item Bảo trì: đúng lịch, MTTR khi đủ dữ liệu.
+      \end{itemize}
+    \end{block}
+  \end{columns}
+  \source{Snapshot 18/12/2026. KPI hiệu quả thực cần đo pilot; dashboard hợp nhất và P\&L/valuation còn cần kiểm chứng.}
+\end{frame}
+
+% =========================================================
+\section{Triển khai, hạ tầng và an toàn}
+% =========================================================
+% 20
+\begin{frame}{Phương pháp triển khai và lộ trình}
+  \centering
+  \begin{tikzpicture}
+    \node[erpstep,text width=2.6cm] (a) at (-4.5,0) {1. Khảo sát\\AS-IS / Gap};
+    \node[erpstep,text width=2.6cm] (b) at (-1.5,0) {2. Thiết kế\\TO-BE / BPMN};
+    \node[erpstep,text width=2.6cm] (c) at (1.5,0) {3. Chuẩn hóa\\Master / legacy};
+    \node[erpstep,text width=2.6cm] (d) at (4.5,0) {4. Cấu hình\\Tích hợp};
+    \draw[erparr] (a)--(b); \draw[erparr] (b)--(c); \draw[erparr] (c)--(d);
+    \node[erpcore,text width=2.6cm] (e) at (4.5,-1.85) {5. UAT\\Demo};
+    \node[erpstep,text width=2.6cm] (f) at (1.5,-1.85) {6. Pilot\\Training};
+    \node[erpstep,text width=2.6cm] (g) at (-1.5,-1.85) {7. Nghiệm thu\\Handover};
+    \draw[erparr] (d)--(e); \draw[erparr] (e)--(f); \draw[erparr] (f)--(g);
+    \draw[erpdashedarr] (e.west)--++(-.12,0)--++(0,.75)-|(c.south);
+    \node[font=\scriptsize,color=TextSoft,align=center] at (-4.55,-1.85) {Pha 6--7:\\đề xuất, chưa pilot thực};
+  \end{tikzpicture}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+    \begin{block}{Waterfall}
+      \small Khảo sát, chốt phạm vi, thiết kế BPMN, nghiệm thu có tiêu chí.
+    \end{block}
+    \column{.48\textwidth}
+    \begin{block}{Vòng lặp Scrum}
+      \small Cấu hình từng phân hệ, UAT, ghi lỗi, sửa và retest trước khi sang pha tiếp theo.
+    \end{block}
+  \end{columns}
+\end{frame}
+
+% 21
+\begin{frame}{Phân quyền, an toàn và dự phòng}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.51\textwidth}
+    \begin{block}{Phân quyền theo vai trò}
+      \small
+      \begin{tabular}{@{}L{0.41\linewidth}L{0.53\linewidth}@{}}
+      \toprule
+      Kinh doanh & CRM/Sales, không post tiền\\
+      Thiết kế & Task/file, không xác nhận thu\\
+      Kho/Mua & PO, receipt, tồn theo quyền\\
+      Xưởng/QC & MO/WO/QC, không đổi giá\\
+      Kế toán & Invoice/payment/report\\
+      Kỹ thuật & Maintenance\\
+      Giám đốc & Duyệt, dashboard\\
+      \bottomrule
+      \end{tabular}
+    \end{block}
+  \column{0.45\textwidth}
+    \begin{block}{Bảo mật và dự phòng}
+      \small
+      \begin{itemize}
+        \item Least privilege, mật khẩu dài/riêng, MFA nếu có.
+        \item Chatter và audit trail chứng từ; giới hạn chia sẻ file.
+        \item Export/backup mã hóa; thử restore sandbox.
+        \item Mục tiêu đề xuất: RPO 24h, RTO 8h; mạng dự phòng.
+      \end{itemize}
+    \end{block}
+    \muted{Cần negative test từng role và thực nghiệm phục hồi trước go-live.}
+  \end{columns}
+\end{frame}
+
+% =========================================================
+\section{Đánh giá và kết luận}
+% =========================================================
+% 22
+\begin{frame}{Phân công và đóng góp nhóm}
+  \small
+  \begin{tabular}{@{}L{0.28\textwidth}L{0.52\textwidth}R{0.13\textwidth}@{}}
+  \toprule
+  \textbf{Thành viên} & \textbf{Phạm vi chính} & \textbf{Tỷ trọng}\\\midrule
+  Cao Thái Bảo & PM, tổ chức, kho/mua và quản trị phạm vi/quyền & 20\%\\[5pt]
+  Vũ Lê Minh Anh & CRM, Sales, khách hàng, bảng giá & 20\%\\[5pt]
+  Châu Hải Hàm & Project, thiết kế, phiên bản và timesheet & 20\%\\[5pt]
+  Mai Thị Hoài Linh & Kế toán, thu tiền và báo cáo & 20\%\\[5pt]
+  Võ Minh Quân & MRP, QC, giao hàng, bảo trì và tích hợp & 20\%\\
+  \midrule
+  \textbf{Tổng} & Phối hợp khảo sát, BPMN, UAT, tài liệu & \textbf{100\%}\\
+  \bottomrule
+  \end{tabular}
+  \source{Phân bổ kế hoạch cân bằng; cần nhóm xác nhận mức đóng góp thực tế. Bộ báo cáo trình bày theo mạch nội dung thống nhất.}
+\end{frame}
+
+% 23
+\begin{frame}{Đánh giá và bài học triển khai}
+  \begin{columns}[T,onlytextwidth]
+  \column{0.48\textwidth}
+    \begin{block}{Ưu điểm}
+      \small
+      \begin{itemize}
+        \item Một chuỗi chứng từ giúp truy vết.
+        \item Bảng giá và dữ liệu được chuẩn hóa.
+        \item Kết nối kho, sản xuất, QC, thu tiền và giao nhận.
+        \item Có ca ngoại lệ và dữ liệu gần kỳ demo.
+      \end{itemize}
+    \end{block}
+    \begin{block}{Bài học}
+      \small Hiểu quy trình, làm sạch dữ liệu, thử tích hợp, quản lý thay đổi và có chủ sở hữu nghiệp vụ.
+    \end{block}
+  \column{0.48\textwidth}
+    \begin{alertblock}{Hạn chế và bước tiếp theo}
+      \small
+      \begin{itemize}
+        \item Dữ liệu mô phỏng, chưa đo hiệu quả pilot.
+        \item Cổng đủ tiền/duyệt mẫu còn manual.
+        \item File gốc chưa đính kèm binary.
+        \item UAT, phân quyền, restore, giá vốn và dashboard toàn diện còn cần nghiệm thu.
+      \end{itemize}
+    \end{alertblock}
+    \muted{Không coi Odoo Education hiện tại là hệ thống production 100\%.}
+  \end{columns}
+\end{frame}
+
+% 24
+\begin{frame}{Kết luận}
+  \begin{block}{Giải pháp phù hợp cho In Thủy Nguyên}
+    \textbf{Odoo Cloud ERP + Job Shop/MTO + Project + MRP/Quality} giúp liên kết thiết kế, vật tư, sản xuất, thanh toán và giao hàng.
+  \end{block}
+  \vspace{0.15cm}
+  \begin{itemize}
+    \item \textbf{Đạt mục tiêu thực nghiệm:} luồng S00033 và các tình huống giá, thiếu vật tư, QC ngoại lệ.
+    \item \textbf{Kiến thức ERP áp dụng:} master/transaction data, order-to-cash, procure-to-pay, BoM/MRP, BPMN, tích hợp và phân quyền.
+    \item \textbf{Định hướng:} khóa kiểm soát, đo KPI pilot, nâng chất lượng dữ liệu, hoàn tất UAT và dự phòng trước vận hành thật.
+  \end{itemize}
+  \source{Nguồn chính: PROJECT HUB, phỏng vấn, BPMNs.drawio, hướng dẫn đồ án ERP, nhật ký và bản ghi Odoo (18/12/2026).}
+\end{frame}
+
+% 25 — trang chuyển trình diễn, chỉ có chữ DEMO.
+\setbeamertemplate{background canvas}{}
+\begin{frame}[plain]
+  \centering
+  \vfill
+  {\fontsize{42}{50}\selectfont\textcolor{MainColor}{\textbf{DEMO}}}
+  \vfill
+\end{frame}
+\end{document}
+

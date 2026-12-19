@@ -1,0 +1,87 @@
+{
+  "model_name": "mrp.production",
+  "domain": "[('company_id','=',1)]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 1,
+          "name": "WH/MO/00001",
+          "origin": "DEMO_CARD_10HOP",
+          "state": "done",
+          "sale_line_id": false,
+          "product_id": [
+            50,
+            "[TP_CARD_100] Card visit"
+          ],
+          "product_qty": 10
+        },
+        {
+          "id": 2,
+          "name": "WH/MO/00002",
+          "origin": false,
+          "state": "done",
+          "sale_line_id": false,
+          "product_id": [
+            52,
+            "[DM_TP01] Tờ rơi A3"
+          ],
+          "product_qty": 1
+        },
+        {
+          "id": 4,
+          "name": "WH/MO/00004",
+          "origin": false,
+          "state": "confirmed",
+          "sale_line_id": false,
+          "product_id": [
+            54,
+            "[DM_TP03] Menu A3"
+          ],
+          "product_qty": 1
+        },
+        {
+          "id": 5,
+          "name": "WH/MO/00005",
+          "origin": false,
+          "state": "confirmed",
+          "sale_line_id": false,
+          "product_id": [
+            55,
+            "[DM_TP04] Bảng giá A3"
+          ],
+          "product_qty": 1
+        },
+        {
+          "id": 6,
+          "name": "WH/MO/00006",
+          "origin": false,
+          "state": "draft",
+          "sale_line_id": false,
+          "product_id": [
+            56,
+            "[DM_TP05] Lịch tờ A3"
+          ],
+          "product_qty": 1
+        },
+        {
+          "id": 3,
+          "name": "WH/MO/00003",
+          "origin": false,
+          "state": "confirmed",
+          "sale_line_id": false,
+          "product_id": [
+            53,
+            "[DM_TP02] Poster A3 demo"
+          ],
+          "product_qty": 1
+        }
+      ],
+      "total_count": 6
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Manufacturing Order"
+    }
+  }
+}

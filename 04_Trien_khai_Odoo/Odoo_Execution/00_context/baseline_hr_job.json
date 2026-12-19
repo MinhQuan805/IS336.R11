@@ -1,0 +1,4 @@
+{
+  "model_name": "hr.job",
+  "error": "SyntaxError: Unexpected token 'M', \"McpServerE\"... is not valid JSON"
+}

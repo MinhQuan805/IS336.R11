@@ -1,0 +1,61 @@
+{
+  "model_name": "project.project",
+  "domain": "[('company_id','in',[1,False])]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 7,
+          "name": "Gia công Cán màng",
+          "active": true,
+          "company_id": false,
+          "partner_id": false,
+          "allow_timesheets": true
+        },
+        {
+          "id": 9,
+          "name": "In danh thiếp",
+          "active": true,
+          "company_id": false,
+          "partner_id": false,
+          "allow_timesheets": true
+        },
+        {
+          "id": 10,
+          "name": "In tem nhãn",
+          "active": true,
+          "company_id": false,
+          "partner_id": false,
+          "allow_timesheets": true
+        },
+        {
+          "id": 11,
+          "name": "In thiệp mời",
+          "active": true,
+          "company_id": false,
+          "partner_id": [
+            21,
+            "Công ty TNHH Thương mại Sao Việt"
+          ],
+          "allow_timesheets": true
+        },
+        {
+          "id": 1,
+          "name": "Internal",
+          "active": true,
+          "company_id": [
+            1,
+            "edu-uit-is336.r11-2"
+          ],
+          "partner_id": false,
+          "allow_timesheets": true
+        }
+      ],
+      "total_count": 5
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Project"
+    }
+  }
+}

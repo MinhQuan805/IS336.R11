@@ -1,0 +1,99 @@
+{
+  "model_name": "crm.lead",
+  "domain": "[('company_id','in',[1,False])]",
+  "result": {
+    "response": {
+      "records": [
+        {
+          "id": 7,
+          "name": "In tem bảo hành vỡ số lượng 2000 tem",
+          "stage_id": [
+            1,
+            "New"
+          ],
+          "partner_id": [
+            37,
+            "Cửa hàng Hoa Mai"
+          ],
+          "order_ids": [],
+          "active": true
+        },
+        {
+          "id": 6,
+          "name": "Thiết kế bộ nhận diện thương hiệu & danh thiếp công ty",
+          "stage_id": [
+            4,
+            "Won"
+          ],
+          "partner_id": [
+            36,
+            "Công ty Hưng Thịnh"
+          ],
+          "order_ids": [],
+          "active": true
+        },
+        {
+          "id": 5,
+          "name": "Hợp đồng in biên nhận 2 liên 50 quyển",
+          "stage_id": [
+            5,
+            "Khách chấp thuận giá"
+          ],
+          "partner_id": [
+            35,
+            "Công ty An Phát"
+          ],
+          "order_ids": [],
+          "active": true
+        },
+        {
+          "id": 4,
+          "name": "Đơn hàng in 5000 tem nhãn decal dán bao bì",
+          "stage_id": [
+            3,
+            "Proposition"
+          ],
+          "partner_id": [
+            33,
+            "Đại lý Minh Tâm"
+          ],
+          "order_ids": [],
+          "active": true
+        },
+        {
+          "id": 3,
+          "name": "Báo giá in 500 thiệp cưới ép kim cao cấp",
+          "stage_id": [
+            2,
+            "Qualified"
+          ],
+          "partner_id": [
+            31,
+            "Trần Bình"
+          ],
+          "order_ids": [],
+          "active": true
+        },
+        {
+          "id": 2,
+          "name": "Tư vấn in 10 hộp danh thiếp giấy Couche 300gsm",
+          "stage_id": [
+            1,
+            "New"
+          ],
+          "partner_id": [
+            30,
+            "Nguyễn An"
+          ],
+          "order_ids": [],
+          "active": true
+        }
+      ],
+      "total_count": 6
+    },
+    "summary": {
+      "icon": "search",
+      "text": "Searched records in Lead"
+    }
+  }
+}

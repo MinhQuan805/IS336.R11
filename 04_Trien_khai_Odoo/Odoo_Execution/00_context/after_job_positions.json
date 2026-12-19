@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": {\"records\": [{\"id\": 1, \"name\": \"Chủ doanh nghiệp\", \"department_id\": [1, \"Ban Giám đốc\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 2, \"name\": \"Nhân viên Kinh doanh – CSKH\", \"department_id\": [2, \"Ban Giám đốc / Kinh doanh – CSKH\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 3, \"name\": \"Designer\", \"department_id\": [3, \"Ban Giám đốc / Thiết kế\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 4, \"name\": \"Quản đốc sản xuất\", \"department_id\": [4, \"Ban Giám đốc / Sản xuất\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 5, \"name\": \"Thợ in\", \"department_id\": [8, \"Ban Giám đốc / Sản xuất / Tổ In\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 6, \"name\": \"Thợ gia công\", \"department_id\": [9, \"Ban Giám đốc / Sản xuất / Tổ Gia công\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 7, \"name\": \"Nhân viên đóng gói\", \"department_id\": [10, \"Ban Giám đốc / Sản xuất / Tổ Đóng gói\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 8, \"name\": \"Thủ kho – Mua hàng\", \"department_id\": [5, \"Ban Giám đốc / Kho – Mua hàng\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 9, \"name\": \"Kế toán\", \"department_id\": [6, \"Ban Giám đốc / Kế toán\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}, {\"id\": 10, \"name\": \"Kỹ thuật viên\", \"department_id\": [7, \"Ban Giám đốc / Kỹ thuật – Bảo trì\"], \"company_id\": [1, \"edu-uit-is336.r11-2\"]}], \"total_count\": 10}, \"summary\": {\"icon\": \"search\", \"text\": \"Searched records in Job Position\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": {\"records\": [{\"id\": 11, \"trigger\": \"manual\", \"product_id\": [40, \"[PD01] Cuộn Màng cán mờ A3 (35 mic)\"]}, {\"id\": 12, \"trigger\": \"manual\", \"product_id\": [37, \"[PD02] Decal giấy A3 (Mặt nhám)\"]}, {\"id\": 13, \"trigger\": \"manual\", \"product_id\": [36, \"[PD04] Giấy Couche A3 300gsm\"]}, {\"id\": 14, \"trigger\": \"manual\", \"product_id\": [46, \"[PD05] Giấy Ford A4 80gsm\"]}, {\"id\": 15, \"trigger\": \"manual\", \"product_id\": [47, \"[PD06] Hộp nhựa đựng Card Visit\"]}, {\"id\": 16, \"trigger\": \"manual\", \"product_id\": [38, \"[PD07] Mực in Cyan (Xanh) máy kỹ thuật số\"]}], \"total_count\": 6}, \"summary\": {\"icon\": \"search\", \"text\": \"Searched records in Minimum Inventory Rule\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

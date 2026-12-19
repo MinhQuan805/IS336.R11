@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"response\": {\"records\": [{\"id\": 1, \"name\": \"Cũng được đi\", \"active\": true}], \"total_count\": 1}, \"summary\": {\"icon\": \"search\", \"text\": \"Searched records in Lead\"}}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}
