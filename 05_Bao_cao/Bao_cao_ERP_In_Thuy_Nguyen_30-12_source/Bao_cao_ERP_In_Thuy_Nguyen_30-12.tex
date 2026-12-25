@@ -1,0 +1,948 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx,array,longtable,booktabs,lscape}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setcounter{tocdepth}{1}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\hypersetup{pdftitle={Triển khai hệ thống ERP - DNTN In Thủy Nguyên},pdfauthor={Nhóm 2 - IS336.R11}}
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\\ TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\par}
+\vspace{1.1cm}
+\includegraphics[width=0.52\textwidth]{assets/logo.png}\par
+\vspace{1.5cm}
+{\Large\bfseries BÁO CÁO ĐỒ ÁN MÔN HỌC\par}
+\vspace{.4cm}
+{\large HOẠCH ĐỊNH NGUỒN LỰC DOANH NGHIỆP\\ IS336.R11 – Nhóm 2\par}
+\vspace{1.1cm}
+{\LARGE\bfseries TRIỂN KHAI HỆ THỐNG ERP TRÊN NỀN TẢNG ODOO CHO DNTN IN THỦY NGUYÊN\par}
+\vspace{1.5cm}
+\begin{tabular}{ll}
+\textbf{Sinh viên thực hiện} & \textbf{MSSV}\\[4pt]
+Cao Thái Bảo & 24520145\\
+Vũ Lê Minh Anh & 24520137\\
+Châu Hải Hàm & 24520445\\
+Võ Minh Quân & 24521459\\
+Mai Thị Hoài Linh & 24520960
+\end{tabular}
+\vfill
+{\large TP. Hồ Chí Minh, tháng 12 năm 2026\par}
+{\small Cập nhật đối soát ngày 22/12/2026 – chuẩn bị bảo vệ ngày 30/12/2026\par}
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\section{Tổng quan và bài toán doanh nghiệp}
+\subsection{Giới thiệu}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.552cm}>{\raggedright\arraybackslash}p{11.838cm}}
+\toprule
+\textbf{Thông tin} & \textbf{Nội dung} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thông tin} & \textbf{Nội dung} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Doanh nghiệp & DNTN In Thủy Nguyên \\\midrule
+Địa chỉ khảo sát & 138 Nguyễn Thị Minh Khai, phường Ninh Kiều, Cần Thơ \\\midrule
+Lĩnh vực & Thiết kế, in ấn, gia công và giao nhận ấn phẩm \\\midrule
+Quy mô đơn hàng & Khoảng 15–30 đơn/\allowbreak{}ngày theo khảo sát \\\midrule
+Sản phẩm tiêu biểu & Danh thiếp, tờ rơi, poster, menu, tem nhãn, thiệp, biên nhận \\\midrule
+Hiện trạng quản lý & Excel, Zalo, sổ sách, file lưu trên máy cục bộ \\\midrule
+Hệ thống đề xuất & Odoo Education (Cloud ERP), phiên bản Odoo Education theo môi trường triển khai (cần xác nhận số phiên bản trên About/\allowbreak{}Settings) \\\midrule
+\end{longtable}
+\end{small}
+In Thủy Nguyên nhận nhiều đơn có số lượng, mẫu thiết kế, loại giấy, kỹ thuật gia công và thời hạn khác nhau. Vì khách thường chốt mẫu riêng, doanh nghiệp chủ yếu sản xuất theo đơn; một đơn hàng phải đi qua kinh doanh, thiết kế, thu ngân, kho, sản xuất và giao nhận.\par
+\subsection{Bài toán hiện tại (AS-IS)}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.063cm}>{\raggedright\arraybackslash}p{6.222cm}>{\raggedright\arraybackslash}p{4.825cm}}
+\toprule
+\textbf{Vấn đề} & \textbf{Nguyên nhân} & \textbf{Tác động} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Vấn đề} & \textbf{Nguyên nhân} & \textbf{Tác động} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Thông tin khách và đơn phân tán & Mỗi người lưu trên công cụ riêng & Trùng dữ liệu, khó biết tình trạng đơn \\\midrule
+Báo giá và chiết khấu không thống nhất & Tính thủ công theo nhóm khách và số lượng & Sai giá, có thể giảm biên lợi nhuận \\\midrule
+Nhầm phiên bản thiết kế & File gửi qua nhiều cuộc chat, không quản lý bản duyệt & In sai, phải làm lại \\\midrule
+Không đồng bộ thông tin thu tiền & Thu ngân, thiết kế và xưởng không cùng trạng thái & Có nguy cơ sản xuất khi chưa đủ tiền \\\midrule
+Kho khó đối chiếu & Ghi tiêu hao, kiểm kê, nhập hàng rời rạc & Thiếu vật tư, chậm đơn, hao hụt \\\midrule
+Tiến độ xưởng khó theo dõi & Chuyển việc qua trao đổi thủ công & Tắc công đoạn, khó hẹn ngày giao \\\midrule
+Giao hàng và báo cáo chậm & Không truy vết đủ chứng từ liên quan & Sai số lượng/\allowbreak{}địa chỉ; khó tổng hợp tài chính \\\midrule
+Bảo trì phản ứng & Không có lịch và nhật ký tập trung & Máy hỏng làm gián đoạn nhiều đơn \\\midrule
+\end{longtable}
+\end{small}
+Theo khảo sát, tìm một đơn hàng cũ có thể mất \textbf{15–30 phút}. Đây là số liệu hiện trạng, \textbf{không phải kết quả đo lường trước–sau sau triển khai}.\par
+\subsection{Mục tiêu và giá trị kỳ vọng (TO-BE)}
+\begin{itemize}
+\item Một hồ sơ khách hàng và một mã Sales Order (SO) giúp truy vết toàn bộ giao dịch.
+\item Bảng giá tự động theo nhóm khách, tránh tính lại bằng tay; lưu lịch sử báo giá.
+\item Duyệt đúng phiên bản thiết kế, kiểm tra đủ tiền và vật tư trước khi bắt đầu in.
+\item Kết nối kho, mua hàng, sản xuất, chất lượng, giao hàng và kế toán; giảm nhập lặp.
+\item Quản lý theo dữ liệu: tình trạng đơn, công nợ, tồn dự báo, tiến độ, chất lượng, chi phí, bảo trì.
+\item Xây dựng dữ liệu mẫu và chứng từ chạy được trong Odoo, minh chứng cả luồng chuẩn lẫn ngoại lệ.
+\end{itemize}
+\section{Cơ cấu tổ chức và phạm vi}
+\subsection{Mô hình tổ chức}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.610cm}>{\raggedright\arraybackslash}p{11.780cm}}
+\toprule
+\textbf{Bộ phận /\allowbreak{} vai trò} & \textbf{Trách nhiệm nghiệp vụ} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Bộ phận /\allowbreak{} vai trò} & \textbf{Trách nhiệm nghiệp vụ} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Ban giám đốc & Chính sách giá, duyệt ngoại lệ, xem KPI, quyết định điều độ \\\midrule
+Kinh doanh – CSKH & Nhận yêu cầu, phân loại khách, báo giá, xác nhận đơn, theo dõi giao \\\midrule
+Thiết kế & Kiểm file, tạo mẫu, chỉnh sửa, quản lý phiên bản, ghi giờ công \\\midrule
+Kế toán /\allowbreak{} thu ngân & Hóa đơn, nhận và đối chiếu tiền, công nợ, báo cáo \\\midrule
+Kho – mua hàng & Kiểm tồn, đặt mua, kiểm nhận, cấp vật tư, kiểm kê \\\midrule
+Sản xuất – quản đốc & Điều độ, xác nhận đủ điều kiện, theo dõi lệnh sản xuất \\\midrule
+Tổ in /\allowbreak{} gia công /\allowbreak{} đóng gói & Thực hiện công đoạn, đo tiêu hao, kiểm chất lượng \\\midrule
+Kỹ thuật – bảo trì & Duy trì thiết bị, xử lý sự cố, ghi thời gian dừng \\\midrule
+\end{longtable}
+\end{small}
+Mô hình dữ liệu đã có 13 hồ sơ nhân viên mô phỏng, 10 phòng ban và chức danh. Nhóm thực hành gồm năm người; số hồ sơ nhân viên không đồng nghĩa với số tài khoản Odoo trả phí hoặc số nhân sự thực tế của doanh nghiệp.\par
+\subsection{Phạm vi dự án}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.325cm}>{\raggedright\arraybackslash}p{5.037cm}>{\raggedright\arraybackslash}p{7.749cm}}
+\toprule
+\textbf{Mã} & \textbf{Nghiệp vụ} & \textbf{Module Odoo} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Mã} & \textbf{Nghiệp vụ} & \textbf{Module Odoo} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+BP01 & Tiếp nhận, tư vấn, báo giá & Contacts, CRM, Sales \\\midrule
+BP02 & Thiết kế, duyệt mẫu & Project, Timesheets, Documents/\allowbreak{}Chatter \\\midrule
+BP03 & Thanh toán & Accounting, Invoicing \\\midrule
+BP04 & Quản lý nguyên vật liệu & Inventory, Replenishment \\\midrule
+BP05 & Mua hàng & Purchase, Inventory, Quality, Accounting \\\midrule
+BP06 & Sản xuất, QC, gia công, đóng gói & Manufacturing (MRP), Quality, Inventory \\\midrule
+BP07 & Giao hàng & Inventory, Sales, Delivery \\\midrule
+BP08 & Kế toán và báo cáo & Accounting, Analytic, Spreadsheet/\allowbreak{}Dashboard \\\midrule
+BP09 & Quản lý bảo trì & Maintenance, Manufacturing \\\midrule
+\end{longtable}
+\end{small}
+\textbf{Ngoài phạm vi nghiệm thu hiện tại:} triển khai production thực, hóa đơn điện tử thật, kết nối ngân hàng/\allowbreak{}đơn vị giao hàng thật, đồng bộ Zalo/\allowbreak{}Messenger tự động, cổng duyệt file chuyên dụng, dự báo AI, khóa cứng toàn bộ điều kiện in, xác thực đầy đủ công tác sao lưu và hồi phục. Các nội dung này là hướng phát triển, không coi là đã hoàn thành.\par
+\section{Giải pháp ERP và mô hình Job Shop}
+\subsection{ERP trên Odoo}
+ERP không phải chỉ là các ứng dụng riêng lẻ; giá trị chính là cùng dùng dữ liệu chủ và luồng chứng từ. Khi xác nhận đơn bán, Odoo kết nối nhu cầu sản phẩm và dịch vụ; dịch vụ thiết kế sinh Task, sản phẩm MTO sinh nhu cầu sản xuất; giao hàng và hóa đơn liên kết với SO. Đơn mua phát sinh phiếu nhận, chất lượng nhận kho, hóa đơn nhà cung cấp; báo cáo lấy từ chứng từ gốc.\par
+\subsection{Kết luận về Job Shop}
+\textbf{Nên dùng Job Shop như mô hình tổ chức sản xuất}, không cần cài thêm phần mềm Job Shop rời. Đặc trưng của xưởng in là nhiều loại job, kích thước lô nhỏ/\allowbreak{}khác nhau, tùy biến theo đơn và có thể đi qua những công đoạn khác nhau.\par
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.806cm}>{\raggedright\arraybackslash}p{11.584cm}}
+\toprule
+\textbf{Khái niệm} & \textbf{Áp dụng cho xưởng in} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Khái niệm} & \textbf{Áp dụng cho xưởng in} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Job Shop & Lập lịch theo công việc, dùng chung nguồn lực, linh hoạt tuyến công đoạn \\\midrule
+Make-to-Order (MTO) & Tạo nhu cầu sản xuất khi xác nhận SO thành phẩm làm theo đơn \\\midrule
+Make-to-Stock /\allowbreak{} Min–Max & Nguyên vật liệu tiêu chuẩn: dự trữ giấy, mực, màng, bao bì theo ngưỡng \\\midrule
+Bill of Materials (BoM) & Định mức vật tư và các công đoạn cho từng sản phẩm/\allowbreak{}yield \\\midrule
+Work Center & In kỹ thuật số → Gia công hoàn thiện → Đóng gói, tuyến tùy BoM \\\midrule
+Work Order & Công việc thực tế ở từng công đoạn, theo dõi thời gian và chất lượng \\\midrule
+Quality & Điểm kiểm tra tại nhận hàng, in, hoàn thiện, trước khi giao \\\midrule
+\end{longtable}
+\end{small}
+Job Shop \textbf{không phải} một app Odoo bắt buộc. Project quản lý phần thiết kế và duyệt; MRP quản lý sản xuất vật lý và tiêu hao. Không hạch toán tiêu hao vật tư trùng ở cả Project và MO.\par
+\subsection{Quy tắc kiểm soát}
+SO xác nhận giá là lời cam kết thương mại, \textbf{không phải} lệnh cho phép bắt đầu in. MTO có thể sinh MO ngay khi Confirm SO, kể cả khi chưa duyệt mẫu hoặc thu đủ tiền. Điều kiện giải phóng sản xuất:\par
+\begin{enumerate}
+\item Mẫu đúng phiên bản mới nhất đã được khách xác nhận hoặc file đã kiểm và duyệt.
+\item Hóa đơn đã đối chiếu thu đủ, residual = 0; trạng thái đang thanh toán chưa đủ bằng chứng.
+\item Kho kiểm đủ vật tư và có thể giữ hàng theo kế hoạch sản xuất.
+\item Quản đốc kiểm tra không có Hold, máy và năng lực đáp ứng.
+\end{enumerate}
+Trong môi trường hiện tại, đây là cổng kiểm soát \textbf{thủ công} qua người phụ trách, hoạt động và trạng thái liên quan; không khẳng định đã khóa tự động trường hợp nào cũng không thể bấm Start. Điểm QC cấu hình có kiểm tra bắt buộc trong công đoạn được thực nghiệm; cần kiểm mọi nhánh trước production.\par
+\section{Luồng nghiệp vụ tích hợp}
+\begin{center}
+\fbox{\begin{minipage}{.91\linewidth}\centering\small
+CRM → Báo giá/\allowbreak{}SO → Thiết kế → Duyệt mẫu → Hóa đơn/\allowbreak{}đối chiếu đủ tiền → Kiểm tồn → MO → In → Gia công → QC → Đóng gói → Giao hàng → Báo cáo\par\medskip
+Nếu chưa duyệt: quay về thiết kế. Nếu thiếu tiền: HOLD. Nếu thiếu NVL: RFQ → PO → nhận và QC → kiểm tồn lại. Nếu lỗi QC: quality alert và làm lại. Maintenance hỗ trợ năng lực; MTO có thể sinh MO trước release.\end{minipage}}
+\end{center}
+\begin{quote}\small Sơ đồ tổng thể trên là sơ đồ luồng giải thích dễ đọc, không thay thế BPMN chi tiết trong file BPMNs.\allowbreak{}drawio. Nhánh hóa đơn đại diện luồng chuẩn: Design approval → Invoice/\allowbreak{}Payment → Release. Các bản ghi MO có thể đã tồn tại trước đó.\end{quote}
+\textbf{Các điểm tích hợp bắt buộc:}\par
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.484cm}>{\raggedright\arraybackslash}p{3.519cm}>{\raggedright\arraybackslash}p{9.107cm}}
+\toprule
+\textbf{Từ} & \textbf{Đến} & \textbf{Quan hệ chứng từ /\allowbreak{} ý nghĩa} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Từ} & \textbf{Đến} & \textbf{Quan hệ chứng từ /\allowbreak{} ý nghĩa} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CRM & Sales & Cơ hội → báo giá, lịch sử và người phụ trách \\\midrule
+Sales & Project & Dòng dịch vụ → task liên kết đơn \\\midrule
+Sales & Accounting & SO → hóa đơn, số tiền cần thu \\\midrule
+Sales & Manufacturing/\allowbreak{}Inventory & Route MTO → MO; tạo phiếu giao \\\midrule
+Inventory & Purchase & Thiếu nguyên liệu → đề xuất mua/\allowbreak{}Min–Max \\\midrule
+Purchase & Inventory/\allowbreak{}Quality & PO → nhận hàng → kiểm chất lượng \\\midrule
+Purchase & Accounting & PO/\allowbreak{}Receipt → vendor bill, đối chiếu số lượng/\allowbreak{}giá trị \\\midrule
+Manufacturing & Inventory/\allowbreak{}Quality & BoM → tiêu hao, sản lượng, QC/\allowbreak{}alert, thành phẩm \\\midrule
+Inventory & Accounting/\allowbreak{}Reports & Giao hàng, stock move, định giá tùy cấu hình \\\midrule
+Project & Analytic & Timesheet, chi phí dịch vụ \\\midrule
+Maintenance & Manufacturing & Thiết bị và lịch bảo trì ảnh hưởng điều độ \\\midrule
+\end{longtable}
+\end{small}
+\section{Đặc tả chín quy trình nghiệp vụ}
+\subsection{BP01 — Tiếp nhận, tư vấn và báo giá}
+\begin{itemize}
+\item \textbf{Actor:} Khách hàng, kinh doanh/\allowbreak{}CSKH, quản lý giá.
+\item \textbf{Đầu vào:} Khách, kênh liên hệ, sản phẩm, kích thước/\allowbreak{}giấy/\allowbreak{}GSM/\allowbreak{}màu, số lượng, hạn giao, file và địa chỉ.
+\item \textbf{Luồng chuẩn:} tìm/\allowbreak{}tạo Contacts → tạo CRM opportunity → xác định nhóm khách → dùng pricelist → tạo quotation từ CRM → xem lại thông số, giá, điều kiện → khách chốt → Confirm SO → Won.
+\item \textbf{Quyết định:} khách đồng ý giá? Nếu không, chỉnh báo giá; không tạo SO trùng khi sửa. Không phản hồi: activity nhắc, xem lại hết hạn; đánh Lost khi được xác nhận.
+\item \textbf{Đầu ra:} SO đã xác nhận, giá và đơn vị tính thống nhất, theo dõi qua mã mặc định.
+\item \textbf{Kiểm soát:} giá đại lý giảm 15\% trên nhóm in/\allowbreak{}thiết kế; DN giảm 10\% từ 10 đơn vị đủ điều kiện; phí giao cố định 30.000 đ hoặc pickup; không tự động hủy báo giá theo các rule cũ.
+\item \textbf{Báo cáo:} CRM Pipeline, quotation open, Sales Analysis, tỷ lệ thắng.
+\end{itemize}
+\subsection{BP02 — Thiết kế và duyệt mẫu}
+\begin{itemize}
+\item \textbf{Actor:} Designer, khách, kinh doanh.
+\item \textbf{Đầu vào:} SO, brief, file khách cung cấp, yêu cầu kỹ thuật.
+\item \textbf{Luồng chuẩn:} Task sinh từ dịch vụ thiết kế/\allowbreak{}kiểm file → kiểm file → thiết kế V01 → chờ duyệt → nếu chỉnh sửa, tạo V02/\allowbreak{}V03… giữ lịch sử → khách xác nhận bản mới nhất → stage Đã duyệt → lưu ghi chú, bằng chứng, time sheet.
+\item \textbf{Ngoại lệ:} file sai font/\allowbreak{}khổ/\allowbreak{}mất nét, khách yêu cầu sửa, khách đổi mẫu sau duyệt: giữ Hold, đánh giá lại tiền và lịch, yêu cầu duyệt lại.
+\item \textbf{Đầu ra:} phiên bản đã duyệt và task truy vết đến SO.
+\item \textbf{Odoo:} Project “Thiết kế mẫu in – Thủy Nguyên”, các stage kiểm file/\allowbreak{}thiết kế/\allowbreak{}chờ duyệt/\allowbreak{}chỉnh sửa/\allowbreak{}đã duyệt/\allowbreak{}hủy. Một dịch vụ tạo một task, tránh automation tạo trùng. Giá dịch vụ cố định theo SO, ghi giờ để tính chi phí.
+\item \textbf{Báo cáo:} Kanban tiến độ, task chờ duyệt, quá hạn, giờ thiết kế.
+\item \textbf{Giới hạn hiện tại:} S00033 có hai liên kết PDF riêng trong task; file gốc nằm trong Library, chưa đính kèm binary trực tiếp do giới hạn tải lên.
+\end{itemize}
+\subsection{BP03 — Thanh toán}
+\begin{itemize}
+\item \textbf{Actor:} Kế toán/\allowbreak{}thu ngân, khách hàng, quản đốc.
+\item \textbf{Đầu vào:} SO đã chốt, mẫu đã duyệt, tổng thanh toán.
+\item \textbf{Luồng chuẩn:} tạo hóa đơn từ SO → kiểm tổng/\allowbreak{}thuế/\allowbreak{}điều khoản → Post trong môi trường giáo dục → Register Payment → đối chiếu tiền trên cash/\allowbreak{}bank journal → Paid và residual = 0 → thông báo đủ điều kiện.
+\item \textbf{Ngoại lệ:} chưa/\allowbreak{}thiếu tiền hoặc In Payment: giữ Hold; không tạo payment thứ hai khi chưa đối chiếu. Sai hóa đơn/\allowbreak{}hủy: credit note/\allowbreak{}reversal theo quy trình, không xóa hóa đơn đã ghi sổ.
+\item \textbf{Đầu ra:} chứng từ thu tiền và trạng thái đã đối chiếu; sản xuất được xem xét giải phóng.
+\item \textbf{Báo cáo:} hóa đơn chưa thanh toán, aged receivable, thu theo kỳ, số đơn đủ tiền.
+\item \textbf{Cảnh báo:} tất cả số liệu kế toán trong đồ án là mô phỏng; không gửi hóa đơn điện tử, không chuyển tiền thật.
+\end{itemize}
+\subsection{BP04 — Quản lý nguyên vật liệu}
+\begin{itemize}
+\item \textbf{Actor:} Thủ kho, quản đốc, kế toán.
+\item \textbf{Đầu vào:} vật tư, đơn vị tính, tồn hiện tại, nhu cầu MO, ngưỡng.
+\item \textbf{Luồng chuẩn:} xem On Hand/\allowbreak{}Forecast → kiểm đủ vật tư → giữ theo MO → cấp dùng đúng định mức → nhập tiêu hao thực tế → kiểm kê, đối chiếu chênh lệch.
+\item \textbf{Ngoại lệ:} thiếu tồn/\allowbreak{}forecast âm → Replenishment → RFQ/\allowbreak{}PO; hàng không phù hợp → không cấp dùng, trả/\allowbreak{}quarantine theo quyết định; hao hụt → ghi nhận scrap/\allowbreak{}adjustment có lý do và phê duyệt.
+\item \textbf{Đầu ra:} nhu cầu mua, reservation, stock move, số dư vật tư.
+\item \textbf{Kiểm soát:} 17 ngưỡng Min–Max thủ công; không tự xác nhận mua/\allowbreak{}nhập để “làm đẹp” dữ liệu; không cộng lượng giấy, ml mực và m² màng thành một tổng.
+\item \textbf{Báo cáo:} tồn kho, forecast, dưới Min, stock moves, giá trị tồn theo cấu hình.
+\end{itemize}
+\subsection{BP05 — Mua hàng}
+\begin{itemize}
+\item \textbf{Actor:} Kho/\allowbreak{}mua hàng, nhà cung cấp, QC, kế toán.
+\item \textbf{Đầu vào:} nhu cầu bổ sung, báo giá nhà cung cấp, điều kiện giao, hạn.
+\item \textbf{Luồng chuẩn:} RFQ → chọn NCC điều kiện phù hợp → Confirm PO → phiếu nhận → QC số lượng/\allowbreak{}chất lượng → nếu đạt, Validate Receipt → tạo vendor bill từ PO → kiểm đối chiếu.
+\item \textbf{Ngoại lệ:} báo giá khác, giao thiếu → điều chỉnh/\allowbreak{}nhận một phần/\allowbreak{}backorder; giấy lỗi → Quality Alert và giữ phiếu chưa hoàn thành hoặc trả NCC; bill lệch → chờ xử lý trước ghi sổ.
+\item \textbf{Đầu ra:} PO, receipt, checks/\allowbreak{}alert và hóa đơn phải trả.
+\item \textbf{Kiểm soát:} so khớp PO, receipt, vendor bill; quy định phê duyệt mua cần kiểm thử với vai trò riêng trước vận hành thật.
+\item \textbf{Báo cáo:} RFQ/\allowbreak{}PO theo NCC, đơn chưa nhận, thời gian giao, công nợ NCC.
+\end{itemize}
+\subsection{BP06 — Sản xuất, gia công, QC và đóng gói}
+\begin{itemize}
+\item \textbf{Actor:} Quản đốc, thợ in, thợ gia công, QC, đóng gói.
+\item \textbf{Đầu vào:} SO, mẫu đã duyệt, bằng chứng thu đủ, BoM, vật tư, công suất máy.
+\item \textbf{Luồng chuẩn:} mở MO MTO theo SO → kiểm cổng giải phóng → kiểm/\allowbreak{}reserve vật tư → Work Order in → QC màu/\allowbreak{}nét → gia công/\allowbreak{}cắt/\allowbreak{}cán tùy BoM → QC kích thước → đóng gói → ghi tiêu hao/\allowbreak{}thời gian → hoàn thành MO.
+\item \textbf{Ngoại lệ:} thiếu NVL → chờ mua; thiết bị lỗi → maintenance/\allowbreak{}replan; QC fail → alert, giữ hoặc làm lại/\allowbreak{}loại bỏ theo quyết định; không tăng thành phẩm đạt nếu chưa hoàn tất.
+\item \textbf{Đầu ra:} sản lượng thành phẩm đạt, stock moves tiêu hao, lịch sử WO/\allowbreak{}QC và chi phí dự kiến/\allowbreak{}thực.
+\item \textbf{Kiểm soát:} chỉ một MO chịu trách nhiệm sản lượng/\allowbreak{}tiêu hao, QC bắt buộc theo thiết lập; cổng đủ tiền/\allowbreak{}duyệt mẫu hiện chưa khóa server-side.
+\item \textbf{Báo cáo:} MO/\allowbreak{}WO, thời gian công đoạn, availability, QC pass/\allowbreak{}fail, rework, manufacturing cost.
+\end{itemize}
+\subsection{BP07 — Giao hàng}
+\begin{itemize}
+\item \textbf{Actor:} Kho giao, kinh doanh, đơn vị giao, khách.
+\item \textbf{Đầu vào:} thành phẩm đã hoàn thành, phiếu giao từ SO, địa chỉ và hẹn giao.
+\item \textbf{Luồng chuẩn:} kiểm hàng thực → QC đóng gói, đúng mẫu/\allowbreak{}số lượng → xác nhận thông tin giao hoặc pickup → Validate Delivery → lưu kết quả giao → cập nhật SO giao đủ.
+\item \textbf{Ngoại lệ:} thiếu hàng → backorder; sai địa chỉ → xác nhận lại trước giao; sai mẫu/\allowbreak{}lỗi → giữ, trả về QC; trả hàng → Return từ phiếu gốc và xử lý kế toán nếu cần.
+\item \textbf{Đầu ra:} phiếu OUT, số lượng delivered, lịch sử giao nhận.
+\item \textbf{Báo cáo:} outgoing transfers, đơn chưa giao, giao đúng hạn/\allowbreak{}đủ, đơn trả.
+\end{itemize}
+\subsection{BP08 — Kế toán và báo cáo}
+\begin{itemize}
+\item \textbf{Actor:} Kế toán, giám đốc.
+\item \textbf{Đầu vào:} hóa đơn khách/\allowbreak{}NCC, payment, stock moves, timesheet, analytic.
+\item \textbf{Luồng chuẩn:} rà chứng từ → kiểm Posted, đối chiếu residual/\allowbreak{}bút toán → đối chiếu tồn và công nợ → phân tích doanh thu, chi phí, lợi nhuận theo kỳ/\allowbreak{}đơn → báo cáo quản lý.
+\item \textbf{Ngoại lệ:} chứng từ draft không tính vào doanh thu ghi sổ; payment pending không coi là Paid; sai kỳ/\allowbreak{}analytic thiếu cần rà; không cộng tổng quotation vào revenue.
+\item \textbf{Đầu ra:} nhật ký, công nợ, Trial Balance/\allowbreak{}P\&L theo dữ liệu hợp lệ, báo cáo quản lý.
+\item \textbf{Kiểm soát:} số liệu giao dịch mô phỏng; giá vốn/\allowbreak{}stock valuation và P\&L chưa kiểm chứng đầy đủ; không tuyên bố đã có giá thành thực.
+\item \textbf{Báo cáo:} invoice, customer/\allowbreak{}vendor balance, journal items, analytic, Sales \& Purchase dashboards.
+\end{itemize}
+\subsection{BP09 — Bảo trì thiết bị}
+\begin{itemize}
+\item \textbf{Actor:} Kỹ thuật viên, quản đốc, giám đốc.
+\item \textbf{Đầu vào:} danh mục thiết bị, lịch bảo trì, báo cáo lỗi, độ ưu tiên.
+\item \textbf{Luồng chuẩn:} tạo preventive request theo lịch hoặc corrective khi gặp sự cố → xác định máy, người xử lý, thời gian dự kiến → thực hiện → ghi kết quả/\allowbreak{}giờ dừng → đóng request, xác nhận có thể hoạt động → cập nhật điều độ.
+\item \textbf{Ngoại lệ:} hỏng chưa khắc phục/\allowbreak{}không có máy thay → giữ MO và điều chỉnh hẹn giao; lỗi lặp → phân tích nguyên nhân, thay linh kiện theo phê duyệt.
+\item \textbf{Đầu ra:} lịch sử bảo trì, thiết bị sẵn sàng, thông tin downtime.
+\item \textbf{Báo cáo:} calendar, request overdue, preventive compliance, MTTR nếu có đủ thời gian bắt đầu/\allowbreak{}kết thúc.
+\end{itemize}
+\section{Dữ liệu chủ và dữ liệu giao dịch}
+\subsection{Data dictionary}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.000cm}>{\raggedright\arraybackslash}p{2.450cm}>{\raggedright\arraybackslash}p{8.660cm}}
+\toprule
+\textbf{Model Odoo} & \textbf{Tính chất} & \textbf{Trường chính (tên kỹ thuật/\allowbreak{}ý nghĩa)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Model Odoo} & \textbf{Tính chất} & \textbf{Trường chính (tên kỹ thuật/\allowbreak{}ý nghĩa)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+res.\allowbreak{}partner & Master & name, category\_\allowbreak{}id, property\_\allowbreak{}product\_\allowbreak{}pricelist, địa chỉ/\allowbreak{}delivery address \\\midrule
+crm.\allowbreak{}lead & Transaction & name, partner\_\allowbreak{}id, stage\_\allowbreak{}id, user\_\allowbreak{}id, expected\_\allowbreak{}revenue, order\_\allowbreak{}ids \\\midrule
+product.\allowbreak{}template /\allowbreak{} product.\allowbreak{}product & Master & default\_\allowbreak{}code, name, type, uom\_\allowbreak{}id, list\_\allowbreak{}price, standard\_\allowbreak{}price, categ\_\allowbreak{}id, route\_\allowbreak{}ids \\\midrule
+product.\allowbreak{}pricelist.\allowbreak{}item & Master & pricelist\_\allowbreak{}id, applied\_\allowbreak{}on, min\_\allowbreak{}quantity, compute\_\allowbreak{}price, discount \\\midrule
+product.\allowbreak{}supplierinfo & Master & partner\_\allowbreak{}id, product\_\allowbreak{}tmpl\_\allowbreak{}id, min\_\allowbreak{}qty, price, delay \\\midrule
+sale.\allowbreak{}order /\allowbreak{} sale.\allowbreak{}order.\allowbreak{}line & Transaction & name, partner\_\allowbreak{}id, date\_\allowbreak{}order, state, pricelist\_\allowbreak{}id, product\_\allowbreak{}id, product\_\allowbreak{}uom\_\allowbreak{}qty, price\_\allowbreak{}unit, discount, price\_\allowbreak{}subtotal, invoice\_\allowbreak{}status \\\midrule
+project.\allowbreak{}task & Transaction & name, project\_\allowbreak{}id, stage\_\allowbreak{}id, partner\_\allowbreak{}id, sale\_\allowbreak{}line\_\allowbreak{}id, user\_\allowbreak{}ids, date\_\allowbreak{}deadline, allocated\_\allowbreak{}hours \\\midrule
+account.\allowbreak{}analytic.\allowbreak{}line & Transaction & date, task\_\allowbreak{}id, employee\_\allowbreak{}id, unit\_\allowbreak{}amount, amount \\\midrule
+account.\allowbreak{}move /\allowbreak{} account.\allowbreak{}move.\allowbreak{}line & Transaction & move\_\allowbreak{}type, name, partner\_\allowbreak{}id, invoice\_\allowbreak{}origin, state, payment\_\allowbreak{}state, amount\_\allowbreak{}total, amount\_\allowbreak{}residual; account\_\allowbreak{}id, debit, credit \\\midrule
+account.\allowbreak{}payment & Transaction & name, partner\_\allowbreak{}id, amount, date, journal\_\allowbreak{}id, state \\\midrule
+stock.\allowbreak{}warehouse /\allowbreak{} stock.\allowbreak{}location & Master & name, code, location\_\allowbreak{}id, usage, company\_\allowbreak{}id \\\midrule
+stock.\allowbreak{}quant /\allowbreak{} stock.\allowbreak{}move & Transaction/\allowbreak{}state & product\_\allowbreak{}id, location\_\allowbreak{}id, quantity, reserved\_\allowbreak{}quantity; reference, origin, location\_\allowbreak{}dest\_\allowbreak{}id, state \\\midrule
+stock.\allowbreak{}warehouse.\allowbreak{}orderpoint & Master & product\_\allowbreak{}id, location\_\allowbreak{}id, product\_\allowbreak{}min\_\allowbreak{}qty, product\_\allowbreak{}max\_\allowbreak{}qty, trigger \\\midrule
+purchase.\allowbreak{}order /\allowbreak{} purchase.\allowbreak{}order.\allowbreak{}line & Transaction & name, partner\_\allowbreak{}id, state, date\_\allowbreak{}order, product\_\allowbreak{}id, product\_\allowbreak{}qty, price\_\allowbreak{}unit, qty\_\allowbreak{}received \\\midrule
+mrp.\allowbreak{}bom /\allowbreak{} mrp.\allowbreak{}bom.\allowbreak{}line & Master & product\_\allowbreak{}tmpl\_\allowbreak{}id, product\_\allowbreak{}qty, product\_\allowbreak{}uom\_\allowbreak{}id, bom\_\allowbreak{}line\_\allowbreak{}ids, component product\_\allowbreak{}id/\allowbreak{}product\_\allowbreak{}qty \\\midrule
+mrp.\allowbreak{}workcenter & Master & name, capacity, costs\_\allowbreak{}hour, working hours \\\midrule
+mrp.\allowbreak{}production /\allowbreak{} mrp.\allowbreak{}workorder & Transaction & name, origin, product\_\allowbreak{}id, product\_\allowbreak{}qty, state, bom\_\allowbreak{}id; workcenter\_\allowbreak{}id, duration, state \\\midrule
+quality.\allowbreak{}point /\allowbreak{} quality.\allowbreak{}check & Master/\allowbreak{}transaction & product\_\allowbreak{}ids, picking\_\allowbreak{}type\_\allowbreak{}ids, operation\_\allowbreak{}id, test type; quality\_\allowbreak{}state, related picking/\allowbreak{}MO \\\midrule
+quality.\allowbreak{}alert & Transaction & name, product\_\allowbreak{}id, team\_\allowbreak{}id, stage\_\allowbreak{}id, description, related check \\\midrule
+stock.\allowbreak{}picking & Transaction & name, origin, partner\_\allowbreak{}id, scheduled\_\allowbreak{}date, date\_\allowbreak{}done, state, move\_\allowbreak{}ids \\\midrule
+maintenance.\allowbreak{}equipment /\allowbreak{} maintenance.\allowbreak{}request & Master/\allowbreak{}transaction & name, equipment\_\allowbreak{}id, stage\_\allowbreak{}id, maintenance\_\allowbreak{}type, schedule\_\allowbreak{}date, duration \\\midrule
+hr.\allowbreak{}employee /\allowbreak{} hr.\allowbreak{}department & Master & name, department\_\allowbreak{}id, job\_\allowbreak{}id, parent\_\allowbreak{}id, user\_\allowbreak{}id, hourly cost \\\midrule
+\end{longtable}
+\end{small}
+Một số tên trường phụ thuộc phiên bản, module và quyền; bảng là từ điển thiết kế, không phải dump schema đầy đủ. Khóa truy vết ưu tiên quan hệ thực (SO, smart button, document origin), không chỉ tìm theo chuỗi tên.\par
+\subsection{Sản phẩm và định mức mẫu}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.422cm}>{\raggedright\arraybackslash}p{4.563cm}>{\raggedright\arraybackslash}p{3.422cm}>{\raggedright\arraybackslash}p{3.422cm}}
+\toprule
+\textbf{SKU} & \textbf{Tên} & \textbf{Đơn vị bán} & \textbf{Giá niêm yết (đ)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{SKU} & \textbf{Tên} & \textbf{Đơn vị bán} & \textbf{Giá niêm yết (đ)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+TP-DT01 & Danh thiếp & Hộp 100 chiếc & 39.000 \\\midrule
+TP-TR01 & Tờ rơi A3 & Tờ & 4.500 \\\midrule
+TP-PS01 & Poster A3 & Tờ & 8.000 \\\midrule
+TP-MN01 & Menu cán bóng A3 & Tờ & 12.000 \\\midrule
+TP-TN01 & Tem decal A3 & Tờ & 12.000 \\\midrule
+TP-TH01 & Thiệp cưới ép kim & Bộ 10 thiệp & 60.000 \\\midrule
+TP-BN01 & Biên nhận & Quyển 50 tờ & 70.000 \\\midrule
+\end{longtable}
+\end{small}
+Giá/\allowbreak{}định mức là bộ mẫu cho đồ án. BoM danh thiếp một hộp: \textbf{5 tờ Couche A3 300gsm, 2 ml mỗi mực C/\allowbreak{}M/\allowbreak{}Y/\allowbreak{}K, 1 hộp}, công đoạn in, gia công, đóng gói. Mua và tồn theo UoM nhất quán; một hộp 100 card là một đơn vị bán, không phải một card.\par
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.756cm}>{\raggedright\arraybackslash}p{12.634cm}}
+\toprule
+\textbf{Nhóm} & \textbf{Mã nguyên vật liệu} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm} & \textbf{Mã nguyên vật liệu} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Giấy (5) & VT-GI01 Couche A3 300gsm; GI02 150gsm; GI03 250gsm; GI04 Ford A4; GI05 giấy mỹ thuật \\\midrule
+Mực (4) & VT-MU01 cyan, MU02 magenta, MU03 yellow, MU04 black; ml \\\midrule
+Decal (2) & VT-DC01 giấy, DC02 nhựa; tờ \\\midrule
+Màng/\allowbreak{}nhũ (3) & VT-MN01 cán bóng, MN02 cán mờ, MN03 nhũ ép kim; m² \\\midrule
+Bao bì (3) & VT-BB01 hộp card, BB02 túi/\allowbreak{}bọc, BB03 bìa quyển; cái \\\midrule
+\end{longtable}
+\end{small}
+17 nguyên vật liệu, 7 thành phẩm, 3 dịch vụ chuẩn (thiết kế, kiểm file, phí vận chuyển), thêm pickup được cấu hình. Giá thiết kế 80.000 đ/\allowbreak{}gói; phí vận chuyển 30.000 đ. Giá mua theo vendor/\allowbreak{}UoM; ví dụ giấy Couche A3 150gsm 650 đ/\allowbreak{}tờ, Min 300, Max 1.000 (giá/\allowbreak{}ngưỡng giả lập).\par
+\subsection{Chính sách giá và nguồn cung}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.295cm}>{\raggedright\arraybackslash}p{6.694cm}>{\raggedright\arraybackslash}p{6.121cm}}
+\toprule
+\textbf{Khách} & \textbf{Chính sách} & \textbf{Điều kiện thanh toán luồng chuẩn} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Khách} & \textbf{Chính sách} & \textbf{Điều kiện thanh toán luồng chuẩn} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Khách lẻ & Giá niêm yết & Thu đủ trước in \\\midrule
+Đại lý & −15\% nhóm hàng/\allowbreak{}dịch vụ đủ điều kiện & Thu đủ trước in \\\midrule
+Doanh nghiệp & −10\% từ 10 đơn vị/\allowbreak{}dòng đủ điều kiện & Thu đủ trước in \\\midrule
+\end{longtable}
+\end{small}
+Nhà cung cấp mô phỏng: Giấy Tân Phát, Mực In Miền Tây, Decal Sao Mai, Bao Bì Phương Nam, Kỹ thuật Máy In Đại Phát. Chọn Min–Max theo nhu cầu, lead time và tồn an toàn; trong tương lai dùng lịch sử đủ dài để hiệu chỉnh, không tự coi ngưỡng mẫu là tối ưu.\par
+\section{Hiện trạng triển khai Odoo}
+\textbf{Môi trường:} \href{https://edu-uit-is336r11-2.odoo.com/odoo}{Odoo Education}, company ID 1, dữ liệu mô phỏng gần kỳ \textbf{12/\allowbreak{}2026}. Số liệu dưới đây là snapshot kiểm chứng 18/\allowbreak{}12/\allowbreak{}2026 trong phạm vi quyền, không thay thế số trực tiếp nếu hệ thống đã được cập nhật.\par
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.308cm}>{\raggedright\arraybackslash}p{13.081cm}}
+\toprule
+\textbf{Nhóm} & \textbf{Kết quả đã ghi nhận} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Nhóm} & \textbf{Kết quả đã ghi nhận} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CRM & 18 cơ hội hoạt động \\\midrule
+Sales & 17 chứng từ hoạt động: 10 báo giá, 7 đơn đã xác nhận \\\midrule
+Products & 27 mã cốt lõi (17 NVL, 7 TP, 3 dịch vụ), pickup riêng \\\midrule
+Purchase & 5 chứng từ P00005–P00009: 2 PO, 3 RFQ \\\midrule
+Inventory & 17 ngưỡng bổ sung thủ công, 17 dòng giá NCC \\\midrule
+Project/\allowbreak{}Timesheets & 7 task thiết kế, 7 bản ghi giờ công; 2,75 giờ, chi phí mẫu 220.000 đ \\\midrule
+MRP & 7 BoM, 3 work center; 7 MO đơn bán + 1 MO thử nội bộ \\\midrule
+Quality & 18 Quality Control Points; 30 check (11 Pass, 1 Fail, 18 chờ), 4 alerts gồm dữ liệu liên quan/\allowbreak{}lịch sử \\\midrule
+Delivery & 7 phiếu giao thuộc đơn gần đây; S00033 đã giao \\\midrule
+Accounting & 10 analytic distribution models; 1 chuỗi hóa đơn/\allowbreak{}thu tiền S00033 đã đối chiếu mô phỏng \\\midrule
+Maintenance & 6 request (4 preventive, 2 corrective) \\\midrule
+HR & 13 hồ sơ nhân viên mô phỏng, 10 phòng ban/\allowbreak{}chức danh \\\midrule
+Dashboard & 2 dashboard Sales/\allowbreak{}Purchase \\\midrule
+\end{longtable}
+\end{small}
+\subsection{Chuẩn hóa dữ liệu cũ}
+\begin{itemize}
+\item Đã tắt bảy automation thử nghiệm có nguy cơ tự hủy/\allowbreak{}gửi nhắc sai trong khi thực hiện.
+\item Archive cơ hội mẫu cũ khi không còn cần; đã xóa 19 đơn hủy thử nghiệm không liên kết sau phê duyệt; giữ 5 đơn hủy còn chứng từ liên quan (S00021, S00022, S00023, S00025, S00027).
+\item Bộ lọc đơn tháng hiện tại và không hủy giúp danh sách tác nghiệp gọn. Dữ liệu có liên kết lịch sử được giữ, không phá vết kế toán/\allowbreak{}kho.
+\item \textbf{Giữ nguyên mã mặc định Odoo:} khoảng trống như S00027 hoặc số đã xóa không được tái sử dụng/\allowbreak{}reset. Mã chứng từ có thể không liên tục vì xóa/\allowbreak{}hủy; không phải lỗi.
+\item Không dựng lại dữ liệu chỉ để làm đẹp; các đơn còn chờ là kịch bản nghiệp vụ hữu ích (chờ duyệt, thiếu NVL, chờ giao).
+\end{itemize}
+\subsection{Automation}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.656cm}>{\raggedright\arraybackslash}p{9.734cm}}
+\toprule
+\textbf{Hạng mục} & \textbf{Phân loại} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Hạng mục} & \textbf{Phân loại} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Confirm SO sinh task dịch vụ, MO/\allowbreak{}phiếu giao theo route & Tích hợp native đã thực nghiệm \\\midrule
+Task sang Đã duyệt → activity kế toán & Một rule phạm vi project/\allowbreak{}stage đã thử nghiệm, tạo một hoạt động; kiểm chống trùng ở ca đã chạy \\\midrule
+Giá theo nhóm/\allowbreak{}số lượng và phí vận chuyển & Rule native, ca ngưỡng đã kiểm \\\midrule
+Min–Max đề xuất mua & Ngưỡng thủ công, không tự xác nhận PO \\\midrule
+QC điểm kiểm tra theo hoạt động & Cấu hình + thực nghiệm; chưa phủ hết tuyến \\\midrule
+Tự khóa Start MO khi chưa trả đủ/\allowbreak{}chưa duyệt & \textbf{Chưa hoàn thiện}; cần Studio phù hợp hoặc addon, test quyền và ngoại lệ \\\midrule
+Tự hủy báo giá, tự gửi nhắc ra ngoài & Rule cũ đã tắt; không bật lại tùy ý \\\midrule
+Toàn bộ 13 rule trong kế hoạch & Chưa nghiệm thu toàn bộ; phân loại rõ native/\allowbreak{}manual/\allowbreak{}proposed \\\midrule
+\end{longtable}
+\end{small}
+\section{Ca kiểm thử xuyên suốt S00033}
+\textbf{Đơn hàng:} Đại lý Minh Tâm; 5 hộp danh thiếp, thiết kế trọn gói và giao hàng. Đây là minh chứng chính cho Order-to-Cash kết hợp Make-to-Order.\par
+\subsection{Báo giá và thu tiền}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.850cm}>{\raggedright\arraybackslash}p{2.425cm}>{\raggedright\arraybackslash}p{2.425cm}>{\raggedright\arraybackslash}p{2.425cm}>{\raggedright\arraybackslash}p{2.425cm}}
+\toprule
+\textbf{Dòng} & \textbf{Đơn giá cơ sở (đ)} & \textbf{SL} & \textbf{Chiết khấu} & \textbf{Thành tiền trước thuế (đ)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dòng} & \textbf{Đơn giá cơ sở (đ)} & \textbf{SL} & \textbf{Chiết khấu} & \textbf{Thành tiền trước thuế (đ)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Danh thiếp 100 chiếc/\allowbreak{}hộp & 39.000 & 5 & 15\% & 165.750 \\\midrule
+Thiết kế mẫu & 80.000 & 1 & 15\% & 68.000 \\\midrule
+Phí giao & 30.000 & 1 & 0\% & 30.000 \\\midrule
+\textbf{Cộng trước thuế} &  &  &  & \textbf{263.750} \\\midrule
+Thuế mô phỏng 10\% theo chứng từ &  &  &  & 26.375 \\\midrule
+\textbf{Tổng hóa đơn/\allowbreak{}thu} &  &  &  & \textbf{290.125} \\\midrule
+\end{longtable}
+\end{small}
+Kế hoạch ban đầu có ví dụ thuế 8\%; số ở bảng này bám đúng hóa đơn demo đã ghi nhận với 10\%, \textbf{không phải tư vấn xác định thuế thực tế}.\par
+\subsection{Hành trình chứng từ}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.909cm}>{\raggedright\arraybackslash}p{3.976cm}>{\raggedright\arraybackslash}p{9.225cm}}
+\toprule
+\textbf{Bước} & \textbf{Chứng từ} & \textbf{Bằng chứng/\allowbreak{}trạng thái} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Bước} & \textbf{Chứng từ} & \textbf{Bằng chứng/\allowbreak{}trạng thái} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sales & \href{https://edu-uit-is336r11-2.odoo.com/odoo/inventory/2/deliveries/14/sale.order/33}{S00033} & Confirmed; đối tác, giá và 5 hộp; đã lập hóa đơn/\allowbreak{}giao đủ \\\midrule
+Design & \href{https://edu-uit-is336r11-2.odoo.com/odoo/inventory/2/deliveries/14/sale.order/33/12/tasks/35}{Task 35} & V01 → V02 duyệt mô phỏng, 1\_\allowbreak{}done; 0,5 giờ × 80.000 = 40.000 đ \\\midrule
+Proofs & \href{https://chatgpt.com/library?file\_id=libfile\_c39971c3ee4081918d3e534b00d57b1e\&account\_id=75f5f360-04da-40fd-918f-7ea1b131f523}{V01 PDF}, \href{https://chatgpt.com/library?file\_id=libfile\_923931452a8c8191bccc033a04351975\&account\_id=75f5f360-04da-40fd-918f-7ea1b131f523}{V02 PDF} & Private Library; task có 2 link nội bộ, chưa binary upload \\\midrule
+Invoice & \href{https://edu-uit-is336r11-2.odoo.com/odoo/inventory/2/deliveries/14/sale.order/33/invoicing/48}{INV/\allowbreak{}2026/\allowbreak{}00011} & Posted, Paid, residual 0 đ \\\midrule
+Payment & PAY00010 + CSH1/\allowbreak{}2026/\allowbreak{}00001 & Một khoản thu 290.125 đ đã đối chiếu, không thu trùng \\\midrule
+MRP & \href{https://edu-uit-is336r11-2.odoo.com/odoo/inventory/2/deliveries/14/sale.order/33/mrp.production/7}{WH/\allowbreak{}MO/\allowbreak{}00007} & 5 hộp Done; giấy 25 tờ; mỗi mực 10 ml; 5 hộp bao bì \\\midrule
+QC & QC00005, QC00006, QC00007 & Kiểm công đoạn và giao: Pass \\\midrule
+Giao & \href{https://edu-uit-is336r11-2.odoo.com/odoo/inventory/2/deliveries/14}{WH/\allowbreak{}OUT/\allowbreak{}00011} & 5 hộp Done \\\midrule
+\end{longtable}
+\end{small}
+Hóa đơn mô phỏng ghi Nợ 1311 290.125 /\allowbreak{} Có 5110 263.750 và Có 33311 26.375; khoản thu Nợ 1110 290.125 /\allowbreak{} Có 1311 290.125. Đây là bút toán trong database giáo dục, không đại diện sổ sách thực tế. Chi phí 40.000 đ là giờ thiết kế mẫu, chưa phải toàn bộ giá vốn/\allowbreak{}lợi nhuận đơn.\par
+\subsection{Sản xuất và vật tư}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{6.346cm}>{\raggedright\arraybackslash}p{3.929cm}>{\raggedright\arraybackslash}p{4.835cm}}
+\toprule
+\textbf{Vật tư} & \textbf{BoM /\allowbreak{} hộp} & \textbf{Thực tế MO 5 hộp} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Vật tư} & \textbf{BoM /\allowbreak{} hộp} & \textbf{Thực tế MO 5 hộp} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Giấy Couche A3 300gsm & 5 tờ & 25 tờ \\\midrule
+Mực C, M, Y, K & 2 ml mỗi loại & 10 ml mỗi loại \\\midrule
+Hộp bao bì & 1 cái & 5 cái \\\midrule
+\end{longtable}
+\end{small}
+Luồng kiểm chứng: SO → Task → duyệt V02 → Invoice/\allowbreak{}Payment → MO → QC → Delivery. Mở SO để drill-down bằng smart button và kiểm đúng mã, trạng thái, liên kết.\par
+\section{Kiểm thử ngoại lệ và kiểm soát}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.957cm}>{\raggedright\arraybackslash}p{3.587cm}>{\raggedright\arraybackslash}p{9.566cm}}
+\toprule
+\textbf{Ca} & \textbf{Kỳ vọng} & \textbf{Bằng chứng /\allowbreak{} kết quả} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ca} & \textbf{Kỳ vọng} & \textbf{Bằng chứng /\allowbreak{} kết quả} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Luồng chuẩn S00033 & Đủ tiền, mẫu duyệt, sản xuất/\allowbreak{}giao/\allowbreak{}hóa đơn đủ & Đã chạy end-to-end trên dữ liệu mô phỏng \\\midrule
+Bảng giá DN & 9 hộp giá gốc; 10 hộp giảm 10\% & \href{https://edu-uit-is336r11-2.odoo.com/odoo/sales/48}{S00048}: 9×39.000=351.000; \href{https://edu-uit-is336r11-2.odoo.com/odoo/sales/49}{S00049}: 10×39.000×90\%=351.000; cả hai 386.100 sau thuế mô phỏng; đã sửa hạn chế UoM sai và retest \\\midrule
+Thiếu nguyên liệu & MO chờ vật tư; bổ sung qua mua & S00034/\allowbreak{}S00045 có MO thiếu; 2 trong 6 MO chờ thiếu NVL; ca tích hợp hoàn tất một phần \\\midrule
+Nhận nguyên liệu lỗi & Không nhập tồn tốt, tạo alert & P00005 800 tờ ×650 =520.000 trước thuế, 572.000 tổng; WH/\allowbreak{}IN/\allowbreak{}00004 chưa hoàn tất; QC00028 Fail; \href{https://edu-uit-is336r11-2.odoo.com/odoo/inventory/1/receipts/22/quality-alerts/4}{QA00004} \\\midrule
+Nhận đạt & Receipt Done, QC pass, tạo bill & P00006 tổng 1.661.000, WH/\allowbreak{}IN/\allowbreak{}00003 nhận đạt, QC00008/\allowbreak{}09 Pass; vendor bill ID49 ở Draft \\\midrule
+Điều độ & 2 MO Done (S00033 và test nội bộ) & MO00014 thử 1 hộp, giữ tồn; 6 MO còn lại chờ (4 assigned, 2 thiếu) \\\midrule
+Đủ tiền & Paid chỉ sau đối chiếu & S00033 residual 0; ca thiếu tiền/\allowbreak{}hủy/\allowbreak{}hoàn tiền cần kiểm thêm \\\midrule
+Rule duyệt mẫu & Tạo đúng một activity kế toán & Kiểm một luồng scope project/\allowbreak{}stage đã chạy; cần thêm đổi phiên bản/\allowbreak{}chuyển stage lại \\\midrule
+Báo cáo & Drill-down về chứng từ gốc & Dashboard Sales/\allowbreak{}Purchase và đơn S00033 kiểm được; P\&L/\allowbreak{}valuation/\allowbreak{}giá vốn đầy đủ chưa nghiệm thu \\\midrule
+Phân quyền, backup & Từng role bị chặn thao tác trái quyền; thử restore & Chưa kiểm chứng đầy đủ, là gate trước triển khai thật \\\midrule
+\end{longtable}
+\end{small}
+\textbf{Trạng thái UAT:} UAT01 và UAT02 có minh chứng luồng chính/\allowbreak{}giá; UAT06–07, UAT12, UAT14 có minh chứng phạm vi nhất định, không suy ra mọi nhánh đã PASS. UAT03–05, 08–11, 13–15 còn cần đối chiếu đầy đủ checklist. Kết luận đúng: \textbf{mô hình mô phỏng tích hợp đã sẵn sàng trình diễn; chưa phải nghiệm thu production 100\%.}\par
+\section{Báo cáo, KPI và phân tích}
+\subsection{Snapshot giao dịch tháng 12/\allowbreak{}2026}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.242cm}>{\raggedright\arraybackslash}p{3.700cm}>{\raggedright\arraybackslash}p{6.167cm}}
+\toprule
+\textbf{Chỉ tiêu} & \textbf{Số lượng} & \textbf{Giá trị chứng từ (đ)} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Chỉ tiêu} & \textbf{Số lượng} & \textbf{Giá trị chứng từ (đ)} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Báo giá hoạt động & 10 & 9.144.575 \\\midrule
+Đơn bán đã xác nhận & 7 & 11.103.125 \\\midrule
+Tổng hai nhóm & 17 & 20.247.700 \\\midrule
+PO đã xác nhận & 2 & 2.233.000 \\\midrule
+RFQ chưa xác nhận & 3 & 2.805.000 \\\midrule
+Hours thiết kế & 2,75 giờ & Chi phí mẫu 220.000 \\\midrule
+MO hoàn thành & 2 /\allowbreak{} 8 & Không cộng vào doanh thu \\\midrule
+\end{longtable}
+\end{small}
+Tổng chứng từ bán \textbf{20.247.700 đ không phải doanh thu thực thu}, vì gồm quotation. Tổng PO/\allowbreak{}RFQ không phải tổng chi phí đã ghi sổ. Không dùng số liệu lớp học để khẳng định lợi nhuận doanh nghiệp thật.\par
+\subsection{KPI đề xuất theo vai trò}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.760cm}>{\raggedright\arraybackslash}p{6.247cm}>{\raggedright\arraybackslash}p{6.102cm}}
+\toprule
+\textbf{KPI} & \textbf{Công thức} & \textbf{Dữ liệu /\allowbreak{} lưu ý} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{KPI} & \textbf{Công thức} & \textbf{Dữ liệu /\allowbreak{} lưu ý} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Tỷ lệ thắng & Won/\allowbreak{}(Won+Lost) & CRM, kỳ đóng; loại lead chưa xử lý \\\midrule
+Chu kỳ báo giá & Ngày gửi quote − ngày nhận yêu cầu & CRM/\allowbreak{}Sales, trung vị và tỷ lệ quá hạn \\\midrule
+Thời gian duyệt mẫu & Thời điểm duyệt mới nhất − thời điểm tạo task & Project/\allowbreak{}chatter \\\midrule
+Tỷ lệ thu đủ trước in & Đơn bắt đầu in đã đủ tiền /\allowbreak{} đơn bắt đầu in & Invoice/\allowbreak{}reconcile + WO start; cần log gate \\\midrule
+Thiếu NVL & MO thiếu vật tư /\allowbreak{} MO đang mở & MRP availability \\\midrule
+Tỷ lệ giao đủ đúng hạn & Phiếu giao đúng hạn và đủ SL /\allowbreak{} phiếu đến hạn & Scheduled date/\allowbreak{}actual done, delivered qty \\\midrule
+First-pass yield & Checks/\allowbreak{}units đạt lần đầu /\allowbreak{} tổng đã kiểm & Quality; không đưa pending vào mẫu số \\\midrule
+Chi phí thiết kế & Σ giờ × hourly cost & Timesheets; không cộng trùng nhân công WC \\\midrule
+Biên lợi nhuận & (Doanh thu thuần − giá vốn)/\allowbreak{}doanh thu thuần & Sổ Posted, valuation và analytic; cần hoàn thiện kiểm thử \\\midrule
+Tuân thủ bảo trì & Preventive đúng hạn /\allowbreak{} preventive đến hạn & Maintenance calendar \\\midrule
+MTTR & Tổng thời gian sửa /\allowbreak{} số sự cố đã xử lý & Maintenance; cần log ngày và giờ chính xác \\\midrule
+\end{longtable}
+\end{small}
+Hai dashboard native Sales/\allowbreak{}Purchase đã có; các báo cáo trực tiếp khác có thể mở theo module, dashboard hợp nhất còn đề xuất. KPI cải thiện sau triển khai cần đo pilot 2–4 tuần, cùng định nghĩa, mẫu và kỳ so sánh.\par
+\section{Kiến trúc, phương pháp triển khai, bảo mật}
+\subsection{Lựa chọn Cloud ERP}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.745cm}>{\raggedright\arraybackslash}p{5.089cm}>{\raggedright\arraybackslash}p{4.362cm}>{\raggedright\arraybackslash}p{3.635cm}}
+\toprule
+\textbf{Tiêu chí} & \textbf{Cloud ERP (chọn)} & \textbf{On-premise} & \textbf{Hybrid} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tiêu chí} & \textbf{Cloud ERP (chọn)} & \textbf{On-premise} & \textbf{Hybrid} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Hạ tầng & SaaS, trình duyệt, Internet & Máy chủ DN, vận hành nội bộ & Kết hợp hai môi trường \\\midrule
+Triển khai & Nhanh, nhóm truy cập từ xa & Cần thiết lập máy chủ và mạng & Cần tích hợp đồng bộ \\\midrule
+Bảo trì & Nhà cung cấp quản lý nền tảng; DN quản trị dữ liệu/\allowbreak{}quyền & DN tự quản nâng cấp, sao lưu & Trách nhiệm phức tạp \\\midrule
+Tùy biến & Giới hạn gói SaaS/\allowbreak{}Studio & Linh hoạt addon, server custom & Linh hoạt chọn phần local \\\midrule
+Rủi ro & Phụ thuộc Internet và quyền dịch vụ & Chi phí, năng lực IT, downtime & Sai lệch dữ liệu, chi phí tích hợp \\\midrule
+\end{longtable}
+\end{small}
+Chọn Odoo Education trên cloud vì phạm vi đồ án, thời gian và nguồn lực nhỏ. Nếu áp dụng thực tế: đường Internet ổn định, phương án 4G dự phòng, máy trạm/\allowbreak{}trình duyệt cập nhật, thiết bị mã vạch khi cần, không để tài khoản chung. Mạng xưởng được phân quyền, lưu file mẫu theo quyền truy cập.\par
+\subsection{Phương pháp triển khai đề xuất}
+Kết hợp \textbf{Waterfall cho khảo sát/\allowbreak{}chốt scope và nghiệm thu}, các vòng lặp cấu hình/\allowbreak{}UAT kiểu Scrum cho từng phân hệ.\par
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.617cm}>{\raggedright\arraybackslash}p{10.773cm}}
+\toprule
+\textbf{Pha} & \textbf{Kết quả đầu ra} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Pha} & \textbf{Kết quả đầu ra} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1. Khảo sát/\allowbreak{}Gap Analysis & Phỏng vấn, AS-IS, sơ đồ tổ chức, nỗi đau \\\midrule
+2. TO-BE và scope & BPMN BP01–BP09, điểm tích hợp, field, RACI \\\midrule
+3. Baseline và master data & Rà legacy, SKU/\allowbreak{}UoM, NCC, giá, quyền, kho \\\midrule
+4. Configure & Sales, Project, FI, Inventory/\allowbreak{}Purchase, MRP/\allowbreak{}QC, Maintenance \\\midrule
+5. Transaction/\allowbreak{}UAT & Ca chuẩn S00033, biên giá, thiếu hàng, nhận lỗi, kế toán \\\midrule
+6. Pilot và training & SOP theo vai trò, kiểm negative role, khắc phục lỗi \\\midrule
+7. Handover/\allowbreak{}Go-live & UAT sign-off, backup/\allowbreak{}restore test, vận hành hỗ trợ \\\midrule
+\end{longtable}
+\end{small}
+Pha 1–5 có nội dung triển khai và minh chứng từng phần; pilot/\allowbreak{}production sign-off chưa thực hiện. Các pha có thể lặp lại khi UAT phát hiện cấu hình sai.\par
+\subsection{Ma trận phân quyền đề xuất}
+\begin{footnotesize}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.650cm}>{\raggedright\arraybackslash}p{1.750cm}>{\raggedright\arraybackslash}p{1.650cm}>{\raggedright\arraybackslash}p{2.850cm}>{\raggedright\arraybackslash}p{1.650cm}>{\raggedright\arraybackslash}p{2.500cm}>{\raggedright\arraybackslash}p{1.940cm}}
+\toprule
+\textbf{Vai trò} & \textbf{CRM/\allowbreak{}Sales} & \textbf{Project} & \textbf{Purchase/\allowbreak{}Kho} & \textbf{MRP/\allowbreak{}QC} & \textbf{Accounting} & \textbf{Maintenance} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Vai trò} & \textbf{CRM/\allowbreak{}Sales} & \textbf{Project} & \textbf{Purchase/\allowbreak{}Kho} & \textbf{MRP/\allowbreak{}QC} & \textbf{Accounting} & \textbf{Maintenance} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Giám đốc/\allowbreak{}PM & Xem/\allowbreak{}duyệt & Xem & Duyệt & Xem & Xem báo cáo & Xem \\\midrule
+Kinh doanh & Tạo/\allowbreak{}sửa quote & Xem liên quan & Xem tồn & Xem tiến độ & Không ghi sổ & Không \\\midrule
+Thiết kế & Xem SO liên quan & Sửa task/\allowbreak{}file & Không & Xem liên quan & Không & Không \\\midrule
+Kho/\allowbreak{}Mua & Xem nhu cầu & Không & RFQ, receipt, stock theo quyền & Cấp vật tư & Không ghi sổ & Không \\\midrule
+Sản xuất/\allowbreak{}QC & Xem yêu cầu & Xem bản duyệt & Xem/\allowbreak{}reserve & MO, WO, QC & Không xác nhận tiền & Báo lỗi \\\midrule
+Kế toán & Xem SO & Xem chứng cứ duyệt & Xem PO/\allowbreak{}receipt & Xem liên quan & Lập/\allowbreak{}post/\allowbreak{}reconcile theo quyền & Không \\\midrule
+Kỹ thuật & Không & Không & Vật tư bảo trì nếu được cấp & Xem thiết bị & Không & Tạo/\allowbreak{}xử lý request \\\midrule
+\end{longtable}
+\end{footnotesize}
+Thiết lập thật theo nguyên tắc least privilege, group/\allowbreak{}record rule/\allowbreak{}company và Documents folder. Tài khoản Võ Minh Quân được cấp quyền riêng phân hệ Sản xuất và Chất lượng để thực hiện đồ án sau khi được đồng ý. Không suy ra toàn bộ vai trò đang được test; cần chạy negative test với người dùng riêng.\par
+\subsection{An toàn, audit và dự phòng}
+\begin{itemize}
+\item Mật khẩu dài, duy nhất, ưu tiên trình quản lý mật khẩu, MFA nếu môi trường hỗ trợ; không dùng chung tài khoản.
+\item Chatter, created/\allowbreak{}write user/\allowbreak{}date và audit trail chứng từ Posted; log bổ sung cho phê duyệt và điều chỉnh. Chatter không phải audit bất biến đầy đủ.
+\item Chia sẻ file duyệt đúng khách/\allowbreak{}phòng ban, không public mặc định; phân quyền theo công ty và chuyên trách.
+\item Đề xuất export định kỳ cấu hình/\allowbreak{}master/\allowbreak{}transaction theo quyền, mã hóa bản sao, lưu riêng có kiểm soát; chính sách SaaS và phạm vi backup phải xác nhận với nhà cung cấp.
+\item \textbf{Mục tiêu đề xuất} RPO 24 giờ, RTO 8 giờ; cần thử khôi phục sandbox, đối chiếu số lượng/\allowbreak{}chứng từ và phân quyền, không tuyên bố đã đạt.
+\item Khi mất mạng: lập phiếu giao dịch tạm được đánh số, nhập bù có người đối chiếu, tránh phát sinh trùng; ưu tiên không bypass chất lượng và thanh toán.
+\end{itemize}
+\section{Phân công, đánh giá và kết luận}
+\subsection{Phân công nhóm (đề xuất cân bằng)}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.022cm}>{\raggedright\arraybackslash}p{9.498cm}>{\raggedright\arraybackslash}p{2.590cm}}
+\toprule
+\textbf{Thành viên} & \textbf{Phạm vi chịu trách nhiệm} & \textbf{Tỷ trọng kế hoạch} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thành viên} & \textbf{Phạm vi chịu trách nhiệm} & \textbf{Tỷ trọng kế hoạch} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Cao Thái Bảo & PM, tổ chức, kho/\allowbreak{}mua, quản trị phạm vi/\allowbreak{}quyền & 20\% \\\midrule
+Vũ Lê Minh Anh & CRM, Sales, khách hàng, bảng giá & 20\% \\\midrule
+Châu Hải Hàm & Project, thiết kế, file/\allowbreak{}version, timesheet & 20\% \\\midrule
+Mai Thị Hoài Linh & Hóa đơn, thu tiền, báo cáo tài chính & 20\% \\\midrule
+Võ Minh Quân & MRP, QC, giao hàng, bảo trì, tích hợp & 20\% \\\midrule
+\textbf{Tổng} & Phối hợp khảo sát, BPMN, UAT, tài liệu và phản biện chéo & \textbf{100\%} \\\midrule
+\end{longtable}
+\end{small}
+Tỷ lệ trên là kế hoạch phân bổ đồng đều theo yêu cầu; cần nhóm xác nhận theo sản phẩm công việc thực tế để trở thành tỷ lệ đóng góp chính thức. \textbf{Bộ slide thuyết trình cho 1 người, không chia lượt nói theo 5 thành viên.}\par
+\subsection{Ưu điểm và hạn chế}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.753cm}>{\raggedright\arraybackslash}p{9.637cm}}
+\toprule
+\textbf{Ưu điểm} & \textbf{Hạn chế /\allowbreak{} hướng khắc phục} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Ưu điểm} & \textbf{Hạn chế /\allowbreak{} hướng khắc phục} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Liên kết xuyên suốt chứng từ gốc & Cổng thanh toán/\allowbreak{}duyệt mẫu còn manual; triển khai khóa phù hợp có test \\\midrule
+Chuẩn hóa giá, BoM, UoM, NCC, phân loại khách & Dữ liệu/\allowbreak{}định mức giả lập; đo thực tế và hiệu chỉnh \\\midrule
+Minh bạch trạng thái, kho và QC & Chưa kiểm đủ rework/\allowbreak{}return, chi phí thực, toàn bộ UAT \\\midrule
+Quản lý file theo version, truy vết task & PDF gốc chưa gắn binary trực tiếp; hoàn thiện Documents \\\midrule
+Chi phí triển khai/\allowbreak{}hạ tầng phù hợp đồ án & Giới hạn Education/\allowbreak{}SaaS, quyền và kết nối mạng \\\midrule
+Báo cáo có thể drill xuống chứng từ & Dashboard hợp nhất/\allowbreak{}đo KPI, P\&L và valuation còn cần kiểm nghiệm thu \\\midrule
+\end{longtable}
+\end{small}
+\subsection{Bài học và yếu tố thành công}
+\begin{itemize}
+\item Hiểu luồng kinh doanh trước khi bật module; thống nhất quy tắc với các bộ phận.
+\item Master data là nền tảng cho ERP: SKU, UoM và giá đúng thì luồng tự động mới đúng.
+\item Tài chính và kho phải dựa chứng từ đối chiếu; không sửa thẳng trạng thái/\allowbreak{}bóp méo dữ liệu để demo.
+\item Bảo vệ bản duyệt và thu đủ trước in qua phân quyền và quy trình.
+\item Change management, training, pilot, giám sát KPI, người chịu trách nhiệm và hỗ trợ sau go-live quan trọng ngang cài đặt.
+\item Mở rộng khi đủ dữ liệu và quyền: customer portal duyệt mẫu, barcode, quản lý capacity, BI, tích hợp kênh bán/\allowbreak{}ship, cảnh báo tự động và dự báo tồn.
+\end{itemize}
+\textbf{Kết luận:} Odoo phù hợp với bài toán xưởng in theo Job Shop/\allowbreak{}MTO, kết hợp Project + Manufacturing + Quality + Accounting trên một chuỗi chứng từ. Đồ án đã thực nghiệm một luồng chính từ giá → mẫu → thu → in → giao, có dữ liệu ngoại lệ và báo cáo; mang tính minh chứng học thuật trên môi trường Education. Không gọi production-ready nếu thiếu đủ gate cứng, role tests, UAT và backup/\allowbreak{}restore.\par
+\section{Kịch bản demo và câu hỏi bảo vệ}
+\subsection{Chuẩn bị trước buổi trình bày}
+\begin{enumerate}
+\item Đăng nhập Odoo, chọn đúng công ty ID 1, kiểm Internet và quyền mở các phân hệ.
+\item Mở sẵn các tab bên dưới; lọc kỳ tháng 12/\allowbreak{}2026. Không tự tạo chứng từ mới khi không cần.
+\item Kiểm S00033 vẫn Paid/\allowbreak{}Done; kiểm hai proof nội bộ mở được bằng tài khoản có quyền. Không gửi email hay hóa đơn thật.
+\item Chuẩn bị PDF slide và bản sao proof để dự phòng. Không bấm Start/\allowbreak{}Validate/\allowbreak{}Post trên hồ sơ đã Done hoặc giao dịch chưa duyệt.
+\item Kết thúc slide bằng chữ \textbf{DEMO}; chuyển sang trình duyệt, không dùng slide thay giao diện Odoo.
+\end{enumerate}
+\subsection{Lộ trình demo một người (khoảng 7–9 phút, có thể rút ngắn)}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.733cm}>{\raggedright\arraybackslash}p{3.098cm}>{\raggedright\arraybackslash}p{10.279cm}}
+\toprule
+\textbf{Thời lượng gợi ý} & \textbf{Màn hình} & \textbf{Lời dẫn /\allowbreak{} thao tác} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Thời lượng gợi ý} & \textbf{Màn hình} & \textbf{Lời dẫn /\allowbreak{} thao tác} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+0:45 & \href{https://edu-uit-is336r11-2.odoo.com/odoo/sales}{CRM /\allowbreak{} Sales} & Giới thiệu master data và 17 chứng từ gần đây; mở S00033, giá 15\% và tổng \\\midrule
+1:00 & Task 35 từ SO & Mở phiên bản V01/\allowbreak{}V02; chỉ bản V02 duyệt, 0,5 giờ; giải thích activity \\\midrule
+1:00 & Invoice INV/\allowbreak{}2026/\allowbreak{}00011 & Paid, residual 0; PAY00010/\allowbreak{}đối chiếu; giải thích đủ tiền trước in \\\midrule
+1:30 & MO WH/\allowbreak{}MO/\allowbreak{}00007 & BoM, vật tư, 3 công đoạn; QC; thành phẩm 5 hộp, Job Shop \\\midrule
+0:45 & WH/\allowbreak{}OUT/\allowbreak{}00011 & Done, giao 5 hộp, mở liên hệ SO và hóa đơn \\\midrule
+1:00 & P00005, QA00004 & Giấy lỗi QC Fail, receipt chưa Done; P00006 receipt đạt; thiếu NVL chờ mua \\\midrule
+0:45 & S00048/\allowbreak{}S00049 & Biên số lượng 9/\allowbreak{}10; chứng minh quy tắc giá hoạt động \\\midrule
+0:45 & Dashboard + Maintenance & Bảng Sales/\allowbreak{}Purchase, 6 yêu cầu bảo trì; phân biệt báo giá với doanh thu \\\midrule
+0:30 & Kết thúc nói & Hệ thống đã tích hợp; giải thích minh bạch các giới hạn \\\midrule
+\end{longtable}
+\end{small}
+\textbf{Khi chỉ có 4–5 phút:} giữ S00033 (giá → Task → Paid → MO/\allowbreak{}QC → Done Delivery); chọn thêm QA00004 là ngoại lệ, không mở tất cả màn hình. Phần slide trước Demo nên tập trung vấn đề, mô hình, chín BP theo nhóm và minh chứng, không đọc toàn bộ Markdown.\par
+\subsection{Câu hỏi phản biện thường gặp}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.197cm}>{\raggedright\arraybackslash}p{11.193cm}}
+\toprule
+\textbf{Câu hỏi} & \textbf{Trả lời} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Câu hỏi} & \textbf{Trả lời} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Tại sao chọn ERP thay Excel/\allowbreak{}Zalo? & Dữ liệu và chứng từ liên kết, cùng trạng thái, phân quyền, truy vết giao dịch. Excel/\allowbreak{}Zalo vẫn có thể hỗ trợ tiếp nhận, không làm nguồn chân lý riêng. \\\midrule
+Tại sao Job Shop? & Nhiều loại ấn phẩm theo yêu cầu, lô nhỏ, dùng chung in/\allowbreak{}gia công/\allowbreak{}đóng gói; Odoo MRP/\allowbreak{}WO/\allowbreak{}WC thể hiện mô hình mà không cần app thêm. \\\midrule
+Tại sao dùng cả Project lẫn MRP? & Project theo dõi duyệt mẫu và giờ thiết kế; MRP tiêu hao NVL, công đoạn, thành phẩm. \\\midrule
+Confirm SO đã sinh MO nghĩa là được in chưa? & Không. MTO có thể sinh MO sớm; quản đốc chỉ giải phóng sau duyệt mẫu, thanh toán đối chiếu, đủ vật tư. Khóa cứng còn đề xuất. \\\midrule
+Nếu khách không đồng ý mẫu? & Tạo phiên bản tiếp theo, giữ lịch sử và Hold, duyệt lại trước sản xuất. \\\midrule
+Tại sao Paid mà còn cần đối chiếu? & Trạng thái In Payment có thể chưa hoàn tất. Demo S00033 chỉ coi đã thu đủ khi đối chiếu và số dư về 0. \\\midrule
+Nếu NCC giao giấy lỗi? & QC Fail → alert, không Validate nhập hàng tốt; phối hợp NCC và thu mua. \\\midrule
+Tại sao mã đơn nhảy số? & Odoo duy trì sequence chuẩn; đơn hủy/\allowbreak{}xóa thử nghiệm có thể để khoảng trống, không reset để tránh trùng/\allowbreak{}đánh mất truy vết. \\\midrule
+Đã chứng minh hiệu quả thực tế? & Mới là kiểm chứng nghiệp vụ giả lập, chưa đo pilot thực; KPI là đề xuất. \\\midrule
+Hệ thống đã 100\%? & Luồng chính và một số ngoại lệ chạy được; production còn cần UAT đủ nhánh, role/\allowbreak{}DR, automation gate, giá vốn/\allowbreak{}định giá và hồ sơ duyệt đầy đủ. \\\midrule
+\end{longtable}
+\end{small}
+\section{Nguồn và điều kiện nghiệm thu}
+\subsection{Tài liệu dự án}
+\begin{itemize}
+\item A - PROJECT HUB.\allowbreak{}docx; Phỏng vấn doanh nghiệp.\allowbreak{}docx; BPMNs.\allowbreak{}drawio; PHÂN CÔNG CÔNG VIỆC.\allowbreak{}xlsx — được tổng hợp, đối chiếu trong kế hoạch triển khai.
+\item \href{https://chatgpt.com/library?file\_id=libfile\_4aade189c43481918dc088ac8e80c306\&account\_id=75f5f360-04da-40fd-918f-7ea1b131f523}{Hướng dẫn Triển khai Đồ án Hệ thống ERP.\allowbreak{}pdf} — yêu cầu phạm vi, tổ chức, BPMN, dữ liệu, ngoại lệ, minh họa, hạ tầng, bảo mật, phân công, đánh giá.
+\item \href{https://chatgpt.com/library?file\_id=libfile\_b30c479afbb48191b598f5436d0c32d7\&account\_id=75f5f360-04da-40fd-918f-7ea1b131f523}{Ke\_\allowbreak{}hoach\_\allowbreak{}trien\_\allowbreak{}khai\_\allowbreak{}Odoo\_\allowbreak{}ERP\_\allowbreak{}In\_\allowbreak{}Thuy\_\allowbreak{}Nguyen.\allowbreak{}md}.
+\item \href{https://chatgpt.com/library?file\_id=libfile\_50126e85a29c8191a01f8af904b9f135\&account\_id=75f5f360-04da-40fd-918f-7ea1b131f523}{Nhat\_\allowbreak{}ky\_\allowbreak{}trien\_\allowbreak{}khai\_\allowbreak{}Odoo.\allowbreak{}md}.
+\item \href{https://edu-uit-is336r11-2.odoo.com/odoo/knowledge/71}{Knowledge – hồ sơ triển khai Odoo}, liên kết riêng, yêu cầu quyền truy cập.
+\item Các record S00033, S00048/\allowbreak{}49, P00005/\allowbreak{}06, QA00004 và khác trong Odoo; snapshot ngày 18/\allowbreak{}12/\allowbreak{}2026.
+\end{itemize}
+\subsection{Checklist trước khi nộp hoặc vận hành}
+\begin{itemize}
+\item Đã xác minh: Chốt scope 9 nghiệp vụ và hướng Job Shop/\allowbreak{}MTO; mô tả AS-IS và TO-BE.
+\item Đã xác minh: Cấu hình master data, dữ liệu gần kỳ 12/\allowbreak{}2026, giữ sequence mặc định.
+\item Đã xác minh: Minh chứng S00033, giá biên, fail QC nhập hàng, thiếu NVL, bảo trì và dashboard.
+\item Đã xác minh: Phân biệt nghiệp vụ native, bước thủ công và tính năng đề xuất.
+\item Còn mở: Đối chiếu BPMN bản mới với trạng thái thực nghiệm và bổ sung ảnh màn hình thật trong báo cáo nộp (không dùng ảnh AI làm bằng chứng).
+\item Còn mở: Chạy đủ UAT, negative test của từng role, xác nhận rule và cổng kiểm soát.
+\item Còn mở: Gắn file gốc duyệt vào đúng hồ sơ (hiện có link private).
+\item Còn mở: Kiểm thử tồn/\allowbreak{}valuation/\allowbreak{}giá vốn, analytic và báo cáo tài chính đầy đủ.
+\item Còn mở: Xác minh backup/\allowbreak{}restore, drill kiểm sự cố, chốt pilot và tỷ trọng đóng góp thực tế.
+\end{itemize}
+*Tài liệu đọc hiểu và bảo vệ đồ án. Tất cả số liệu giao dịch/\allowbreak{}giá/\allowbreak{}định mức/\allowbreak{}thuế trong môi trường Odoo là giả lập học tập, không dùng làm dữ liệu kinh doanh hay chứng từ pháp lý.*\par
+\section{Cập nhật kiểm chứng 22/\allowbreak{}12/\allowbreak{}2026 – sẵn sàng bảo vệ ngày 30/\allowbreak{}12}
+Mốc 18/\allowbreak{}12 tại các phần trước là snapshot nền; checkpoint này bổ sung những thay đổi và số liệu đã đối soát ngày 22/\allowbreak{}12, không thay đổi giao dịch đã ghi sổ.\par
+\subsection{Tiến độ và phân công}
+\begin{itemize}
+\item \href{https://edu-uit-is336r11-2.odoo.com/odoo/project.project/13}{Project nội bộ \#13 – Hoàn thiện \& bảo vệ 30/\allowbreak{}12} tách riêng khỏi project thiết kế \#12. 15 task mới, mỗi thành viên 3 task; cả nhóm tự nghiệm thu và ghi bằng chứng.
+\item 35 activity To Do mở trên chứng từ demo: mỗi người 7 activity (15 mới + 20 đã điều phối lại). Chatter ghi đúng tài khoản thực hiện, không tạo lịch sử giả.
+\item Task 36–41 được thêm lý do HOLD và lịch review 23–24/\allowbreak{}12; không đổi hạn nghiệp vụ gốc, số giờ, stage/\allowbreak{}state; S00033 đã Done/\allowbreak{}Paid được giữ nguyên.
+\item S00033: invoice ID48 ghi Có 5110 263.750, Có 33311 26.375, Nợ 1311 290.125; payment ID10, bút toán ID50 Nợ 1110/\allowbreak{}Có 1311 290.125; residual 0.
+\item Raw moves132–137 xuất 57.500 đ (giấy 25.000, mực 20.000, hộp 12.500); FG move138 nhập 95.835 đ (5 hộp × 19.167 standard), delivery move130 xuất 95.835 đ. Giá trị standard không đồng nghĩa giá vốn thực; valuation periodic, chưa đóng kỳ và chưa đủ P\&L.
+\item P00006 bill ID49 ở Draft, chưa ghi sổ, tổng 1.661.000; P00005 QC Fail, chưa nhập 800 tờ. Không ghi nhận giao dịch thật phát sinh.
+\end{itemize}
+\subsection{Điều kiện nghiệm thu còn mở}
+\begin{small}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.200cm}>{\raggedright\arraybackslash}p{6.308cm}>{\raggedright\arraybackslash}p{6.601cm}}
+\toprule
+\textbf{Hạng mục} & \textbf{Kết quả cập nhật} & \textbf{Việc phải xử lý} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Hạng mục} & \textbf{Kết quả cập nhật} & \textbf{Việc phải xử lý} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+UAT luồng chuẩn & UAT01 PASS phạm vi happy path & Mở thử hồ sơ proof \\\midrule
+UAT ngoại lệ & 10 PARTIAL, 4 NOT RUN & Thực hiện đúng case riêng; chi tiết biên bản UAT \\\midrule
+Phân quyền & 5 user hiện company1; Quân có thêm company2 & Kiểm bằng từng account, không tự sửa quyền \\\midrule
+Kiểm automation & Rule 8 active scope project12/\allowbreak{}stage88 & Test chạy lặp, đổi phiên bản, chống duplicate \\\midrule
+Chứng từ file & PDF V01/\allowbreak{}V02 có tại repo/\allowbreak{}Library; upload chưa thành công & Attach task35, kiểm quyền file \\\midrule
+Tài chính & Paid/\allowbreak{}AR/\allowbreak{}stock đối soát xong phần trên & Periodic closing, kiểm P\&L/\allowbreak{}analytic đầy đủ \\\midrule
+Tập bảo vệ & 5 người có task và activity cụ thể & Hoàn thành trước 28/\allowbreak{}12; đóng gói 29/\allowbreak{}12 \\\midrule
+\end{longtable}
+\end{small}
+\textbf{Kết luận cập nhật:} phiên bản mô phỏng có luồng xuyên suốt để trình diễn và minh chứng ngoại lệ; chưa phải nghiệm thu sản xuất thật. Các task nội bộ là việc còn cần người phụ trách thực hiện, không phải công việc đã hoàn thành.\par
+Tài liệu bổ sung: Bien\_\allowbreak{}ban\_\allowbreak{}UAT\_\allowbreak{}22-12\_\allowbreak{}va\_\allowbreak{}Demo\_\allowbreak{}30-12.md, ../\allowbreak{}03\_\allowbreak{}Ke\_\allowbreak{}hoach\_\allowbreak{}va\_\allowbreak{}phan\_\allowbreak{}cong/\allowbreak{}Ke\_\allowbreak{}hoach\_\allowbreak{}hoan\_\allowbreak{}thien\_\allowbreak{}30-12.md, snapshot ../\allowbreak{}04\_\allowbreak{}Trien\_\allowbreak{}khai\_\allowbreak{}Odoo/\allowbreak{}Odoo\_\allowbreak{}Execution/\allowbreak{}00\_\allowbreak{}context/\allowbreak{}checkpoint\_\allowbreak{}2026-12-22.json.\par
+\clearpage\begin{landscape}\section{Phụ lục quy trình thiết kế (BPMN)}
+Các hình dưới đây là sơ đồ của nhóm từ Project Hub. Đây là bản thiết kế quy trình, không phải ảnh trạng thái Odoo tại ngày 22/12. Các điểm chưa nghiệm thu được chú thích; cần dùng phần 15 để đối chiếu thực tế.
+\subsection{BP01 – Tiếp nhận và báo giá}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp01.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; nhắc tự động và gửi báo giá phải đối chiếu thực nghiệm.\par
+\clearpage\subsection{BP02 – Thiết kế, duyệt mẫu}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp02.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; bản V01/\allowbreak{}V02 duyệt mô phỏng; gate thay phiên bản chưa nghiệm thu toàn bộ.\par
+\clearpage\subsection{BP03 – Thanh toán}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp03.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; đủ tiền được đối soát thủ công, chưa chứng minh hard gate.\par
+\clearpage\subsection{BP04 – Quản lý nguyên vật liệu}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp04.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; triển khai thực tế ngưỡng Manual, không khẳng định tự sinh RFQ.\par
+\clearpage\subsection{BP05 – Mua hàng}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp05.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; P00005 QC Fail; P00006 QC Pass, bill Draft.\par
+\clearpage\subsection{BP06 – Sản xuất, QC và đóng gói}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp06.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; MTO có thể sinh MO trước duyệt/\allowbreak{}thu đủ, release vận hành theo soft gate.\par
+\clearpage\subsection{BP07 – Giao hàng}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp07.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; ca giao đủ S00033 được kiểm chứng, notification tự động chưa test đủ.\par
+\clearpage\subsection{BP08 – Kế toán và báo cáo}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp08.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; valuation periodic, P\&L đầy đủ chưa nghiệm thu.\par
+\clearpage\subsection{BP09 – Bảo trì thiết bị}
+\begin{center}\includegraphics[width=\linewidth,height=10.7cm,keepaspectratio]{assets/bp09.png}\end{center}
+\textbf{Chú thích.} Sơ đồ thiết kế lịch sử từ A - PROJECT HUB.\allowbreak{}docx; TO-BE; 6 request New, chưa xác nhận recurring/\allowbreak{}closed.\par
+\end{landscape}\end{document}

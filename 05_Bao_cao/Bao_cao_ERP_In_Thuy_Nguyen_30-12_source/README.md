@@ -1,0 +1,2 @@
+# Nguồn báo cáo PDF
+Biên dịch `Bao_cao_ERP_In_Thuy_Nguyen_30-12.tex` bằng XeLaTeX hai lần trong thư mục này. Thư mục assets gồm logo và 9 hình từ template/Project Hub; không phải ảnh giao dịch Odoo. PDF bàn giao đã được xoay 9 trang BPMN cuối sang landscape (rotation 90) bằng PyMuPDF. Nếu tái biên dịch, dùng chức năng Rotate 90° cho 9 trang cuối. Tài liệu tổng hợp Markdown ở thư mục trên là nguồn nội dung, phần 15 phản ánh checkpoint 22/12.

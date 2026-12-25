@@ -94,3 +94,16 @@ Giữ nguyên S00024 (invoice posted, cần đối chiếu số invoice), S00025
 - Dashboard native hiện có: Sales, CRM, Accounting, Logistics, Purchase, MRP, Project, Timesheets. Chọn kỳ “Từ đầu tháng đến nay” ở Sales/Purchase; Sales thể hiện 2 báo giá, 1 đơn, nhưng nhãn currency USD và dữ liệu legacy ở một số tile, **không sử dụng số Doanh thu dashboard mặc định để kết luận**. Dùng danh sách chứng từ VND/readback và net theo invoice draft. Dashboard riêng tổng hợp KPI, sửa formula và currency chưa làm; không đổi dashboard chia sẻ cũ.
 - Hai PDF V01/V02 đã lưu Thư viện, sẵn để upload vào task 35 khi Chrome cho phép, chưa upload Odoo. Không share khách. 
 - Kịch bản demo giữa kỳ hiện khả thi (8–10 phút): CRM 1 phút, báo giá/đơn và liên kết 2 phút, project + timesheet + bản mẫu 1 phút, kho/replenishment 1 phút, PO→receive QC→bill nháp 2 phút, BoM/MO/QC pending/OUT hold 1 phút, bảo trì/analytics 1 phút. Nhấn mạnh S00033 HOLD vì invoice chưa được ghi sổ/thanh toán và chưa approval, không diễn rằng đã giao thành phẩm.
+
+
+## 10. Checkpoint 22/12/2026 – chuẩn bị bảo vệ 30/12
+
+**Phạm vi Odoo Education company 1; mô phỏng học tập.** Phần 9 ghi nhận tình trạng cũ tại thời điểm thực hiện; checkpoint này và báo cáo tổng hợp cập nhật trạng thái S00033 hiện tại (Done/Paid), không dùng kết luận cũ là chưa thanh toán.
+
+- Đã tạo project nội bộ #13 (22–30/12), 4 stage New/In Progress/Done/Cancelled; task #42–56 New, 3 task mỗi người. 15 activity #32–46 mới và 20 activity cũ điều phối lại, kiểm đọc lại tổng 35 activity mở, 7/người, đến hạn 23–26/12. Giữ nguyên 5 activity legacy. Activity và feedback thật do người sở hữu thực hiện, không giả mạo Chatter.
+- Đã cập nhật mô tả task 36–41: lý do HOLD và ngày review 23/24/12, giữ hạn nghiệp vụ gốc, stage/state và timesheet. 
+- S00033 đã Done/Paid: INV/2026/00011 (move48) 263.750 trước thuế, VAT 26.375, phải thu 290.125; payment PAY00010 và CSH1/2026/00001 (move50) thu đúng 290.125, residual 0. Raw moves132–137 = 57.500, finished move138 +95.835 (5 hộp × 19.167 standard), OUT11 move130 −95.835; periodic valuation, chưa khẳng định giá vốn thực/posted 6320. 
+- P00006 receipt đạt, nhập 370 tờ decal + 65m² màng; bill ID49 Draft 1.661.000; P00005 QC Fail, 800 tờ chưa nhập kho. Không post/validate thêm.
+- Rule 8 active chỉ chạy trên project 12/stage88; project 13 không kích hoạt rule. 6 maintenance request New chưa đánh dấu xử lý xong. 5 account company hiện hành ID1, Quân có thêm ID2; negative test quyền chưa chạy.
+- PDF V01/V02 có sẵn, Chrome file upload bị chặn bởi permission extension; chưa gắn Odoo task35. 
+- Snapshot live: `00_context/checkpoint_2026-12-22.json`; phân công: `../../03_Ke_hoach_va_phan_cong/Ke_hoach_hoan_thien_30-12.md`; UAT: `../../05_Bao_cao/Bien_ban_UAT_22-12_va_Demo_30-12.md`.

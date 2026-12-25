@@ -3,7 +3,7 @@
 > **Triển khai hệ thống ERP trên nền tảng Odoo cho DNTN In Thủy Nguyên**  
 > Trường Đại học Công nghệ Thông tin – ĐHQG-HCM · IS336.R11 · Nhóm 05 sinh viên  
 > Tài liệu tổng hợp nội dung đồ án, thiết kế nghiệp vụ, cấu hình hệ thống và hướng dẫn trình diễn  
-> **Mốc kiểm chứng hệ thống: 18/12/2026** · Dữ liệu giao dịch giả lập phục vụ học tập
+> **Mốc kiểm chứng nền: 18/12/2026; cập nhật 22/12/2026 tại phần 15** · Dữ liệu giao dịch giả lập phục vụ học tập
 
 ---
 
@@ -23,6 +23,7 @@
 12. [Phân công, đánh giá và kết luận](#12-phân-công-đánh-giá-và-kết-luận)
 13. [Kịch bản demo và câu hỏi bảo vệ](#13-kịch-bản-demo-và-câu-hỏi-bảo-vệ)
 14. [Nguồn và điều kiện nghiệm thu](#14-nguồn-và-điều-kiện-nghiệm-thu)
+15. Cập nhật kiểm chứng 22/12/2026 – sẵn sàng bảo vệ 30/12
 
 ---
 
@@ -38,7 +39,7 @@
 | Quy mô đơn hàng | Khoảng 15–30 đơn/ngày theo khảo sát |
 | Sản phẩm tiêu biểu | Danh thiếp, tờ rơi, poster, menu, tem nhãn, thiệp, biên nhận |
 | Hiện trạng quản lý | Excel, Zalo, sổ sách, file lưu trên máy cục bộ |
-| Hệ thống đề xuất | Odoo Education (Cloud ERP), phiên bản 19 theo môi trường triển khai |
+| Hệ thống đề xuất | Odoo Education (Cloud ERP), phiên bản Odoo Education theo môi trường triển khai (cần xác nhận số phiên bản trên About/Settings) |
 
 In Thủy Nguyên nhận nhiều đơn có số lượng, mẫu thiết kế, loại giấy, kỹ thuật gia công và thời hạn khác nhau. Vì khách thường chốt mẫu riêng, doanh nghiệp chủ yếu sản xuất theo đơn; một đơn hàng phải đi qua kinh doanh, thiết kế, thu ngân, kho, sản xuất và giao nhận.
 
@@ -622,3 +623,33 @@ Tỷ lệ trên là kế hoạch phân bổ đồng đều theo yêu cầu; cầ
 ---
 
 *Tài liệu đọc hiểu và bảo vệ đồ án. Tất cả số liệu giao dịch/giá/định mức/thuế trong môi trường Odoo là giả lập học tập, không dùng làm dữ liệu kinh doanh hay chứng từ pháp lý.*
+
+
+## 15. Cập nhật kiểm chứng 22/12/2026 – sẵn sàng bảo vệ ngày 30/12
+
+Mốc 18/12 tại các phần trước là snapshot nền; checkpoint này bổ sung những thay đổi và số liệu đã đối soát ngày 22/12, không thay đổi giao dịch đã ghi sổ.
+
+### 15.1. Tiến độ và phân công
+
+- [Project nội bộ #13 – Hoàn thiện & bảo vệ 30/12](https://edu-uit-is336r11-2.odoo.com/odoo/project.project/13) tách riêng khỏi project thiết kế #12. 15 task mới, mỗi thành viên 3 task; cả nhóm tự nghiệm thu và ghi bằng chứng. 
+- 35 activity To Do mở trên chứng từ demo: mỗi người 7 activity (15 mới + 20 đã điều phối lại). Chatter ghi đúng tài khoản thực hiện, không tạo lịch sử giả.
+- Task 36–41 được thêm lý do HOLD và lịch review 23–24/12; không đổi hạn nghiệp vụ gốc, số giờ, stage/state; S00033 đã Done/Paid được giữ nguyên.
+- S00033: invoice ID48 ghi Có 5110 263.750, Có 33311 26.375, Nợ 1311 290.125; payment ID10, bút toán ID50 Nợ 1110/Có 1311 290.125; residual 0. 
+- Raw moves132–137 xuất 57.500 đ (giấy 25.000, mực 20.000, hộp 12.500); FG move138 nhập 95.835 đ (5 hộp × 19.167 standard), delivery move130 xuất 95.835 đ. Giá trị standard không đồng nghĩa giá vốn thực; valuation periodic, chưa đóng kỳ và chưa đủ P&L.
+- P00006 bill ID49 ở Draft, chưa ghi sổ, tổng 1.661.000; P00005 QC Fail, chưa nhập 800 tờ. Không ghi nhận giao dịch thật phát sinh.
+
+### 15.2. Điều kiện nghiệm thu còn mở
+
+| Hạng mục | Kết quả cập nhật | Việc phải xử lý |
+|---|---|---|
+| UAT luồng chuẩn | UAT01 PASS phạm vi happy path | Mở thử hồ sơ proof |
+| UAT ngoại lệ | 10 PARTIAL, 4 NOT RUN | Thực hiện đúng case riêng; chi tiết biên bản UAT |
+| Phân quyền | 5 user hiện company1; Quân có thêm company2 | Kiểm bằng từng account, không tự sửa quyền |
+| Kiểm automation | Rule 8 active scope project12/stage88 | Test chạy lặp, đổi phiên bản, chống duplicate |
+| Chứng từ file | PDF V01/V02 có tại repo/Library; upload chưa thành công | Attach task35, kiểm quyền file |
+| Tài chính | Paid/AR/stock đối soát xong phần trên | Periodic closing, kiểm P&L/analytic đầy đủ |
+| Tập bảo vệ | 5 người có task và activity cụ thể | Hoàn thành trước 28/12; đóng gói 29/12 |
+
+**Kết luận cập nhật:** phiên bản mô phỏng có luồng xuyên suốt để trình diễn và minh chứng ngoại lệ; chưa phải nghiệm thu sản xuất thật. Các task nội bộ là việc còn cần người phụ trách thực hiện, không phải công việc đã hoàn thành.
+
+Tài liệu bổ sung: `Bien_ban_UAT_22-12_va_Demo_30-12.md`, `../03_Ke_hoach_va_phan_cong/Ke_hoach_hoan_thien_30-12.md`, snapshot `../04_Trien_khai_Odoo/Odoo_Execution/00_context/checkpoint_2026-12-22.json`. 

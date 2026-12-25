@@ -1,0 +1,2362 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Asia/Saigon",
+  "company_id": 1,
+  "source": "Odoo Education read-only verification after project/activity creation",
+  "scope": "Selected fields; not a full backup; data is academic simulation.",
+  "project_13": [
+    {
+      "id": 13,
+      "name": "ĐỒ ÁN ERP In Thủy Nguyên – Hoàn thiện & bảo vệ 30/12",
+      "type_ids": [
+        92,
+        93,
+        94,
+        95
+      ],
+      "privacy_visibility": "employees",
+      "allow_timesheets": false,
+      "allow_billable": false,
+      "date": "2026-12-30",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    }
+  ],
+  "project_tasks": [
+    {
+      "id": 42,
+      "name": "Chốt phạm vi, checklist & phân công thực tế",
+      "user_ids": [
+        2
+      ],
+      "date_deadline": "2026-12-23 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 43,
+      "name": "UAT kho – mua hàng và vật tư thiếu",
+      "user_ids": [
+        2
+      ],
+      "date_deadline": "2026-12-25 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 44,
+      "name": "Phân quyền, backup và đóng gói nộp báo cáo",
+      "user_ids": [
+        2
+      ],
+      "date_deadline": "2026-12-27 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 45,
+      "name": "Rà CRM và activity đang mở",
+      "user_ids": [
+        5
+      ],
+      "date_deadline": "2026-12-23 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 46,
+      "name": "Kiểm bảng giá, SO và giá ngưỡng",
+      "user_ids": [
+        5
+      ],
+      "date_deadline": "2026-12-24 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 47,
+      "name": "Demo Sales & chuẩn bị câu hỏi BP01/BP07",
+      "user_ids": [
+        5
+      ],
+      "date_deadline": "2026-12-28 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 48,
+      "name": "Hoàn thiện hồ sơ mẫu V01/V02 và kiểm quyền mở",
+      "user_ids": [
+        6
+      ],
+      "date_deadline": "2026-12-23 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 49,
+      "name": "Rà 6 task thiết kế đang mở, kiểm V03/HOLD",
+      "user_ids": [
+        6
+      ],
+      "date_deadline": "2026-12-25 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 50,
+      "name": "Kiểm Timesheets, tài liệu demo và BP02",
+      "user_ids": [
+        6
+      ],
+      "date_deadline": "2026-12-28 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 51,
+      "name": "MRP – Quality: kiểm nguyên liệu, 3 WO và QC",
+      "user_ids": [
+        7
+      ],
+      "date_deadline": "2026-12-24 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 52,
+      "name": "Delivery, Maintenance và ngoại lệ năng lực",
+      "user_ids": [
+        7
+      ],
+      "date_deadline": "2026-12-25 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 53,
+      "name": "Tổng hợp UAT, demo tích hợp và tập phản biện",
+      "user_ids": [
+        7
+      ],
+      "date_deadline": "2026-12-28 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 54,
+      "name": "Đối soát thanh toán và invoice S00033",
+      "user_ids": [
+        8
+      ],
+      "date_deadline": "2026-12-24 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 55,
+      "name": "Đối soát Purchase bill, giá vốn và analytic",
+      "user_ids": [
+        8
+      ],
+      "date_deadline": "2026-12-26 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    },
+    {
+      "id": 56,
+      "name": "Dashboard/KPI & giải thích BP03/BP08",
+      "user_ids": [
+        8
+      ],
+      "date_deadline": "2026-12-28 10:00:00",
+      "stage_id": [
+        92,
+        "New"
+      ],
+      "state": "01_in_progress"
+    }
+  ],
+  "project_and_demo_activities": [
+    {
+      "id": 9,
+      "res_model": "crm.lead",
+      "res_id": 9,
+      "res_name": "In 200 tờ rơi A3 sự kiện",
+      "summary": "DEMO – Rà đơn S00034 đã xác nhận và kế hoạch giấy P00005",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    },
+    {
+      "id": 10,
+      "res_model": "crm.lead",
+      "res_id": 10,
+      "res_name": "In 30 poster A3 quảng cáo",
+      "summary": "DEMO – Rà báo giá S00035 và nhu cầu poster",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        5,
+        "Vũ Lê Minh Anh"
+      ]
+    },
+    {
+      "id": 11,
+      "res_model": "crm.lead",
+      "res_id": 11,
+      "res_name": "In 20 bộ thiệp cưới ép kim",
+      "summary": "DEMO – Kiểm quy cách thiệp cưới S00036 đã xác nhận",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        6,
+        "Châu Hải Hàm"
+      ]
+    },
+    {
+      "id": 12,
+      "res_model": "crm.lead",
+      "res_id": 12,
+      "res_name": "In 100 tờ tem decal A3",
+      "summary": "DEMO – Kiểm quy cách file decal S00037 đã xác nhận",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        6,
+        "Châu Hải Hàm"
+      ]
+    },
+    {
+      "id": 13,
+      "res_model": "crm.lead",
+      "res_id": 13,
+      "res_name": "In 15 quyển biên nhận",
+      "summary": "DEMO – Hoàn thiện thông tin cơ hội biên nhận",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        5,
+        "Vũ Lê Minh Anh"
+      ]
+    },
+    {
+      "id": 16,
+      "res_model": "mrp.production",
+      "res_id": 8,
+      "res_name": "WH/MO/00008",
+      "summary": "DEMO – HOLD MO00008 – rà thiếu giấy và điều kiện release",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        7,
+        "Võ Minh Quân"
+      ]
+    },
+    {
+      "id": 17,
+      "res_model": "mrp.production",
+      "res_id": 9,
+      "res_name": "WH/MO/00009",
+      "summary": "DEMO – HOLD MO00009 – rà khả năng sản xuất poster",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        7,
+        "Võ Minh Quân"
+      ]
+    },
+    {
+      "id": 18,
+      "res_model": "mrp.production",
+      "res_id": 10,
+      "res_name": "WH/MO/00010",
+      "summary": "DEMO – HOLD MO00010 – rà phiên bản sửa menu S00039",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        6,
+        "Châu Hải Hàm"
+      ]
+    },
+    {
+      "id": 19,
+      "res_model": "mrp.production",
+      "res_id": 11,
+      "res_name": "WH/MO/00011",
+      "summary": "DEMO – HOLD MO00011 – kiểm hồ sơ thiết kế decal S00037",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        6,
+        "Châu Hải Hàm"
+      ]
+    },
+    {
+      "id": 20,
+      "res_model": "mrp.production",
+      "res_id": 12,
+      "res_name": "WH/MO/00012",
+      "summary": "DEMO – HOLD MO00012 – rà điều kiện thu đủ S00036",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        8,
+        "Mai Thị Hoài Linh"
+      ]
+    },
+    {
+      "id": 21,
+      "res_model": "mrp.production",
+      "res_id": 13,
+      "res_name": "WH/MO/00013",
+      "summary": "DEMO – HOLD MO00013 – kiểm thiếu giấy S00034",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        7,
+        "Võ Minh Quân"
+      ]
+    },
+    {
+      "id": 22,
+      "res_model": "crm.lead",
+      "res_id": 15,
+      "res_name": "In 15 hộp danh thiếp cho đại lý",
+      "summary": "DEMO – Rà khả năng cung ứng danh thiếp đại lý",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    },
+    {
+      "id": 23,
+      "res_model": "crm.lead",
+      "res_id": 17,
+      "res_name": "In 12 bộ thiệp ép kim dịp tiệc cuối năm",
+      "summary": "DEMO – Rà giá và điều kiện thanh toán cơ hội thiệp ép kim",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        8,
+        "Mai Thị Hoài Linh"
+      ]
+    },
+    {
+      "id": 24,
+      "res_model": "crm.lead",
+      "res_id": 18,
+      "res_name": "In 30 quyển biên nhận A4",
+      "summary": "DEMO – Rà giấy, đóng quyển và nguồn cung biên nhận A4",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    },
+    {
+      "id": 25,
+      "res_model": "crm.lead",
+      "res_id": 19,
+      "res_name": "In 80 tờ tem decal A3 nhãn sản phẩm",
+      "summary": "DEMO – Rà năng lực và vật tư cho cơ hội tem decal",
+      "date_deadline": "2026-12-25",
+      "user_id": [
+        7,
+        "Võ Minh Quân"
+      ]
+    },
+    {
+      "id": 26,
+      "res_model": "crm.lead",
+      "res_id": 21,
+      "res_name": "In 60 menu cán bóng A3",
+      "summary": "DEMO – Rà giá và điều kiện thu tiền cơ hội menu",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        8,
+        "Mai Thị Hoài Linh"
+      ]
+    },
+    {
+      "id": 27,
+      "res_model": "crm.lead",
+      "res_id": 22,
+      "res_name": "In 8 hộp danh thiếp cá nhân",
+      "summary": "DEMO – Theo dõi cơ hội danh thiếp cá nhân",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        5,
+        "Vũ Lê Minh Anh"
+      ]
+    },
+    {
+      "id": 28,
+      "res_model": "crm.lead",
+      "res_id": 23,
+      "res_name": "In 120 tờ decal A3 nhãn cuối năm",
+      "summary": "DEMO – Rà giá, chiết khấu và điều kiện thu tiền decal",
+      "date_deadline": "2026-12-25",
+      "user_id": [
+        8,
+        "Mai Thị Hoài Linh"
+      ]
+    },
+    {
+      "id": 29,
+      "res_model": "crm.lead",
+      "res_id": 24,
+      "res_name": "In 40 poster quảng cáo A3",
+      "summary": "DEMO – Theo dõi yêu cầu poster quảng cáo",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        5,
+        "Vũ Lê Minh Anh"
+      ]
+    },
+    {
+      "id": 30,
+      "res_model": "crm.lead",
+      "res_id": 25,
+      "res_name": "In 150 tờ rơi khai trương",
+      "summary": "DEMO – Rà công suất và quy trình tiếp nhận tờ rơi khai trương",
+      "date_deadline": "2026-12-25",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    },
+    {
+      "id": 32,
+      "res_model": "purchase.order",
+      "res_id": 5,
+      "res_name": "P00005",
+      "summary": "ĐỒ ÁN 30/12 – Kiểm xử lý lô giấy không đạt QC – P00005",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    },
+    {
+      "id": 33,
+      "res_model": "purchase.order",
+      "res_id": 6,
+      "res_name": "P00006",
+      "summary": "ĐỒ ÁN 30/12 – Đối chiếu PO – nhận hàng – bill P00006",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    },
+    {
+      "id": 34,
+      "res_model": "quality.alert",
+      "res_id": 4,
+      "res_name": "QA00004 - DEMO UAT07 – Lô giấy P00005 không đạt QC đầu vào",
+      "summary": "ĐỒ ÁN 30/12 – Rà nguyên nhân và phương án xử lý QA00004",
+      "date_deadline": "2026-12-25",
+      "user_id": [
+        2,
+        "Cao Thái Bảo"
+      ]
+    },
+    {
+      "id": 35,
+      "res_model": "sale.order",
+      "res_id": 33,
+      "res_name": "S00033",
+      "summary": "ĐỒ ÁN 30/12 – Kiểm giá, chiết khấu và luồng tích hợp S00033",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        5,
+        "Vũ Lê Minh Anh"
+      ]
+    },
+    {
+      "id": 36,
+      "res_model": "sale.order",
+      "res_id": 48,
+      "res_name": "S00048",
+      "summary": "ĐỒ ÁN 30/12 – Kiểm bảng giá doanh nghiệp – 9 hộp",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        5,
+        "Vũ Lê Minh Anh"
+      ]
+    },
+    {
+      "id": 37,
+      "res_model": "sale.order",
+      "res_id": 49,
+      "res_name": "S00049",
+      "summary": "ĐỒ ÁN 30/12 – Kiểm bảng giá doanh nghiệp – 10 hộp",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        5,
+        "Vũ Lê Minh Anh"
+      ]
+    },
+    {
+      "id": 38,
+      "res_model": "project.task",
+      "res_id": 35,
+      "res_name": "S00033 - [DV-TK01] Thiết kế mẫu in (gói)",
+      "summary": "ĐỒ ÁN 30/12 – Gắn và kiểm hai phiên bản proof V01/V02",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        6,
+        "Châu Hải Hàm"
+      ]
+    },
+    {
+      "id": 39,
+      "res_model": "project.task",
+      "res_id": 38,
+      "res_name": "S00039 - [DV-KF01] Kiểm file có sẵn",
+      "summary": "ĐỒ ÁN 30/12 – Rà case cần chỉnh sửa S00039",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        6,
+        "Châu Hải Hàm"
+      ]
+    },
+    {
+      "id": 40,
+      "res_model": "project.task",
+      "res_id": 40,
+      "res_name": "S00036 - [DV-TK01] Thiết kế mẫu in (gói)",
+      "summary": "ĐỒ ÁN 30/12 – Rà tiến độ thiết kế thiệp S00036",
+      "date_deadline": "2026-12-25",
+      "user_id": [
+        6,
+        "Châu Hải Hàm"
+      ]
+    },
+    {
+      "id": 41,
+      "res_model": "mrp.production",
+      "res_id": 7,
+      "res_name": "WH/MO/00007",
+      "summary": "ĐỒ ÁN 30/12 – Kiểm BoM, tiêu hao và 3 WO của MO00007",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        7,
+        "Võ Minh Quân"
+      ]
+    },
+    {
+      "id": 42,
+      "res_model": "stock.picking",
+      "res_id": 14,
+      "res_name": "WH/OUT/00011",
+      "summary": "ĐỒ ÁN 30/12 – Đối chiếu giao đủ WH/OUT/00011",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        7,
+        "Võ Minh Quân"
+      ]
+    },
+    {
+      "id": 43,
+      "res_model": "maintenance.request",
+      "res_id": 12,
+      "res_name": "DEMO – Kiểm tra sai lệch màu máy in kỹ thuật số 01",
+      "summary": "ĐỒ ÁN 30/12 – Kiểm yêu cầu bảo trì corrective máy in",
+      "date_deadline": "2026-12-25",
+      "user_id": [
+        7,
+        "Võ Minh Quân"
+      ]
+    },
+    {
+      "id": 44,
+      "res_model": "account.move",
+      "res_id": 48,
+      "res_name": "INV/2026/00011 (S00033)",
+      "summary": "ĐỒ ÁN 30/12 – Đối soát INV/2026/00011 đã Paid",
+      "date_deadline": "2026-12-23",
+      "user_id": [
+        8,
+        "Mai Thị Hoài Linh"
+      ]
+    },
+    {
+      "id": 45,
+      "res_model": "account.payment",
+      "res_id": 10,
+      "res_name": "PAY00010",
+      "summary": "ĐỒ ÁN 30/12 – Kiểm đối chiếu PAY00010",
+      "date_deadline": "2026-12-24",
+      "user_id": [
+        8,
+        "Mai Thị Hoài Linh"
+      ]
+    },
+    {
+      "id": 46,
+      "res_model": "account.move",
+      "res_id": 49,
+      "res_name": "Draft Bill (DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật))",
+      "summary": "ĐỒ ÁN 30/12 – Rà vendor bill Draft của P00006",
+      "date_deadline": "2026-12-26",
+      "user_id": [
+        8,
+        "Mai Thị Hoài Linh"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "id": 188,
+      "move_id": [
+        48,
+        "INV/2026/00011 (S00033)"
+      ],
+      "account_id": [
+        302,
+        "5110 Revenue from sales and services"
+      ],
+      "name": "",
+      "product_id": [
+        75,
+        "[TP-DT01] Card visit – hộp 100 chiếc"
+      ],
+      "debit": 0,
+      "credit": 165750,
+      "balance": -165750,
+      "amount_residual": -165750,
+      "reconciled": false,
+      "analytic_distribution": {
+        "15": 100,
+        "17,19,25": 100
+      },
+      "quantity": 5,
+      "price_subtotal": 165750
+    },
+    {
+      "id": 189,
+      "move_id": [
+        48,
+        "INV/2026/00011 (S00033)"
+      ],
+      "account_id": [
+        302,
+        "5110 Revenue from sales and services"
+      ],
+      "name": "",
+      "product_id": [
+        82,
+        "[DV-TK01] Thiết kế mẫu in (gói)"
+      ],
+      "debit": 0,
+      "credit": 68000,
+      "balance": -68000,
+      "amount_residual": -68000,
+      "reconciled": false,
+      "analytic_distribution": {
+        "15": 100,
+        "17,24,25": 100
+      },
+      "quantity": 1,
+      "price_subtotal": 68000
+    },
+    {
+      "id": 190,
+      "move_id": [
+        48,
+        "INV/2026/00011 (S00033)"
+      ],
+      "account_id": [
+        302,
+        "5110 Revenue from sales and services"
+      ],
+      "name": "",
+      "product_id": [
+        84,
+        "[DV-VC01] Phí vận chuyển"
+      ],
+      "debit": 0,
+      "credit": 30000,
+      "balance": -30000,
+      "amount_residual": -30000,
+      "reconciled": false,
+      "analytic_distribution": {
+        "15": 100,
+        "17,24,25": 100
+      },
+      "quantity": 1,
+      "price_subtotal": 30000
+    },
+    {
+      "id": 191,
+      "move_id": [
+        48,
+        "INV/2026/00011 (S00033)"
+      ],
+      "account_id": [
+        181,
+        "33311 Output VAT"
+      ],
+      "name": "10%",
+      "product_id": false,
+      "debit": 0,
+      "credit": 26375,
+      "balance": -26375,
+      "amount_residual": -26375,
+      "reconciled": false,
+      "analytic_distribution": false,
+      "quantity": 0,
+      "price_subtotal": 0
+    },
+    {
+      "id": 192,
+      "move_id": [
+        48,
+        "INV/2026/00011 (S00033)"
+      ],
+      "account_id": [
+        74,
+        "1311 Trade receivables - short term"
+      ],
+      "name": "S00033 - INV/2026/00011",
+      "product_id": false,
+      "debit": 290125,
+      "credit": 0,
+      "balance": 290125,
+      "amount_residual": 0,
+      "reconciled": true,
+      "analytic_distribution": false,
+      "quantity": 0,
+      "price_subtotal": 0
+    },
+    {
+      "id": 193,
+      "move_id": [
+        49,
+        "Draft Bill (DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật))"
+      ],
+      "account_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "name": "[VT-DC01] Decal giấy A3 – bổ sung tồn demo",
+      "product_id": [
+        67,
+        "[VT-DC01] Decal giấy A3"
+      ],
+      "debit": 925000,
+      "credit": 0,
+      "balance": 925000,
+      "amount_residual": 925000,
+      "reconciled": false,
+      "analytic_distribution": false,
+      "quantity": 370,
+      "price_subtotal": 925000
+    },
+    {
+      "id": 194,
+      "move_id": [
+        49,
+        "Draft Bill (DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật))"
+      ],
+      "account_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "name": "[VT-MN02] Màng cán mờ – bổ sung tồn demo",
+      "product_id": [
+        70,
+        "[VT-MN02] Màng cán mờ"
+      ],
+      "debit": 585000,
+      "credit": 0,
+      "balance": 585000,
+      "amount_residual": 585000,
+      "reconciled": false,
+      "analytic_distribution": false,
+      "quantity": 65,
+      "price_subtotal": 585000
+    },
+    {
+      "id": 195,
+      "move_id": [
+        49,
+        "Draft Bill (DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật))"
+      ],
+      "account_id": [
+        77,
+        "1331 Deductible VAT of goods and services"
+      ],
+      "name": "10%",
+      "product_id": false,
+      "debit": 151000,
+      "credit": 0,
+      "balance": 151000,
+      "amount_residual": 151000,
+      "reconciled": false,
+      "analytic_distribution": false,
+      "quantity": 0,
+      "price_subtotal": 0
+    },
+    {
+      "id": 196,
+      "move_id": [
+        49,
+        "Draft Bill (DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật))"
+      ],
+      "account_id": [
+        176,
+        "3311 Trade payables - short term"
+      ],
+      "name": "DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật)",
+      "product_id": false,
+      "debit": 0,
+      "credit": 1661000,
+      "balance": -1661000,
+      "amount_residual": -1661000,
+      "reconciled": false,
+      "analytic_distribution": false,
+      "quantity": 0,
+      "price_subtotal": 0
+    },
+    {
+      "id": 197,
+      "move_id": [
+        50,
+        "CSH1/2026/00001"
+      ],
+      "account_id": [
+        51,
+        "1110 Cash"
+      ],
+      "name": "DEMO S00033 - INV/2026/00011 - PAY00010 - thu tien mat gia lap",
+      "product_id": false,
+      "debit": 290125,
+      "credit": 0,
+      "balance": 290125,
+      "amount_residual": 290125,
+      "reconciled": false,
+      "analytic_distribution": {
+        "17": 100
+      },
+      "quantity": 1,
+      "price_subtotal": 290125
+    },
+    {
+      "id": 199,
+      "move_id": [
+        50,
+        "CSH1/2026/00001"
+      ],
+      "account_id": [
+        74,
+        "1311 Trade receivables - short term"
+      ],
+      "name": "S00033 - INV/2026/00011",
+      "product_id": false,
+      "debit": 0,
+      "credit": 290125,
+      "balance": -290125,
+      "amount_residual": 0,
+      "reconciled": true,
+      "analytic_distribution": false,
+      "quantity": 1,
+      "price_subtotal": -290125
+    }
+  ],
+  "stock_moves": [
+    {
+      "id": 130,
+      "product_id": [
+        75,
+        "[TP-DT01] Card visit – hộp 100 chiếc"
+      ],
+      "product_uom_qty": 5,
+      "quantity": 5,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": false,
+      "picking_id": [
+        14,
+        "WH/OUT/00011"
+      ],
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        2,
+        "Customers"
+      ],
+      "price_unit": 0,
+      "value": -95835
+    },
+    {
+      "id": 132,
+      "product_id": [
+        58,
+        "[VT-GI01] Couche A3 300gsm"
+      ],
+      "product_uom_qty": 25,
+      "quantity": 25,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        7,
+        "WH/MO/00007"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -25000
+    },
+    {
+      "id": 133,
+      "product_id": [
+        63,
+        "[VT-MU01] Mực C"
+      ],
+      "product_uom_qty": 10,
+      "quantity": 10,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        7,
+        "WH/MO/00007"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -5000
+    },
+    {
+      "id": 134,
+      "product_id": [
+        64,
+        "[VT-MU02] Mực M"
+      ],
+      "product_uom_qty": 10,
+      "quantity": 10,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        7,
+        "WH/MO/00007"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -5000
+    },
+    {
+      "id": 135,
+      "product_id": [
+        65,
+        "[VT-MU03] Mực Y"
+      ],
+      "product_uom_qty": 10,
+      "quantity": 10,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        7,
+        "WH/MO/00007"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -5000
+    },
+    {
+      "id": 136,
+      "product_id": [
+        66,
+        "[VT-MU04] Mực K"
+      ],
+      "product_uom_qty": 10,
+      "quantity": 10,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        7,
+        "WH/MO/00007"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -5000
+    },
+    {
+      "id": 137,
+      "product_id": [
+        72,
+        "[VT-BB01] Hộp card visit"
+      ],
+      "product_uom_qty": 5,
+      "quantity": 5,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        7,
+        "WH/MO/00007"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -12500
+    },
+    {
+      "id": 138,
+      "product_id": [
+        75,
+        "[TP-DT01] Card visit – hộp 100 chiếc"
+      ],
+      "product_uom_qty": 5,
+      "quantity": 5,
+      "state": "done",
+      "production_id": [
+        7,
+        "WH/MO/00007"
+      ],
+      "raw_material_production_id": false,
+      "picking_id": false,
+      "location_id": [
+        12,
+        "Production"
+      ],
+      "location_dest_id": [
+        6,
+        "WH/Stock"
+      ],
+      "price_unit": 19167,
+      "value": 95835
+    },
+    {
+      "id": 139,
+      "product_id": [
+        67,
+        "[VT-DC01] Decal giấy A3"
+      ],
+      "product_uom_qty": 370,
+      "quantity": 370,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": false,
+      "picking_id": [
+        15,
+        "WH/IN/00003"
+      ],
+      "location_id": [
+        1,
+        "Vendors"
+      ],
+      "location_dest_id": [
+        6,
+        "WH/Stock"
+      ],
+      "price_unit": 2500,
+      "value": 925000
+    },
+    {
+      "id": 140,
+      "product_id": [
+        70,
+        "[VT-MN02] Màng cán mờ"
+      ],
+      "product_uom_qty": 65,
+      "quantity": 65,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": false,
+      "picking_id": [
+        15,
+        "WH/IN/00003"
+      ],
+      "location_id": [
+        1,
+        "Vendors"
+      ],
+      "location_dest_id": [
+        6,
+        "WH/Stock"
+      ],
+      "price_unit": 9000,
+      "value": 585000
+    },
+    {
+      "id": 197,
+      "product_id": [
+        59,
+        "[VT-GI02] Couche A3 150gsm"
+      ],
+      "product_uom_qty": 800,
+      "quantity": 800,
+      "state": "assigned",
+      "production_id": false,
+      "raw_material_production_id": false,
+      "picking_id": [
+        22,
+        "WH/IN/00004"
+      ],
+      "location_id": [
+        1,
+        "Vendors"
+      ],
+      "location_dest_id": [
+        6,
+        "WH/Stock"
+      ],
+      "price_unit": 650,
+      "value": 0
+    },
+    {
+      "id": 198,
+      "product_id": [
+        58,
+        "[VT-GI01] Couche A3 300gsm"
+      ],
+      "product_uom_qty": 5,
+      "quantity": 5,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        14,
+        "WH/MO/00014"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -5000
+    },
+    {
+      "id": 199,
+      "product_id": [
+        63,
+        "[VT-MU01] Mực C"
+      ],
+      "product_uom_qty": 2,
+      "quantity": 2,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        14,
+        "WH/MO/00014"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -1000
+    },
+    {
+      "id": 200,
+      "product_id": [
+        64,
+        "[VT-MU02] Mực M"
+      ],
+      "product_uom_qty": 2,
+      "quantity": 2,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        14,
+        "WH/MO/00014"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -1000
+    },
+    {
+      "id": 201,
+      "product_id": [
+        65,
+        "[VT-MU03] Mực Y"
+      ],
+      "product_uom_qty": 2,
+      "quantity": 2,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        14,
+        "WH/MO/00014"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -1000
+    },
+    {
+      "id": 202,
+      "product_id": [
+        66,
+        "[VT-MU04] Mực K"
+      ],
+      "product_uom_qty": 2,
+      "quantity": 2,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        14,
+        "WH/MO/00014"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -1000
+    },
+    {
+      "id": 203,
+      "product_id": [
+        72,
+        "[VT-BB01] Hộp card visit"
+      ],
+      "product_uom_qty": 1,
+      "quantity": 1,
+      "state": "done",
+      "production_id": false,
+      "raw_material_production_id": [
+        14,
+        "WH/MO/00014"
+      ],
+      "picking_id": false,
+      "location_id": [
+        6,
+        "WH/Stock"
+      ],
+      "location_dest_id": [
+        12,
+        "Production"
+      ],
+      "price_unit": 0,
+      "value": -2500
+    },
+    {
+      "id": 205,
+      "product_id": [
+        75,
+        "[TP-DT01] Card visit – hộp 100 chiếc"
+      ],
+      "product_uom_qty": 1,
+      "quantity": 1,
+      "state": "done",
+      "production_id": [
+        14,
+        "WH/MO/00014"
+      ],
+      "raw_material_production_id": false,
+      "picking_id": false,
+      "location_id": [
+        12,
+        "Production"
+      ],
+      "location_dest_id": [
+        6,
+        "WH/Stock"
+      ],
+      "price_unit": 19167,
+      "value": 19167
+    }
+  ],
+  "valuation_categories": [
+    {
+      "id": 26,
+      "complete_name": "Dịch vụ / Vận chuyển",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 25,
+      "complete_name": "Dịch vụ / Thiết kế",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 24,
+      "complete_name": "Thành phẩm in ấn / Biên nhận",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 23,
+      "complete_name": "Thành phẩm in ấn / Thiệp",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 22,
+      "complete_name": "Thành phẩm in ấn / Tem nhãn",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 21,
+      "complete_name": "Thành phẩm in ấn / Tờ rơi, Poster, Menu",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 20,
+      "complete_name": "Thành phẩm in ấn / Danh thiếp",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 19,
+      "complete_name": "Vật tư đầu vào / Bao bì",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 18,
+      "complete_name": "Vật tư đầu vào / Màng và nhũ",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 17,
+      "complete_name": "Vật tư đầu vào / Decal",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 16,
+      "complete_name": "Vật tư đầu vào / Mực CMYK",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 15,
+      "complete_name": "Vật tư đầu vào / Giấy",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 14,
+      "complete_name": "Thành phẩm in ấn",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 13,
+      "complete_name": "Hàng hóa bán lẻ",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 12,
+      "complete_name": "Dịch vụ",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 11,
+      "complete_name": "Vật tư đầu vào",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    },
+    {
+      "id": 7,
+      "complete_name": "Deliveries",
+      "property_valuation": "periodic",
+      "property_cost_method": "standard",
+      "property_account_expense_categ_id": [
+        323,
+        "6320 Costs of goods sold"
+      ],
+      "property_stock_valuation_account_id": [
+        104,
+        "1520 Raw materials"
+      ]
+    }
+  ],
+  "cogs_lines": [
+    {
+      "id": 193,
+      "move_id": [
+        49,
+        "Draft Bill (DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật))"
+      ],
+      "name": "[VT-DC01] Decal giấy A3 – bổ sung tồn demo",
+      "product_id": [
+        67,
+        "[VT-DC01] Decal giấy A3"
+      ],
+      "debit": 925000,
+      "credit": 0,
+      "balance": 925000
+    },
+    {
+      "id": 194,
+      "move_id": [
+        49,
+        "Draft Bill (DEMO – hồ sơ P00006 (không phải hóa đơn NCC thật))"
+      ],
+      "name": "[VT-MN02] Màng cán mờ – bổ sung tồn demo",
+      "product_id": [
+        70,
+        "[VT-MN02] Màng cán mờ"
+      ],
+      "debit": 585000,
+      "credit": 0,
+      "balance": 585000
+    }
+  ],
+  "automation": [
+    {
+      "id": 8,
+      "name": "TN – Mẫu đã duyệt: nhắc kiểm tra thanh toán",
+      "active": true,
+      "model_id": [
+        4318,
+        "Task"
+      ],
+      "trigger": "on_stage_set",
+      "filter_pre_domain": "[(\"project_id\", \"in\", [12])]",
+      "filter_domain": "[('stage_id', '=', 88)]",
+      "action_server_ids": [
+        1341
+      ],
+      "trg_field_ref": 88,
+      "trigger_field_ids": [
+        20365
+      ]
+    }
+  ],
+  "maintenance": [
+    {
+      "id": 8,
+      "name": "Kiểm đầu in, vệ sinh cụm dẫn giấy",
+      "description": "<p>Dữ liệu lập lịch mô phỏng đồ án – Kiểm tình trạng bản in thử, vệ sinh theo hướng dẫn máy, ghi nhận kết quả QC.</p>",
+      "instruction_text": false,
+      "stage_id": [
+        1,
+        "New Request"
+      ],
+      "equipment_id": [
+        1,
+        "TN-M01 Máy in kỹ thuật số 01"
+      ],
+      "maintenance_type": "preventive",
+      "schedule_date": "2026-12-19 02:00:00",
+      "schedule_end": "2026-12-19 03:00:00",
+      "close_date": false,
+      "recurring_maintenance": true,
+      "repeat_interval": 1,
+      "repeat_unit": "week",
+      "repeat_type": "forever",
+      "user_ids": [
+        6
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Kiểm cân màu máy in kỹ thuật số",
+      "description": "<p>Dữ liệu lập lịch mô phỏng đồ án – Rà mẫu CMYK, giấy và độ lệch màu; không tự thay linh kiện.</p>",
+      "instruction_text": false,
+      "stage_id": [
+        1,
+        "New Request"
+      ],
+      "equipment_id": [
+        2,
+        "TN-M02 Máy in kỹ thuật số 02"
+      ],
+      "maintenance_type": "preventive",
+      "schedule_date": "2026-12-21 02:00:00",
+      "schedule_end": "2026-12-21 03:00:00",
+      "close_date": false,
+      "recurring_maintenance": true,
+      "repeat_interval": 1,
+      "repeat_unit": "week",
+      "repeat_type": "forever",
+      "user_ids": [
+        6
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Kiểm bàn cắt, độ chính xác thành phẩm",
+      "description": "<p>Dữ liệu lập lịch mô phỏng đồ án – Đối chiếu kích thước mẫu, kiểm bộ phận bảo vệ, ghi tình trạng.</p>",
+      "instruction_text": false,
+      "stage_id": [
+        1,
+        "New Request"
+      ],
+      "equipment_id": [
+        3,
+        "TN-M03 Máy cắt giấy 01"
+      ],
+      "maintenance_type": "preventive",
+      "schedule_date": "2026-12-22 02:00:00",
+      "schedule_end": "2026-12-22 03:00:00",
+      "close_date": false,
+      "recurring_maintenance": true,
+      "repeat_interval": 1,
+      "repeat_unit": "month",
+      "repeat_type": "forever",
+      "user_ids": [
+        5
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Kiểm nhiệt và độ bám màng cán",
+      "description": "<p>Dữ liệu lập lịch mô phỏng đồ án – Kiểm mẫu cán và vệ sinh theo hướng dẫn; thực hiện ngoài ca sản xuất.</p>",
+      "instruction_text": false,
+      "stage_id": [
+        1,
+        "New Request"
+      ],
+      "equipment_id": [
+        4,
+        "TN-M04 Máy cán màng 01"
+      ],
+      "maintenance_type": "preventive",
+      "schedule_date": "2026-12-23 02:00:00",
+      "schedule_end": "2026-12-23 03:00:00",
+      "close_date": false,
+      "recurring_maintenance": true,
+      "repeat_interval": 1,
+      "repeat_unit": "month",
+      "repeat_type": "forever",
+      "user_ids": [
+        5
+      ]
+    },
+    {
+      "id": 12,
+      "name": "DEMO – Kiểm tra sai lệch màu máy in kỹ thuật số 01",
+      "description": "<p>Tình huống giả lập sự cố màu không đồng đều: kiểm tra mực, đầu in, calibration; hoàn thành kiểm thử trước release lệnh. Không phải ghi nhận máy thật hỏng.</p>",
+      "instruction_text": false,
+      "stage_id": [
+        1,
+        "New Request"
+      ],
+      "equipment_id": [
+        1,
+        "TN-M01 Máy in kỹ thuật số 01"
+      ],
+      "maintenance_type": "corrective",
+      "schedule_date": "2026-12-19 02:00:00",
+      "schedule_end": "2026-12-19 03:00:00",
+      "close_date": false,
+      "recurring_maintenance": false,
+      "repeat_interval": 1,
+      "repeat_unit": "week",
+      "repeat_type": "forever",
+      "user_ids": [
+        6
+      ]
+    },
+    {
+      "id": 13,
+      "name": "DEMO – Kiểm tra lực ép máy cán màng",
+      "description": "<p>Mô phỏng màng nhăn trên mẫu thử; kiểm nhiệt độ, lực ép và test 3 tờ mẫu. Chưa xác nhận lỗi thực tế.</p>",
+      "instruction_text": false,
+      "stage_id": [
+        1,
+        "New Request"
+      ],
+      "equipment_id": [
+        4,
+        "TN-M04 Máy cán màng 01"
+      ],
+      "maintenance_type": "corrective",
+      "schedule_date": "2026-12-20 02:30:00",
+      "schedule_end": "2026-12-20 03:30:00",
+      "close_date": false,
+      "recurring_maintenance": false,
+      "repeat_interval": 1,
+      "repeat_unit": "week",
+      "repeat_type": "forever",
+      "user_ids": [
+        5
+      ]
+    }
+  ],
+  "user_company_membership": [
+    {
+      "id": 2,
+      "name": "Cao Thái Bảo",
+      "company_id": [
+        1,
+        "edu-uit-is336.r11-2"
+      ],
+      "company_ids": [
+        1
+      ],
+      "explicit_groups": [
+        27,
+        55,
+        113,
+        118,
+        32,
+        33,
+        98,
+        53,
+        23,
+        96,
+        106,
+        93,
+        109,
+        61,
+        85,
+        38,
+        37,
+        49,
+        89,
+        17,
+        10,
+        9,
+        72,
+        90,
+        63,
+        47,
+        111,
+        5
+      ],
+      "implied_groups": [
+        27,
+        1,
+        2,
+        7,
+        8,
+        13,
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        28,
+        41,
+        56,
+        73,
+        80,
+        84,
+        100,
+        114,
+        120,
+        55,
+        54,
+        94,
+        95,
+        113,
+        71,
+        89,
+        112,
+        117,
+        118,
+        32,
+        29,
+        30,
+        31,
+        33,
+        98,
+        97,
+        53,
+        46,
+        52,
+        90,
+        23,
+        96,
+        106,
+        93,
+        91,
+        92,
+        109,
+        108,
+        61,
+        60,
+        85,
+        4,
+        38,
+        37,
+        49,
+        48,
+        10,
+        9,
+        72,
+        63,
+        62,
+        47,
+        111,
+        110,
+        5,
+        3,
+        15,
+        18
+      ],
+      "share": false
+    },
+    {
+      "id": 5,
+      "name": "Vũ Lê Minh Anh",
+      "company_id": [
+        1,
+        "edu-uit-is336.r11-2"
+      ],
+      "company_ids": [
+        1
+      ],
+      "explicit_groups": [
+        27,
+        55,
+        33,
+        98,
+        53,
+        23,
+        96,
+        93,
+        61,
+        85,
+        38,
+        37,
+        49,
+        89,
+        17,
+        10,
+        9,
+        72,
+        90,
+        63,
+        47,
+        5,
+        1
+      ],
+      "implied_groups": [
+        27,
+        1,
+        2,
+        7,
+        8,
+        13,
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        28,
+        41,
+        56,
+        73,
+        80,
+        84,
+        100,
+        114,
+        120,
+        55,
+        54,
+        94,
+        95,
+        33,
+        29,
+        30,
+        31,
+        32,
+        98,
+        97,
+        53,
+        46,
+        52,
+        90,
+        23,
+        96,
+        93,
+        91,
+        92,
+        61,
+        60,
+        85,
+        4,
+        38,
+        37,
+        49,
+        48,
+        89,
+        10,
+        9,
+        72,
+        71,
+        117,
+        63,
+        62,
+        47,
+        5,
+        3,
+        15,
+        18
+      ],
+      "share": false
+    },
+    {
+      "id": 6,
+      "name": "Châu Hải Hàm",
+      "company_id": [
+        1,
+        "edu-uit-is336.r11-2"
+      ],
+      "company_ids": [
+        1
+      ],
+      "explicit_groups": [
+        27,
+        55,
+        113,
+        118,
+        33,
+        98,
+        53,
+        23,
+        96,
+        93,
+        61,
+        85,
+        38,
+        37,
+        89,
+        17,
+        10,
+        9,
+        72,
+        90,
+        63,
+        47,
+        5,
+        1
+      ],
+      "implied_groups": [
+        27,
+        1,
+        2,
+        7,
+        8,
+        13,
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        28,
+        41,
+        56,
+        73,
+        80,
+        84,
+        100,
+        114,
+        120,
+        55,
+        54,
+        94,
+        95,
+        113,
+        71,
+        89,
+        112,
+        117,
+        118,
+        33,
+        29,
+        30,
+        31,
+        32,
+        98,
+        97,
+        53,
+        46,
+        52,
+        90,
+        23,
+        96,
+        93,
+        91,
+        92,
+        61,
+        60,
+        85,
+        4,
+        38,
+        37,
+        10,
+        9,
+        72,
+        63,
+        62,
+        47,
+        5,
+        3,
+        15,
+        18
+      ],
+      "share": false
+    },
+    {
+      "id": 7,
+      "name": "Võ Minh Quân",
+      "company_id": [
+        1,
+        "edu-uit-is336.r11-2"
+      ],
+      "company_ids": [
+        2,
+        1
+      ],
+      "explicit_groups": [
+        27,
+        55,
+        113,
+        118,
+        33,
+        98,
+        53,
+        23,
+        96,
+        106,
+        93,
+        61,
+        85,
+        38,
+        37,
+        49,
+        89,
+        17,
+        10,
+        9,
+        72,
+        90,
+        63,
+        47,
+        111,
+        6,
+        19,
+        5,
+        1
+      ],
+      "implied_groups": [
+        27,
+        1,
+        2,
+        7,
+        8,
+        13,
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        28,
+        41,
+        56,
+        73,
+        80,
+        84,
+        100,
+        114,
+        120,
+        55,
+        54,
+        94,
+        95,
+        113,
+        71,
+        89,
+        112,
+        117,
+        118,
+        33,
+        29,
+        30,
+        31,
+        32,
+        98,
+        97,
+        53,
+        46,
+        52,
+        90,
+        23,
+        96,
+        106,
+        93,
+        91,
+        92,
+        61,
+        60,
+        85,
+        4,
+        38,
+        37,
+        49,
+        48,
+        10,
+        9,
+        72,
+        63,
+        62,
+        47,
+        111,
+        110,
+        6,
+        19,
+        5,
+        3,
+        15,
+        18
+      ],
+      "share": false
+    },
+    {
+      "id": 8,
+      "name": "Mai Thị Hoài Linh",
+      "company_id": [
+        1,
+        "edu-uit-is336.r11-2"
+      ],
+      "company_ids": [
+        1
+      ],
+      "explicit_groups": [
+        27,
+        55,
+        33,
+        98,
+        53,
+        23,
+        96,
+        93,
+        61,
+        85,
+        38,
+        37,
+        49,
+        89,
+        17,
+        10,
+        9,
+        72,
+        90,
+        63,
+        47,
+        5,
+        1
+      ],
+      "implied_groups": [
+        27,
+        1,
+        2,
+        7,
+        8,
+        13,
+        16,
+        17,
+        20,
+        21,
+        22,
+        25,
+        26,
+        28,
+        41,
+        56,
+        73,
+        80,
+        84,
+        100,
+        114,
+        120,
+        55,
+        54,
+        94,
+        95,
+        33,
+        29,
+        30,
+        31,
+        32,
+        98,
+        97,
+        53,
+        46,
+        52,
+        90,
+        23,
+        96,
+        93,
+        91,
+        92,
+        61,
+        60,
+        85,
+        4,
+        38,
+        37,
+        49,
+        48,
+        89,
+        10,
+        9,
+        72,
+        71,
+        117,
+        63,
+        62,
+        47,
+        5,
+        3,
+        15,
+        18
+      ],
+      "share": false
+    }
+  ]
+}
